@@ -21,9 +21,10 @@
     daysAhead: 14,
     currency: "₺",
     whatsapp: "905072412021", // club WhatsApp number, digits only (booking requests + enquiries go here)
-    // Demo only: marks some slots as "booked" at random so the calendar looks realistic.
-    // Set to false before launch (all future slots then show as free) or connect a real booking system.
-    demoAvailability: true
+    // The club's booking system (Supabase project "nashira"). The publishable key is meant to be public:
+    // visitors can only see which times are taken and send a request; everything else is closed to them.
+    supabaseUrl: "https://gzjxurmktrmkuzigqyzw.supabase.co",
+    supabaseKey: "sb_publishable_BuzObh35eGZHFIcRI90yjg_gItnijrf"
   };
 
   var STORE_KEY = "nashira-bookings-v1";
@@ -107,18 +108,6 @@
   function fmtDay(d, opts) { return d.toLocaleDateString(locale(), opts); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
 
-  function hashStr(s) {
-    var h = 2166136261;
-    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return h >>> 0;
-  }
-  function rand(key) {
-    var x = (hashStr(key) + 0x6d2b79f5) | 0;
-    x = Math.imul(x ^ (x >>> 15), x | 1);
-    x ^= x + Math.imul(x ^ (x >>> 7), x | 61);
-    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
-  }
-
   function loadMine() {
     try { return JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch (e) { return []; }
   }
@@ -131,21 +120,44 @@
     return mine.some(function (b) { return b.date === dk && b.court === court && b.hour === hour; });
   }
 
-  /* Demo occupancy: realistic, stable per date/court/hour */
-  function isTaken(dk, court, hour) {
-    if (!CONFIG.demoAvailability) return false;
-    var d = parseKey(dk), wknd = d.getDay() === 0 || d.getDay() === 6;
-    var p;
-    if (hour < 10) p = 0.42;
-    else if (hour < 16) p = 0.22;
-    else if (hour < 18) p = 0.5;
-    else if (hour < 22) p = 0.72;
-    else p = 0.35;
-    if (wknd) p += 0.12;
-    var ahead = Math.round((d - parseKey(dateKey(new Date()))) / 864e5);
-    p -= Math.min(ahead, 10) * 0.025; // days further out are emptier
-    return rand(dk + "|" + court + "|" + hour) < p;
+  /* Real occupancy from the club's booking system: which court-hours are taken (no names, no phones).
+     Times are club time (Turkey, UTC+3 all year). */
+  var taken = {};                 // "YYYY-MM-DD|court|hour" -> true
+  var availability = "idle";      // idle | loading | ok | failed
+  function clubTime(ts) {
+    var d = new Date(new Date(ts).getTime() + 3 * 3600e3);
+    return { k: d.toISOString().slice(0, 10), m: d.getUTCHours() * 60 + d.getUTCMinutes() };
   }
+  function rpc(name, body) {
+    return fetch(CONFIG.supabaseUrl + "/rest/v1/rpc/" + name, {
+      method: "POST",
+      headers: { apikey: CONFIG.supabaseKey, "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) {
+        if (!r.ok) throw { code: (j && (j.message || j.code)) || "http_" + r.status };
+        return j;
+      });
+    });
+  }
+  function loadAvailability() {
+    if (!CONFIG.supabaseUrl) return Promise.resolve();
+    availability = "loading";
+    return rpc("court_availability", { p_from: dateKey(new Date()), p_days: CONFIG.daysAhead + 1 }).then(function (rows) {
+      var next = {};
+      (rows || []).forEach(function (b) {
+        var s = clubTime(b.starts_at), e = clubTime(b.ends_at), end = e.k !== s.k ? 1440 : e.m;
+        for (var h = Math.floor(s.m / 60); h * 60 < end; h++) next[s.k + "|" + b.court_id + "|" + h] = true;
+      });
+      taken = next;
+      availability = "ok";
+      rerenders.forEach(function (fn) { fn(); });
+    }, function () {
+      availability = "failed";   // requests are still checked by the club's system when sent
+      rerenders.forEach(function (fn) { fn(); });
+    });
+  }
+  function isTaken(dk, court, hour) { return !!taken[dk + "|" + court + "|" + hour]; }
   function isPast(dk, hour) {
     var now = new Date();
     return dk === dateKey(now) && hour <= now.getHours();
@@ -710,8 +722,8 @@
       if (email.value.trim() && !/^\S+@\S+\.\S+$/.test(email.value.trim())) { email.parentNode.classList.add("err"); ok = false; }
       if (!ok) { toast(t("checkFields")); return; }
 
-      var ref = "NSH-" + Math.random().toString(36).slice(2, 7).toUpperCase();
       var totalSum = computeTotal(items);
+      var form = this, submitBtn = $('button[type="submit"]', form);
 
       /* The request goes to the club on WhatsApp; the club confirms it there. */
       var labelText = function (id) { return $('label[for="' + id + '"]').textContent.trim().replace(/\s*\(.*\)$/, "").replace(/\?$/, ""); };
@@ -720,48 +732,92 @@
       });
       var optText = function (id) { var sel = $("#" + id); return sel.options[sel.selectedIndex].text.trim(); };
       var hello = bookType === "lesson" ? t("lessonHello") : bookType === "trial" ? t("trialHello") : t("bookHello");
-      var lines = [hello, "", t("ref") + ": " + ref, ""];
-      items.forEach(function (s) {
-        lines.push("• " + fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + " · " +
-          hh(s.hour) + "–" + hh(s.hour + 1) + " · " + t("court") + " " + s.court + (bookType === "trial" ? "" : " · " + money(slotPrice(s.hour))));
-      });
-      lines.push("");
-      if (bookType === "lesson") lines.push(labelText("fCoach") + ": " + optText("fCoach"));
+
+      // what the visitor chose, kept with the request for the club
+      var details = [];
+      if (bookType === "lesson") details.push(labelText("fCoach") + ": " + optText("fCoach"));
       if (bookType !== "court") {
-        lines.push(labelText("fFor") + ": " + optText("fFor"));
-        lines.push(labelText("fLevel") + ": " + optText("fLevel"));
+        details.push(labelText("fFor") + ": " + optText("fFor"));
+        details.push(labelText("fLevel") + ": " + optText("fLevel"));
       } else {
-        lines.push(labelText("fPlayers") + ": " + optText("fPlayers"));
+        details.push(labelText("fPlayers") + ": " + optText("fPlayers"));
       }
-      if (extras.length && bookType !== "trial") lines.push(t("extras") + ": " + extras.join(", "));
-      if (bookType !== "trial") lines.push(t("totalPay") + ": " + money(totalSum));
-      lines.push("");
-      lines.push(labelText("fName") + ": " + name.value.trim());
-      lines.push(labelText("fPhone") + ": " + phone.value.trim());
-      if (email.value.trim()) lines.push(labelText("fEmail") + ": " + email.value.trim());
-      var waUrl = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
-      window.open(waUrl, "_blank", "noopener");
-      $("#mRetry").href = waUrl;
+      if (extras.length && bookType !== "trial") details.push(t("extras") + ": " + extras.join(", "));
+      if (email.value.trim()) details.push(labelText("fEmail") + ": " + email.value.trim());
+      var extraSum = bookType === "trial" ? 0 : ($("#xRackets").checked ? CONFIG.rackets : 0) + ($("#xBalls").checked ? CONFIG.balls : 0);
 
-      mine = mine.concat(items.map(function (s) { return { ref: ref, date: s.date, court: s.court, hour: s.hour }; }));
-      saveMine(mine); // kept in memory for this visit even if storage is blocked
+      // neighbouring hours on the same court become one booking (17:00 + 18:00 = 17:00–19:00)
+      var slots = [];
+      items.forEach(function (s) {
+        var last = slots[slots.length - 1];
+        if (last && last.date === s.date && last.court === s.court && last.to === s.hour) last.to = s.hour + 1;
+        else slots.push({ date: s.date, court: s.court, from: s.hour, to: s.hour + 1 });
+      });
+      var stamp = function (dk, h) {
+        var d = h >= 24 ? dateKey(addDays(parseKey(dk), 1)) : dk;
+        return d + "T" + pad(h % 24) + ":00:00+03:00";
+      };
 
-      $("#mRef").textContent = ref;
-      $("#mTitle").textContent = t("mTitle", name.value.trim().split(" ")[0]);
-      $("#mList").innerHTML = items.map(function (s) {
-        return "<li><span>" + fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + " · " + hh(s.hour) +
-          "</span><span>" + (bookType === "lesson" ? t("lessonShort") + " · " : bookType === "trial" ? t("trialShort") + " · " : "") + t("court") + " " + s.court + "</span></li>";
-      }).join("") + (bookType === "trial" ? "" : "<li><span><b>" + t("totalPay") + "</b></span><span><b>" + money(totalSum) + "</b></span></li>");
-      openModal();
+      function whatsappText(refs) {
+        var lines = [hello, ""];
+        if (refs) lines.push(t("ref") + ": " + refs, "");
+        items.forEach(function (s) {
+          lines.push("• " + fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + " · " +
+            hh(s.hour) + "–" + hh(s.hour + 1) + " · " + t("court") + " " + s.court + (bookType === "trial" ? "" : " · " + money(slotPrice(s.hour))));
+        });
+        lines.push("");
+        details.forEach(function (l) { lines.push(l); });
+        if (bookType !== "trial") lines.push(t("totalPay") + ": " + money(totalSum));
+        lines.push("", labelText("fName") + ": " + name.value.trim(), labelText("fPhone") + ": " + phone.value.trim());
+        return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
+      }
 
-      selected = {};
-      this.reset();
-      $$("#extras input").forEach(function (i) { i.checked = false; });
-      renderGrid(); renderSummary();
+      function showDone(refs, savedOk) {
+        var waUrl = whatsappText(refs);
+        $("#mRetry").href = waUrl;
+        $("#mText").textContent = savedOk ? t("requestSaved") : t("requestNotSaved");
+        mine = mine.concat(items.map(function (s) { return { ref: refs || "", date: s.date, court: s.court, hour: s.hour }; }));
+        saveMine(mine); // kept in memory for this visit even if storage is blocked
+        $("#mRef").textContent = refs || "";
+        $("#mRef").style.display = refs ? "" : "none";
+        $("#mTitle").textContent = t("mTitle", name.value.trim().split(" ")[0]);
+        $("#mList").innerHTML = items.map(function (s) {
+          return "<li><span>" + fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + " · " + hh(s.hour) +
+            "</span><span>" + (bookType === "lesson" ? t("lessonShort") + " · " : bookType === "trial" ? t("trialShort") + " · " : "") + t("court") + " " + s.court + "</span></li>";
+        }).join("") + (bookType === "trial" ? "" : "<li><span><b>" + t("totalPay") + "</b></span><span><b>" + money(totalSum) + "</b></span></li>");
+        openModal();
+        selected = {};
+        form.reset();
+        $$("#extras input").forEach(function (i) { i.checked = false; });
+        renderGrid(); renderSummary();
+      }
+
+      /* 1. save the request in the club's system (the time is held at once)
+         2. the visitor sends it on WhatsApp from the confirmation window; the club confirms there */
+      submitBtn.disabled = true;
+      submitBtn.classList.add("busy");
+      rpc("request_booking", {
+        p_name: name.value.trim(), p_phone: phone.value.trim(), p_kind: bookType,
+        p_slots: slots.map(function (s) { return { court: s.court, starts_at: stamp(s.date, s.from), ends_at: stamp(s.date, s.to) }; }),
+        p_details: details.join("\n"), p_extra: extraSum
+      }).then(function (rows) {
+        showDone((rows || []).map(function (r) { return r.r_ref; }).join(", "), true);
+        loadAvailability();
+      }, function (err) {
+        var code = String((err && err.code) || "");
+        if (/no_overlap|past_booking/.test(code)) { toast(t("slotGone")); loadAvailability(); }
+        else if (/too_many/.test(code)) toast(t("tooMany"));
+        else if (/bad_phone/.test(code)) { phone.parentNode.classList.add("err"); toast(t("checkFields")); }
+        else if (/bad_name/.test(code)) { name.parentNode.classList.add("err"); toast(t("checkFields")); }
+        else showDone("", false);   // the system could not be reached: the WhatsApp message alone still works
+      }).then(function () {
+        submitBtn.classList.remove("busy");
+        renderSummary();   // re-enables the button only if something is still selected
+      });
     });
 
     var modal = $("#modal");
-    function openModal() { modal.classList.add("open"); $("#mClose").focus(); }
+    function openModal() { modal.classList.add("open"); $("#mRetry").focus(); }
     function closeModal() { modal.classList.remove("open"); }
     $("#mClose").addEventListener("click", closeModal);
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
@@ -786,4 +842,9 @@
 
   /* ---------- Go ---------- */
   applyLang();
+  if (grid || todayRows) {
+    loadAvailability();
+    setInterval(function () { if (!document.hidden) loadAvailability(); }, 60000);
+    document.addEventListener("visibilitychange", function () { if (!document.hidden) loadAvailability(); });
+  }
 })();

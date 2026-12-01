@@ -1363,3 +1363,4 @@ h2 { font-size: clamp(34px, 4.2vw, 58px); line-height: 1.05; }
   .section { padding: 56px 0; }
   .statement { padding: 64px 0; }
 }
+.btn.busy { opacity: .6; pointer-events: none; cursor: progress; }   /* booking request being saved */

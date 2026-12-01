@@ -37,6 +37,9 @@
       prevDay: "Previous day", nextDay: "Next day", prevWeek: "Previous week", nextWeek: "Next week", free: "free",
       noPhone: "no phone", noClientsFound: "No clients found.", noClients: "No clients yet.", upcoming: "Upcoming",
       pastVisits: function (n) { return "Past (" + n + (n === 1 ? " visit)" : " visits)"); }, noneYet: "None.", bookForClient: "+ Booking for this client",
+      requestsTitle: function (n) { return "Website requests waiting (" + n + ")"; }, requestedAgo: function (w) { return "sent " + w; },
+      decline: "Decline", confirmDecline: function (r) { return "Decline request " + r + "? The time becomes free again. Let the client know on WhatsApp."; },
+      pickTrainerToConfirm: "Choose the trainer for this lesson, then press Save to confirm it.", h_expired: "Released automatically: not confirmed in time",
       undo: "Undo", keep: "Keep booking", priceLbl: "Price", e_client: "Choose a client for a lesson or trial lesson.",
       kind_court: "Court hire", kind_lesson: "Lesson", kind_trial: "Trial lesson", legendMine: "Created by me",
       mineTitle: "My upcoming bookings", mineHint: "Bookings you created or where you are the trainer, next 30 days.",
@@ -93,6 +96,9 @@
       prevDay: "Önceki gün", nextDay: "Sonraki gün", prevWeek: "Önceki hafta", nextWeek: "Sonraki hafta", free: "boş",
       noPhone: "telefon yok", noClientsFound: "Müşteri bulunamadı.", noClients: "Henüz müşteri yok.", upcoming: "Yaklaşan",
       pastVisits: function (n) { return "Geçmiş (" + n + " ziyaret)"; }, noneYet: "Yok.", bookForClient: "+ Bu müşteriye rezervasyon",
+      requestsTitle: function (n) { return "Bekleyen web talepleri (" + n + ")"; }, requestedAgo: function (w) { return "gönderildi: " + w; },
+      decline: "Reddet", confirmDecline: function (r) { return r + " numaralı talep reddedilsin mi? Saat yeniden boşa çıkar. Müşteriye WhatsApp'tan haber verin."; },
+      pickTrainerToConfirm: "Bu ders için antrenörü seçin, sonra onaylamak için Kaydet'e basın.", h_expired: "Otomatik olarak serbest bırakıldı: zamanında onaylanmadı",
       undo: "Geri al", keep: "Rezervasyonu koru", priceLbl: "Fiyat", e_client: "Ders ya da deneme dersi için müşteri seçin.",
       kind_court: "Kort kiralama", kind_lesson: "Ders", kind_trial: "Deneme dersi", legendMine: "Benim oluşturduklarım",
       mineTitle: "Yaklaşan rezervasyonlarım", mineHint: "Oluşturduğunuz ya da antrenörü olduğunuz rezervasyonlar, önümüzdeki 30 gün.",
@@ -149,6 +155,9 @@
       prevDay: "Предыдущий день", nextDay: "Следующий день", prevWeek: "Предыдущая неделя", nextWeek: "Следующая неделя", free: "свободно",
       noPhone: "нет телефона", noClientsFound: "Клиенты не найдены.", noClients: "Клиентов пока нет.", upcoming: "Предстоящие",
       pastVisits: function (n) { var m10 = n % 10, m100 = n % 100; return "Прошедшие (" + n + (m10 === 1 && m100 !== 11 ? " визит)" : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? " визита)" : " визитов)"); }, noneYet: "Нет.", bookForClient: "+ Бронь для клиента",
+      requestsTitle: function (n) { return "Заявки с сайта ждут ответа (" + n + ")"; }, requestedAgo: function (w) { return "отправлена " + w; },
+      decline: "Отклонить", confirmDecline: function (r) { return "Отклонить заявку " + r + "? Время снова станет свободным. Сообщите клиенту в WhatsApp."; },
+      pickTrainerToConfirm: "Выберите тренера для урока и нажмите «Сохранить», чтобы подтвердить.", h_expired: "Снята автоматически: не подтверждена вовремя",
       undo: "Вернуть", keep: "Оставить бронь", priceLbl: "Цена", e_client: "Для урока или пробного занятия выберите клиента.",
       kind_court: "Аренда корта", kind_lesson: "Урок", kind_trial: "Пробный урок", legendMine: "Созданы мной",
       mineTitle: "Мои ближайшие брони", mineHint: "Брони, которые вы создали или где вы тренер, на 30 дней вперёд.",
@@ -457,6 +466,7 @@
     var from = week ? mondayOf(day) : day, to = week ? addDays(from, 7) : addDays(day, 1);
     $("#dayPick").value = day;
     $("#dayStatus").textContent = t("loading");
+    loadRequests();
     dayBookings = dayBookings.filter(function (b) { return span(b).day === day; });
     renderDay();
     sb.from("bookings").select("*, client:clients(id, full_name, phone)")
@@ -471,6 +481,33 @@
         renderDay();
       });
   }
+
+  /* requests from the website waiting for the admin (they are released automatically after 12 hours) */
+  var requestRows = [], reqSeq = 0;
+  function loadRequests() {
+    var box = $("#requestsBox");
+    if (!isAdmin()) { box.hidden = true; return; }
+    var seq = ++reqSeq;
+    sb.from("bookings").select("*, client:clients(id, full_name, phone)").eq("status", "pending")
+      .gte("starts_at", new Date().toISOString()).order("starts_at").limit(30).then(function (r) {
+        if (seq !== reqSeq || r.error) return;
+        requestRows = r.data || [];
+        box.hidden = !requestRows.length;
+        if (!requestRows.length) return;
+        box.innerHTML = "<h2>" + esc(t("requestsTitle", requestRows.length)) + "</h2>" + requestRows.map(function (b) {
+          var sp = span(b);
+          return '<button type="button" class="req" data-id="' + b.id + '"><span class="when">' +
+            esc(fmtDay(sp.day, { weekday: "short", day: "numeric", month: "short" })) + "<b>" + hm(sp.s) + "–" + hm(sp.e) + "</b></span>" +
+            '<span class="main"><b>' + esc(whoOf(b)) + "</b><small>" + '<span class="pill ' + b.kind + '">' + esc(t("kind_" + b.kind)) + "</span> " +
+            esc(t("courtN", b.court_id)) + " · " + esc(t("requestedAgo", fmtStamp(b.created_at))) + "</small></span>" +
+            '<span class="go" aria-hidden="true">›</span></button>';
+        }).join("");
+      });
+  }
+  $("#requestsBox").addEventListener("click", function (e) {
+    var it = e.target.closest("[data-id]");
+    if (it) openDetail(requestRows.find(function (b) { return String(b.id) === it.getAttribute("data-id"); }));
+  });
 
   // share of court time as text: "<1" rather than a misleading "0" when a little is booked
   function pctText(f) { var p = Math.round(f * 100); return f > 0 && p < 1 ? "<1" : String(p); }
@@ -737,13 +774,13 @@
 
     var acts = "";
     if (canEdit(b)) {
-      if (b.status !== "cancelled") acts += '<button class="btn danger" data-act="cancel">' + esc(t("cancelBooking")) + "</button>";
+      if (b.status !== "cancelled") acts += '<button class="btn danger" data-act="cancel">' + esc(b.status === "pending" ? t("decline") : t("cancelBooking")) + "</button>";
       if (b.status === "cancelled") acts += '<button class="btn" data-act="restore">' + esc(t("restore")) + "</button>";
     }
     acts += '<span class="spacer"></span><button class="btn" data-close>' + esc(t("close")) + "</button>";
     if (canEdit(b)) {
-      if (isAdmin() && b.status === "pending") acts += '<button class="btn" data-act="confirm">' + esc(t("confirm")) + "</button>";
-      if (b.status !== "cancelled") acts += '<button class="btn primary" data-act="edit">' + esc(t("edit")) + "</button>";
+      if (b.status !== "cancelled") acts += '<button class="btn' + (b.status === "pending" && isAdmin() ? "" : " primary") + '" data-act="edit">' + esc(t("edit")) + "</button>";
+      if (isAdmin() && b.status === "pending") acts += '<button class="btn primary" data-act="confirm">' + esc(t("confirm")) + "</button>";
     }
     $("#detailActions").innerHTML = acts;
     $("#detailDlg").showModal();
@@ -755,6 +792,10 @@
       var box = $("#historyBox");
       if (!box || detailB !== b || r.error || !r.data || !r.data.length) return;
       box.innerHTML = "<h3>" + esc(t("history")) + "</h3><ul>" + r.data.map(function (h) {
+        // no person: the website created it, or the system released an unconfirmed request
+        if (!h.changed_by && h.action === "cancelled") {
+          return "<li>" + esc(t("h_expired")) + " <small>" + esc(fmtStamp(h.changed_at)) + "</small></li>";
+        }
         var who = h.changed_by ? staffName(h.changed_by) : t("website"), what = "";
         if (h.action === "changed" && h.before && h.after) {
           var seen = {};
@@ -773,7 +814,18 @@
     if (!a || !detailB) return;
     var b = detailB, act = a.getAttribute("data-act");
     if (act === "edit") { $("#detailDlg").close(); return openBookingForm(b); }
-    var go = act === "cancel" ? ask(t("confirmCancel", b.ref), t("cancelBooking"), t("keep"), true) : Promise.resolve(true);
+    // a website lesson or trial arrives without a trainer: choose one in the form, which saves it as confirmed
+    if (act === "confirm" && b.kind !== "court" && !b.trainer_id) {
+      $("#detailDlg").close();
+      openBookingForm(b);
+      $("#fStatus").value = "confirmed";
+      $("#fTrainer").focus();
+      return showErr($("#bookingError"), t("pickTrainerToConfirm"));
+    }
+    var pendingNow = b.status === "pending";
+    var go = act === "cancel"
+      ? ask(pendingNow ? t("confirmDecline", b.ref) : t("confirmCancel", b.ref), pendingNow ? t("decline") : t("cancelBooking"), t("keep"), true)
+      : Promise.resolve(true);
     go.then(function (yes) {
       if (!yes) return;
       var status = act === "cancel" ? "cancelled" : "confirmed";
@@ -787,7 +839,11 @@
           toast(t("cancelledMsg"), t("undo"), function () {
             setStatus(b.id, b.status).then(function (m2) { toast(m2 || t("restoredMsg")); refresh(); });   // back to what it was
           });
-        } else toast(act === "restore" ? t("restoredMsg") : t("confirmedMsg"));
+        } else if (act === "confirm") {
+          var link = waConfirmLink(b, b.client, lang);   // tell the client it's confirmed
+          if (link) toast(t("confirmedMsg"), t("sendWa"), function () { window.open(link, "_blank", "noopener"); });
+          else toast(t("confirmedMsg"));
+        } else toast(t("restoredMsg"));
         refresh();
       });
     });
@@ -1053,7 +1109,8 @@
     }
     if (!k) return showErr(err, t("e_hours"));
     if (start + dur > CLUB.close) return showErr(err, t("e_hours"));
-    if (kind !== "court" && !trainer) return showErr(err, t("e_trainer"));
+    var finalStatus = !$("#statusField").hidden ? $("#fStatus").value : editing ? editing.status : "confirmed";
+    if (kind !== "court" && !trainer && finalStatus === "confirmed") return showErr(err, t("e_trainer"));
     if (kind !== "court" && !pickedClient && !newClient) return showErr(err, t("e_client"));
     if (!pickedClient && !newClient && !trainer) return showErr(err, t("e_person"));
     if (!isAdmin() && new Date(iso(k, start)) < new Date()) return showErr(err, t("e_past"));

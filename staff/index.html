@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="staff.css?v=3">
+  <link rel="stylesheet" href="staff.css?v=5">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231b2a5c'/%3E%3Cpolygon fill='none' stroke='%23f26b1d' stroke-width='6' points='50.0,11.0 61.4,22.4 77.6,22.4 77.6,38.6 89.0,50.0 77.6,61.4 77.6,77.6 61.4,77.6 50.0,89.0 38.6,77.6 22.4,77.6 22.4,61.4 11.0,50.0 22.4,38.6 22.4,22.4 38.6,22.4'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -32,9 +32,18 @@
     <header class="topbar">
       <div class="brand small"><span class="brand-name">NASHIRA</span><span class="brand-sub" data-t="staffArea">Staff area</span></div>
       <nav class="tabs" role="tablist">
-        <button role="tab" data-view="day" data-t="tabDay">Day</button>
-        <button role="tab" data-view="mine" data-t="tabMine">My bookings</button>
-        <button role="tab" data-view="staff" data-t="tabStaff" class="admin-only">Staff</button>
+        <button role="tab" data-view="day">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <span data-t="tabDay">Day</span>
+        </button>
+        <button role="tab" data-view="mine">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>
+          <span data-t="tabMine">My bookings</span>
+        </button>
+        <button role="tab" data-view="staff" class="admin-only">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4.2 4 1.7 4.5 4.3"/></svg>
+          <span data-t="tabStaff">Staff</span>
+        </button>
       </nav>
       <div class="me">
         <button class="link" id="meBtn" aria-haspopup="true" aria-expanded="false"><span id="meName"></span> ▾</button>
@@ -51,25 +60,35 @@
       <div class="daybar">
         <div class="daynav">
           <button class="btn icon" id="prevDay" aria-label="Previous day">‹</button>
-          <button class="btn" id="todayBtn" data-t="today">Today</button>
+          <div class="day-pick">
+            <button type="button" class="day-title" id="dayTitleBtn"><h1 id="dayTitle"></h1><span class="caret" aria-hidden="true">▾</span></button>
+            <input type="date" id="dayPick" tabindex="-1" aria-hidden="true">
+          </div>
           <button class="btn icon" id="nextDay" aria-label="Next day">›</button>
-          <input type="date" id="dayPick" aria-label="Date">
+          <button class="btn" id="todayBtn" data-t="today">Today</button>
         </div>
-        <h1 id="dayTitle"></h1>
         <div class="dayopts">
+          <div class="mode" role="group" id="modeSeg">
+            <button type="button" data-mode="list" data-t="modeList">List</button>
+            <button type="button" data-mode="grid" data-t="modeGrid">Grid</button>
+          </div>
           <label class="check"><input type="checkbox" id="showCancelled"> <span data-t="showCancelled">Show cancelled</span></label>
-          <button class="btn primary" id="newBtn" data-t="newBooking">+ New booking</button>
+          <button class="btn primary desk-only" id="newBtn" data-t="newBooking">+ New booking</button>
         </div>
       </div>
-      <div class="legend">
+      <div class="weekstrip" id="weekStrip" role="group"></div>
+      <p class="status-line" id="dayStatus" aria-live="polite"></p>
+      <div class="legend grid-only">
         <span class="k court" data-t="kind_court">Court hire</span>
         <span class="k lesson" data-t="kind_lesson">Lesson</span>
         <span class="k trial" data-t="kind_trial">Trial</span>
         <span class="k mine" data-t="legendMine">Created by me</span>
       </div>
-      <div class="grid-wrap" id="gridWrap"><div class="grid" id="grid"></div></div>
-      <p class="status-line" id="dayStatus" aria-live="polite"></p>
+      <div class="agenda list-only" id="agenda"></div>
+      <div class="grid-wrap grid-only" id="gridWrap"><div class="grid" id="grid"></div></div>
     </section>
+
+    <button class="fab" id="fab" type="button" aria-label="New booking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 
     <!-- my bookings -->
     <section id="mineView" class="view" hidden>
@@ -186,10 +205,20 @@
     </form>
   </dialog>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="askDlg" class="dlg small">
+    <div>
+      <div class="body ask-body"><p id="askText"></p></div>
+      <footer>
+        <button type="button" class="btn" id="askNo"></button>
+        <button type="button" class="btn primary" id="askYes"></button>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" id="toastAction" hidden></button></div>
 
   <script src="config.js?v=2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
-  <script src="staff.js?v=3"></script>
+  <script src="staff.js?v=5"></script>
 </body>
 </html>

@@ -16,7 +16,8 @@
     tz: "Europe/Istanbul",
     offsetMin: 180       // Turkey is UTC+3 all year
   };
-  var ROW = 26;          // px per half hour in the day grid
+  var ROW = 26;          // px per half hour in the day grid (taller on phones, see phoneSize)
+  var phoneSize = window.matchMedia("(max-width: 700px)");
   var DURATIONS = [30, 60, 90, 120, 150, 180, 240];
 
   /* ---------- texts ---------- */
@@ -26,6 +27,9 @@
       email: "Email", password: "Password", signIn: "Sign in", forgotHint: "Forgot your password? Ask the club admin to set a new one.",
       tabDay: "Day", tabMine: "My bookings", tabStaff: "Staff", changePassword: "Change my password", signOut: "Sign out",
       today: "Today", showCancelled: "Show cancelled", newBooking: "+ New booking",
+      modeList: "List", modeGrid: "Grid", allFree: "All courts free", dayOver: "No more free times today.",
+      freeCourts: function (c) { return "Free: " + (c.length === 1 ? "court " : "courts ") + c.join(", "); },
+      undo: "Undo", keep: "Keep booking", priceLbl: "Price", e_client: "Choose a client for a lesson or trial lesson.",
       kind_court: "Court hire", kind_lesson: "Lesson", kind_trial: "Trial lesson", legendMine: "Created by me",
       mineTitle: "My upcoming bookings", mineHint: "Bookings you created or where you are the trainer, next 30 days.",
       staffTitle: "Staff", addStaff: "+ Add staff member",
@@ -71,6 +75,9 @@
       email: "E-posta", password: "Şifre", signIn: "Giriş yap", forgotHint: "Şifrenizi mi unuttunuz? Kulüp yöneticisinden yeni şifre isteyin.",
       tabDay: "Gün", tabMine: "Rezervasyonlarım", tabStaff: "Personel", changePassword: "Şifremi değiştir", signOut: "Çıkış yap",
       today: "Bugün", showCancelled: "İptalleri göster", newBooking: "+ Yeni rezervasyon",
+      modeList: "Liste", modeGrid: "Tablo", allFree: "Tüm kortlar boş", dayOver: "Bugün için başka boş saat yok.",
+      freeCourts: function (c) { return "Boş: kort " + c.join(", "); },
+      undo: "Geri al", keep: "Rezervasyonu koru", priceLbl: "Fiyat", e_client: "Ders ya da deneme dersi için müşteri seçin.",
       kind_court: "Kort kiralama", kind_lesson: "Ders", kind_trial: "Deneme dersi", legendMine: "Benim oluşturduklarım",
       mineTitle: "Yaklaşan rezervasyonlarım", mineHint: "Oluşturduğunuz ya da antrenörü olduğunuz rezervasyonlar, önümüzdeki 30 gün.",
       staffTitle: "Personel", addStaff: "+ Personel ekle",
@@ -116,6 +123,9 @@
       email: "Эл. почта", password: "Пароль", signIn: "Войти", forgotHint: "Забыли пароль? Попросите администратора клуба задать новый.",
       tabDay: "День", tabMine: "Мои брони", tabStaff: "Сотрудники", changePassword: "Сменить пароль", signOut: "Выйти",
       today: "Сегодня", showCancelled: "Показать отменённые", newBooking: "+ Новая бронь",
+      modeList: "Список", modeGrid: "Сетка", allFree: "Все корты свободны", dayOver: "На сегодня свободного времени больше нет.",
+      freeCourts: function (c) { return "Свободно: " + (c.length === 1 ? "корт " : "корты ") + c.join(", "); },
+      undo: "Вернуть", keep: "Оставить бронь", priceLbl: "Цена", e_client: "Для урока или пробного занятия выберите клиента.",
       kind_court: "Аренда корта", kind_lesson: "Урок", kind_trial: "Пробный урок", legendMine: "Созданы мной",
       mineTitle: "Мои ближайшие брони", mineHint: "Брони, которые вы создали или где вы тренер, на 30 дней вперёд.",
       staffTitle: "Сотрудники", addStaff: "+ Добавить сотрудника",
@@ -197,12 +207,43 @@
     else if (/^5\d{9}$/.test(d)) d = "90" + d;
     return d.length >= 10 ? "https://wa.me/" + d : null;
   }
-  var toastTimer;
-  function toast(msg) {
-    var el = $("#toast"); el.textContent = msg; el.classList.add("show");
-    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3000);
+  var toastTimer, toastFn = null;
+  // toast(message) — or toast(message, buttonLabel, onClick) for a short-lived "Undo"
+  function toast(msg, actionLabel, onAction) {
+    var el = $("#toast"), btn = $("#toastAction");
+    $("#toastText").textContent = msg;
+    toastFn = onAction || null;
+    btn.hidden = !onAction; btn.textContent = actionLabel || "";
+    el.classList.toggle("has-action", !!onAction);
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); toastFn = null; }, onAction ? 7000 : 3000);
   }
-  function showErr(el, msg) { el.textContent = msg || ""; el.hidden = !msg; }
+  $("#toastAction").addEventListener("click", function () {
+    var fn = toastFn; toastFn = null;
+    $("#toast").classList.remove("show");
+    if (fn) fn();
+  });
+
+  // a styled yes/no question instead of the browser's grey confirm box; resolves true / false
+  function ask(text, yesLabel, noLabel, danger) {
+    return new Promise(function (resolve) {
+      var d = $("#askDlg"), yes = $("#askYes"), no = $("#askNo");
+      $("#askText").textContent = text;
+      yes.textContent = yesLabel; no.textContent = noLabel;
+      yes.className = "btn " + (danger ? "danger-solid" : "primary");
+      var done = function (v) { yes.onclick = no.onclick = null; d.onclose = null; if (d.open) d.close(); resolve(v); };
+      yes.onclick = function () { done(true); };
+      no.onclick = function () { done(false); };
+      d.onclose = function () { done(false); };
+      d.showModal();
+      no.focus();
+    });
+  }
+  function showErr(el, msg) {
+    el.textContent = msg || ""; el.hidden = !msg;
+    if (msg && el.closest("dialog")) el.scrollIntoView({ block: "nearest", behavior: "smooth" });   // long forms on phones
+  }
 
   function errText(err) {
     if (!err) return t("e_generic");
@@ -212,6 +253,7 @@
     if (/bookings_open_hours|bookings_time_order/.test(m)) return t("e_hours");
     if (/bookings_half_hours/.test(m)) return t("e_half");
     if (/bookings_lesson_needs_trainer/.test(m)) return t("e_trainer");
+    if (/bookings_lesson_needs_client/.test(m)) return t("e_client");
     if (/bookings_has_person/.test(m)) return t("e_person");
     if (/past_booking/.test(m)) return t("e_past");
     if (/booking_started/.test(m)) return t("e_started");
@@ -241,6 +283,7 @@
       }).join("");
     });
     fillDurations();
+    $("#fab").setAttribute("aria-label", t("newBooking").replace(/^\+\s*/, ""));
     if (me) render();
   }
   document.addEventListener("click", function (e) {
@@ -309,6 +352,7 @@
   function setView(v) {
     if (v === "staff" && !isAdmin()) v = "day";
     view = v;
+    document.body.setAttribute("data-view", v);
     $$(".tabs [data-view]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-view") === v)); });
     $("#dayView").hidden = v !== "day"; $("#mineView").hidden = v !== "mine"; $("#staffView").hidden = v !== "staff";
     refresh();
@@ -326,21 +370,59 @@
   }
 
   /* ---------- day view ---------- */
-  $("#prevDay").addEventListener("click", function () { day = addDays(day, -1); loadDay(); });
-  $("#nextDay").addEventListener("click", function () { day = addDays(day, 1); loadDay(); });
-  $("#todayBtn").addEventListener("click", function () { day = todayKey(); loadDay(); });
-  $("#dayPick").addEventListener("change", function () { if (this.value) { day = this.value; loadDay(); } });
+  var MODE_KEY = "nashira-staff-mode";
+  var mode = (function () {
+    try { var s = localStorage.getItem(MODE_KEY); if (s === "list" || s === "grid") return s; } catch (e) { /* blocked */ }
+    return phoneSize.matches ? "list" : "grid";
+  })();
+  function setMode(m) {
+    mode = m;
+    try { localStorage.setItem(MODE_KEY, m); } catch (e) { /* blocked */ }
+    renderDay();
+  }
+  $$("#modeSeg [data-mode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+
+  function goDay(k) { if (k && k !== day) { day = k; loadDay(); } }
+  $("#prevDay").addEventListener("click", function () { goDay(addDays(day, -1)); });
+  $("#nextDay").addEventListener("click", function () { goDay(addDays(day, 1)); });
+  $("#todayBtn").addEventListener("click", function () { goDay(todayKey()); });
+  $("#dayPick").addEventListener("change", function () { goDay(this.value); });
+  // the day title is the date picker, so the date is shown once
+  $("#dayTitleBtn").addEventListener("click", function () {
+    var p = $("#dayPick");
+    try { p.showPicker(); } catch (e) { p.focus(); p.click(); }
+  });
   $("#showCancelled").addEventListener("change", function () { showCancelled = this.checked; renderDay(); });
-  $("#newBtn").addEventListener("click", function () {
+  $("#weekStrip").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-day]");
+    if (b) goDay(b.getAttribute("data-day"));
+  });
+
+  function newBookingNow() {
     var start = day === todayKey() ? Math.max(CLUB.open, Math.ceil((minOf(new Date()) + 1) / 30) * 30) : 10 * 60;
     openBookingForm(null, { court: 1, start: Math.min(start, CLUB.close - 60) });
-  });
+  }
+  $("#newBtn").addEventListener("click", newBookingNow);
+  $("#fab").addEventListener("click", newBookingNow);
+
+  // swipe left / right on the list to change day
+  (function () {
+    var x0 = null, y0 = null, el = $("#agenda");
+    el.addEventListener("touchstart", function (e) { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) goDay(addDays(day, dx < 0 ? 1 : -1));
+    }, { passive: true });
+  })();
 
   var loadSeq = 0;
   function loadDay() {
     var seq = ++loadSeq;
     $("#dayPick").value = day;
     $("#dayStatus").textContent = t("loading");
+    dayBookings = dayBookings.filter(function (b) { return span(b).day === day; });
     renderDay();
     sb.from("bookings").select("*, client:clients(id, full_name, phone)")
       .gte("starts_at", iso(day, 0)).lt("starts_at", iso(day, 1440)).order("starts_at")
@@ -352,9 +434,95 @@
       });
   }
 
+  function renderWeek() {
+    var d = new Date(day + "T12:00:00Z"), dow = (d.getUTCDay() + 6) % 7, monday = addDays(day, -dow), today = todayKey(), html = "";
+    for (var i = 0; i < 7; i++) {
+      var k = addDays(monday, i), dd = new Date(k + "T12:00:00Z");
+      html += '<button type="button" data-day="' + k + '" aria-pressed="' + (k === day) + '"' + (k === today ? ' class="is-today"' : "") +
+        ' aria-label="' + esc(fmtDay(k)) + '"><small>' + esc(dd.toLocaleDateString(t("locale"), { weekday: "short", timeZone: "UTC" })) +
+        "</small><b>" + dd.getUTCDate() + "</b></button>";
+    }
+    $("#weekStrip").innerHTML = html;
+  }
+
   function renderDay() {
-    var k = day, isToday = k === todayKey(), nowM = minOf(new Date()), past = k < todayKey();
+    var k = day, isToday = k === todayKey();
+    ROW = phoneSize.matches ? 36 : 26;
     $("#dayTitle").textContent = fmtDay(k);
+    $("#dayPick").value = k;
+    $("#todayBtn").hidden = isToday;
+    $("#dayView").classList.toggle("mode-list", mode === "list");
+    $("#dayView").classList.toggle("mode-grid", mode === "grid");
+    $$("#modeSeg [data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === mode)); });
+    renderWeek();
+    var active = dayBookings.filter(function (b) { return b.status !== "cancelled"; }).length;
+    $("#dayStatus").textContent = active ? t("count", active) : t("noBookings");
+    if (mode === "list") renderAgenda(); else renderGrid();
+  }
+
+  function whoOf(b) { return b.client ? b.client.full_name : staffName(b.trainer_id); }
+
+  /* list view: bookings in time order, with the free times between them (tap a free time to book it) */
+  function renderAgenda() {
+    var k = day, today = todayKey(), nowM = minOf(new Date());
+    var from = k < today ? CLUB.close : k === today ? Math.max(CLUB.open, Math.floor(nowM / 30) * 30) : CLUB.open;
+    var active = dayBookings.filter(function (b) { return b.status !== "cancelled"; });
+    var spans = active.map(function (b) { return { c: b.court_id, sp: span(b) }; });
+    var items = [];
+
+    // free times: group consecutive half hours that have the same free courts
+    var run = null;
+    for (var m = from; m < CLUB.close; m += 30) {
+      var free = [];
+      for (var c = 1; c <= CLUB.courts; c++) {
+        if (!spans.some(function (x) { return x.c === c && x.sp.s <= m && x.sp.e > m; })) free.push(c);
+      }
+      var key = free.join(",");
+      if (run && run.key === key && run.e === m) run.e = m + 30;
+      else { run = free.length ? { type: "free", s: m, e: m + 30, key: key, courts: free } : null; if (run) items.push(run); }
+      if (!free.length) run = null;
+    }
+
+    dayBookings.filter(function (b) { return showCancelled || b.status !== "cancelled"; }).forEach(function (b) {
+      items.push({ type: "bk", s: span(b).s, b: b });
+    });
+    items.sort(function (a, b) { return a.s - b.s || (a.type === "bk" ? -1 : 1); });
+
+    var html = items.map(function (it) {
+      if (it.type === "free") {
+        var label = it.courts.length === CLUB.courts ? t("allFree") : t("freeCourts", it.courts);
+        return '<button type="button" class="free-row" data-start="' + it.s + '" data-court="' + it.courts[0] + '">' +
+          '<span class="time">' + hm(it.s) + "–" + hm(it.e) + "</span><span class=\"what\">" + esc(label) + "</span>" +
+          '<span class="plus" aria-hidden="true">+</span></button>';
+      }
+      var b = it.b, sp = span(b);
+      var trainerLine = b.trainer_id && b.client ? esc(staffName(b.trainer_id)) : "";
+      return '<button type="button" class="card ' + b.kind + (b.created_by === me.id ? " mine" : "") + (b.status !== "confirmed" ? " " + b.status : "") + '" data-id="' + b.id + '">' +
+        '<span class="time">' + hm(sp.s) + "–" + hm(sp.e) + "<small>" + esc(t("courtN", b.court_id)) + "</small></span>" +
+        '<span class="main"><b>' + esc(whoOf(b)) + "</b>" +
+        '<small><span class="pill ' + b.kind + '">' + esc(t("kind_" + b.kind)) + "</span>" +
+        (b.status === "pending" ? ' <span class="pill pending">' + esc(t("st_pending")) + "</span>" : "") +
+        (b.status === "cancelled" ? ' <span class="pill cancelled">' + esc(t("st_cancelled")) + "</span>" : "") +
+        (trainerLine ? " " + trainerLine : "") + "</small></span></button>";
+    }).join("");
+
+    if (k >= today && from >= CLUB.close && !items.some(function (i) { return i.type === "free"; })) {
+      html += '<p class="empty">' + esc(t("dayOver")) + "</p>";
+    }
+    if (!html) html = '<p class="empty">' + esc(t("noBookings")) + "</p>";
+    $("#agenda").innerHTML = html;
+  }
+
+  $("#agenda").addEventListener("click", function (e) {
+    var card = e.target.closest(".card");
+    if (card) return openDetail(dayBookings.find(function (b) { return String(b.id) === card.getAttribute("data-id"); }));
+    var fr = e.target.closest(".free-row");
+    if (fr) openBookingForm(null, { court: +fr.getAttribute("data-court"), start: +fr.getAttribute("data-start") });
+  });
+
+  /* grid view: courts side by side */
+  function renderGrid() {
+    var k = day, isToday = k === todayKey(), nowM = minOf(new Date()), past = k < todayKey();
     var g = $("#grid");
     g.style.setProperty("--row", ROW + "px");
     g.style.setProperty("--courts", CLUB.courts);
@@ -373,11 +541,11 @@
       }
       visible.filter(function (b) { return b.court_id === c; }).forEach(function (b) {
         var sp = span(b), top = (sp.s - CLUB.open) / 30 * ROW, h = (sp.e - sp.s) / 30 * ROW - 2;
-        var who = b.client ? b.client.full_name : staffName(b.trainer_id);
-        var line2 = b.kind === "court" ? t("kind_court") : t("kind_" + b.kind) + (b.trainer_id && b.client ? " · " + staffName(b.trainer_id) : "");
+        var line2 = t("kind_" + b.kind) + (b.trainer_id && b.client ? " · " + staffName(b.trainer_id) : "");
         html += '<button class="bk ' + b.kind + (b.created_by === me.id ? " mine" : "") + (b.status !== "confirmed" ? " " + b.status : "") +
           '" data-id="' + b.id + '" style="top:' + (top + 1) + "px;height:" + h + 'px">' +
-          "<b>" + hm(sp.s) + "–" + hm(sp.e) + " " + esc(who) + "</b>" + (h > 30 ? "<span>" + esc(line2) + "</span>" : "") + "</button>";
+          '<span class="t">' + hm(sp.s) + "–" + hm(sp.e) + "</span><b>" + esc(whoOf(b)) + "</b>" +
+          (h > 2 * ROW - 6 ? "<span>" + esc(line2) + "</span>" : "") + "</button>";
       });
       html += "</div>";
     }
@@ -385,9 +553,17 @@
     g.innerHTML = html;
     var nl = $("#nowLine");
     if (nl) nl.style.top = ($(".gh", g).offsetHeight + (nowM - CLUB.open) / 30 * ROW) + "px";
-    var active = dayBookings.filter(function (b) { return b.status !== "cancelled"; }).length;
-    $("#dayStatus").textContent = active ? t("count", active) : t("noBookings");
+    fitGrid();
   }
+
+  // the grid fills the screen down to the bottom (or the phone tab bar), so there is one scroll area, not two
+  function fitGrid() {
+    var w = $("#gridWrap");
+    if (w.offsetParent === null) return;
+    var bar = phoneSize.matches ? $(".tabs").offsetHeight : 0;
+    w.style.height = Math.max(260, window.innerHeight - w.getBoundingClientRect().top - bar - 12) + "px";
+  }
+  window.addEventListener("resize", function () { if (me && view === "day") renderDay(); });
 
   $("#grid").addEventListener("click", function (e) {
     var bk = e.target.closest(".bk");
@@ -457,7 +633,7 @@
       [t("client"), b.client ? esc(b.client.full_name) + (phone ? '<span class="contact"><a href="tel:' + esc(phone.replace(/[^\d+]/g, "")) + '">' + esc(phone) + "</a>" +
         (wa ? '<a href="' + wa + '" target="_blank" rel="noopener">' + esc(t("whatsapp")) + "</a>" : "") + "</span>" : "") : "—", true],
       [t("trainer"), b.trainer_id ? staffName(b.trainer_id) : "—"],
-      [t("price"), b.price != null ? "₺" + Number(b.price).toLocaleString(t("locale")) : "—"],
+      [t("priceLbl"), b.price != null ? "₺" + Number(b.price).toLocaleString(t("locale")) : "—"],
       [t("status"), t("st_" + b.status)],
       [t("notes"), b.notes || "—"],
       [t("createdBy"), t("by", b.source === "website" ? t("website") : staffName(b.created_by), fmtStamp(b.created_at))]
@@ -472,10 +648,12 @@
     if (canEdit(b)) {
       if (b.status !== "cancelled") acts += '<button class="btn danger" data-act="cancel">' + esc(t("cancelBooking")) + "</button>";
       if (b.status === "cancelled") acts += '<button class="btn" data-act="restore">' + esc(t("restore")) + "</button>";
-      acts += '<span class="spacer"></span>';
+    }
+    acts += '<span class="spacer"></span><button class="btn" data-close>' + esc(t("close")) + "</button>";
+    if (canEdit(b)) {
       if (isAdmin() && b.status === "pending") acts += '<button class="btn" data-act="confirm">' + esc(t("confirm")) + "</button>";
       if (b.status !== "cancelled") acts += '<button class="btn primary" data-act="edit">' + esc(t("edit")) + "</button>";
-    } else acts += '<span class="spacer"></span><button class="btn" data-close>' + esc(t("close")) + "</button>";
+    }
     $("#detailActions").innerHTML = acts;
     $("#detailDlg").showModal();
     loadHistory(b);
@@ -504,17 +682,33 @@
     if (!a || !detailB) return;
     var b = detailB, act = a.getAttribute("data-act");
     if (act === "edit") { $("#detailDlg").close(); return openBookingForm(b); }
-    if (act === "cancel" && !window.confirm(t("confirmCancel", b.ref))) return;
-    var status = act === "cancel" ? "cancelled" : "confirmed";
-    a.disabled = true;
-    sb.from("bookings").update({ status: status }).eq("id", b.id).select("id").then(function (r) {
-      a.disabled = false;
-      if (r.error || !r.data || !r.data.length) return toast(r.error ? errText(r.error) : t("e_notAllowed"));
-      $("#detailDlg").close();
-      toast(act === "cancel" ? t("cancelledMsg") : act === "restore" ? t("restoredMsg") : t("confirmedMsg"));
-      refresh();
+    var go = act === "cancel" ? ask(t("confirmCancel", b.ref), t("cancelBooking"), t("keep"), true) : Promise.resolve(true);
+    go.then(function (yes) {
+      if (!yes) return;
+      var status = act === "cancel" ? "cancelled" : "confirmed";
+      a.disabled = true;
+      setStatus(b.id, status).then(function (msg) {
+        a.disabled = false;
+        if (msg) return toast(msg);
+        $("#detailDlg").close();
+        if (act === "cancel") {
+          // a few seconds to take it back (trainers may undo their own cancellation for 10 minutes)
+          toast(t("cancelledMsg"), t("undo"), function () {
+            setStatus(b.id, b.status).then(function (m2) { toast(m2 || t("restoredMsg")); refresh(); });   // back to what it was
+          });
+        } else toast(act === "restore" ? t("restoredMsg") : t("confirmedMsg"));
+        refresh();
+      });
     });
   });
+
+  // change a booking's status; resolves null when it worked, or a message saying why not
+  function setStatus(id, status) {
+    return sb.from("bookings").update({ status: status }).eq("id", id).select("id").then(function (r) {
+      if (r.error) return errText(r.error);
+      return r.data && r.data.length ? null : t("e_notAllowed");
+    });
+  }
 
   /* ---------- booking form ---------- */
   var editing = null, pickedClient = null, priceTouched = false;
@@ -640,6 +834,7 @@
     if (!k) return showErr(err, t("e_hours"));
     if (start + dur > CLUB.close) return showErr(err, t("e_hours"));
     if (kind !== "court" && !trainer) return showErr(err, t("e_trainer"));
+    if (kind !== "court" && !pickedClient && !newClient) return showErr(err, t("e_client"));
     if (!pickedClient && !newClient && !trainer) return showErr(err, t("e_person"));
     if (!isAdmin() && new Date(iso(k, start)) < new Date()) return showErr(err, t("e_past"));
     if (priceRaw !== "" && !(+priceRaw >= 0)) return showErr(err, t("e_price"));
@@ -720,13 +915,16 @@
     var s = staffById[b.getAttribute("data-id")], act = b.getAttribute("data-sact");
     if (act === "edit") return openStaffForm(s);
     if (act === "pw") return openPwForm(s);
-    if (act === "off" && !window.confirm(t("confirmOff", s.full_name))) return;
-    b.disabled = true;
-    callAdmin({ action: "set_active", user_id: s.id, active: act === "on" }).then(function (code) {
-      b.disabled = false;
-      if (code) return toast(fnErr(code));
-      toast(t("staffSaved"));
-      loadStaff().then(renderStaff);
+    var go = act === "off" ? ask(t("confirmOff", s.full_name), t("switchOff"), t("close"), true) : Promise.resolve(true);
+    go.then(function (yes) {
+      if (!yes) return;
+      b.disabled = true;
+      callAdmin({ action: "set_active", user_id: s.id, active: act === "on" }).then(function (code) {
+        b.disabled = false;
+        if (code) return toast(fnErr(code));
+        toast(t("staffSaved"));
+        loadStaff().then(renderStaff);
+      });
     });
   });
 

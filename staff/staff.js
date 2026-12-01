@@ -44,6 +44,28 @@
       confirmMove: function (r, c, w) { return "Move " + r + " to " + c + ", " + w + "?"; }, confirmResize: function (r, w) { return "Change " + r + " to " + w + "?"; },
       lessonNeedsClient: "This lesson has no client yet. Choose or add the client, then press Save to move it.",
       moveBtn: "Move", movedMsg: "Booking moved", dropClash: "That time is taken, so the booking stays where it was.",
+      tabCourses: "Courses", coursesTitle: "Courses", courseList: "Courses", payments: "Payments", addCourse: "+ New course",
+      courseName: "Course name", monthlyFee: "Monthly fee (₺)", startsOn: "Starts", endsOn: "Ends (optional)", schedule: "Weekly schedule",
+      addDay: "+ Add a day", maxStudents: "Max students (optional)", courseActive: "Course is running", addStudentPh: "Add a student: name or phone",
+      addStudentBtn: "Add student", amount: "Amount (₺)", method: "Paid by", m_cash: "Cash", m_card: "Card", m_transfer: "Transfer", paidOn: "Paid on",
+      markPaid: "Mark as paid", kind_class: "Course", course: "Course", cancelSession: "Cancel this session", openCourse: "Open course",
+      inactive: "stopped", noSchedule: "No schedule yet", noCourses: "No courses yet.", newCourseTitle: "New course",
+      studentsN: function (n) { return n + (n === 1 ? " student" : " students"); }, perMonth: function (m) { return m + " / month"; },
+      paidOfN: function (mon, p, n) { return mon + ": " + p + " of " + n + " paid"; },
+      paidLine: function (a, m, d) { return "Paid " + a + " · " + m + " · " + d; }, paidShort: "paid", notPaid: "not paid", undoPaid: "Undo",
+      sendReminder: "Remind", noStudentsMonth: "No students in courses this month.",
+      paySummary: function (p, n, got, due) { return p + " of " + n + " paid · " + got + " received · " + due + " still to come"; },
+      payReminder: function (n, c, m, a) { return "Hello " + n + "! A friendly reminder from Nashira: the " + c + " fee for " + m + " (" + a + ") is due. You can pay at the club reception. Thank you!"; },
+      confirmUndoPaid: function (a) { return "Take back this payment of " + a + "? It will show as not paid."; },
+      alreadyPaid: "This month is already marked as paid.", paidSaved: "Payment saved",
+      dayLbl: "Day", endLbl: "End", removeDay: "Remove this day",
+      e_courseName: "Enter the course name (at least 2 letters).", e_dates: "The end date is before the start date.",
+      e_slots: "Each day in the schedule must end after it starts, at most 4 hours.",
+      clashesNote: function (list) { return "Saved. These sessions clash with other bookings and were not added: " + list + ". Move those bookings or change the schedule, then save again."; },
+      courseSaved: function (n) { return n ? "Course saved · " + n + " sessions added to the calendar" : "Course saved"; },
+      joined: function (d) { return "since " + d; }, removeStudent: "Remove", leftN: function (n) { return n + " earlier student" + (n === 1 ? "" : "s") + " left the course."; },
+      noStudents: "No students yet.", confirmRemoveStudent: function (n, c) { return "Remove " + n + " from " + c + "? Their past payments stay recorded."; },
+      courseFull: "The course is full.", alreadyInCourse: "This client is already in the course.", studentAdded: "Student added",
       undo: "Undo", keep: "Keep booking", priceLbl: "Price", e_client: "Choose a client for a lesson or trial lesson.",
       kind_court: "Court hire", kind_lesson: "Lesson", kind_trial: "Trial lesson", legendMine: "Created by me",
       mineTitle: "My upcoming bookings", mineHint: "Bookings you created or where you are the trainer, next 30 days.",
@@ -107,6 +129,28 @@
       confirmMove: function (r, c, w) { return r + " şuraya taşınsın mı: " + c + ", " + w + "?"; }, confirmResize: function (r, w) { return r + " şöyle değiştirilsin mi: " + w + "?"; },
       lessonNeedsClient: "Bu dersin henüz müşterisi yok. Müşteriyi seçin ya da ekleyin, sonra taşımak için Kaydet'e basın.",
       moveBtn: "Taşı", movedMsg: "Rezervasyon taşındı", dropClash: "O saat dolu, rezervasyon yerinde kaldı.",
+      tabCourses: "Kurslar", coursesTitle: "Kurslar", courseList: "Kurslar", payments: "Ödemeler", addCourse: "+ Yeni kurs",
+      courseName: "Kurs adı", monthlyFee: "Aylık ücret (₺)", startsOn: "Başlangıç", endsOn: "Bitiş (isteğe bağlı)", schedule: "Haftalık program",
+      addDay: "+ Gün ekle", maxStudents: "En fazla öğrenci (isteğe bağlı)", courseActive: "Kurs devam ediyor", addStudentPh: "Öğrenci ekle: ad ya da telefon",
+      addStudentBtn: "Öğrenci ekle", amount: "Tutar (₺)", method: "Ödeme şekli", m_cash: "Nakit", m_card: "Kart", m_transfer: "Havale", paidOn: "Ödeme tarihi",
+      markPaid: "Ödendi olarak işaretle", kind_class: "Kurs", course: "Kurs", cancelSession: "Bu dersi iptal et", openCourse: "Kursu aç",
+      inactive: "durduruldu", noSchedule: "Henüz program yok", noCourses: "Henüz kurs yok.", newCourseTitle: "Yeni kurs",
+      studentsN: function (n) { return n + " öğrenci"; }, perMonth: function (m) { return m + " / ay"; },
+      paidOfN: function (mon, p, n) { return mon + ": " + n + " öğrenciden " + p + " ödedi"; },
+      paidLine: function (a, m, d) { return a + " ödendi · " + m + " · " + d; }, paidShort: "ödendi", notPaid: "ödenmedi", undoPaid: "Geri al",
+      sendReminder: "Hatırlat", noStudentsMonth: "Bu ay kurslarda öğrenci yok.",
+      paySummary: function (p, n, got, due) { return n + " öğrenciden " + p + " ödedi · " + got + " alındı · " + due + " bekleniyor"; },
+      payReminder: function (n, c, m, a) { return "Merhaba " + n + "! Nashira'dan küçük bir hatırlatma: " + c + " kursunun " + m + " ücreti (" + a + ") ödenmeyi bekliyor. Kulüp resepsiyonunda ödeyebilirsiniz. Teşekkürler!"; },
+      confirmUndoPaid: function (a) { return a + " tutarındaki bu ödeme geri alınsın mı? Ödenmedi olarak görünecek."; },
+      alreadyPaid: "Bu ay zaten ödendi olarak işaretli.", paidSaved: "Ödeme kaydedildi",
+      dayLbl: "Gün", endLbl: "Bitiş", removeDay: "Bu günü kaldır",
+      e_courseName: "Kurs adını girin (en az 2 harf).", e_dates: "Bitiş tarihi başlangıçtan önce.",
+      e_slots: "Programdaki her gün başladıktan sonra bitmeli, en fazla 4 saat.",
+      clashesNote: function (list) { return "Kaydedildi. Şu dersler başka rezervasyonlarla çakıştığı için eklenmedi: " + list + ". O rezervasyonları taşıyın ya da programı değiştirip tekrar kaydedin."; },
+      courseSaved: function (n) { return n ? "Kurs kaydedildi · takvime " + n + " ders eklendi" : "Kurs kaydedildi"; },
+      joined: function (d) { return d + " tarihinden beri"; }, removeStudent: "Çıkar", leftN: function (n) { return "Daha önce " + n + " öğrenci kurstan ayrıldı."; },
+      noStudents: "Henüz öğrenci yok.", confirmRemoveStudent: function (n, c) { return n + ", " + c + " kursundan çıkarılsın mı? Geçmiş ödemeleri kayıtlı kalır."; },
+      courseFull: "Kurs dolu.", alreadyInCourse: "Bu müşteri zaten kursta.", studentAdded: "Öğrenci eklendi",
       undo: "Geri al", keep: "Rezervasyonu koru", priceLbl: "Fiyat", e_client: "Ders ya da deneme dersi için müşteri seçin.",
       kind_court: "Kort kiralama", kind_lesson: "Ders", kind_trial: "Deneme dersi", legendMine: "Benim oluşturduklarım",
       mineTitle: "Yaklaşan rezervasyonlarım", mineHint: "Oluşturduğunuz ya da antrenörü olduğunuz rezervasyonlar, önümüzdeki 30 gün.",
@@ -170,6 +214,29 @@
       confirmMove: function (r, c, w) { return "Перенести " + r + " на " + c + ", " + w + "?"; }, confirmResize: function (r, w) { return "Изменить " + r + " на " + w + "?"; },
       lessonNeedsClient: "У этого урока ещё нет клиента. Выберите или добавьте клиента и нажмите «Сохранить», чтобы перенести.",
       moveBtn: "Перенести", movedMsg: "Бронь перенесена", dropClash: "Это время занято — бронь осталась на месте.",
+      tabCourses: "Курсы", coursesTitle: "Курсы", courseList: "Курсы", payments: "Оплаты", addCourse: "+ Новый курс",
+      courseName: "Название курса", monthlyFee: "Оплата в месяц (₺)", startsOn: "Начало", endsOn: "Окончание (необязательно)", schedule: "Расписание на неделю",
+      addDay: "+ Добавить день", maxStudents: "Максимум учеников (необязательно)", courseActive: "Курс идёт", addStudentPh: "Добавить ученика: имя или телефон",
+      addStudentBtn: "Добавить ученика", amount: "Сумма (₺)", method: "Способ оплаты", m_cash: "Наличные", m_card: "Карта", m_transfer: "Перевод", paidOn: "Дата оплаты",
+      markPaid: "Отметить оплату", kind_class: "Курс", course: "Курс", cancelSession: "Отменить это занятие", openCourse: "Открыть курс",
+      inactive: "остановлен", noSchedule: "Расписания пока нет", noCourses: "Курсов пока нет.", newCourseTitle: "Новый курс",
+      studentsN: function (n) { var m10 = n % 10, m100 = n % 100; return n + (m10 === 1 && m100 !== 11 ? " ученик" : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? " ученика" : " учеников"); },
+      perMonth: function (m) { return m + " / месяц"; },
+      paidOfN: function (mon, p, n) { return mon + ": оплатили " + p + " из " + n; },
+      paidLine: function (a, m, d) { return "Оплачено " + a + " · " + m + " · " + d; }, paidShort: "оплачено", notPaid: "не оплачено", undoPaid: "Отменить",
+      sendReminder: "Напомнить", noStudentsMonth: "В этом месяце в курсах нет учеников.",
+      paySummary: function (p, n, got, due) { return "оплатили " + p + " из " + n + " · получено " + got + " · ожидается " + due; },
+      payReminder: function (n, c, m, a) { return "Здравствуйте, " + n + "! Небольшое напоминание от Nashira: оплата курса «" + c + "» за " + m + " (" + a + ") ещё не поступила. Оплатить можно на ресепшене клуба. Спасибо!"; },
+      confirmUndoPaid: function (a) { return "Отменить эту оплату " + a + "? Она будет показана как неоплаченная."; },
+      alreadyPaid: "Этот месяц уже отмечен как оплаченный.", paidSaved: "Оплата сохранена",
+      dayLbl: "День", endLbl: "Конец", removeDay: "Убрать этот день",
+      e_courseName: "Введите название курса (минимум 2 буквы).", e_dates: "Дата окончания раньше даты начала.",
+      e_slots: "Каждое занятие в расписании должно заканчиваться после начала, максимум 4 часа.",
+      clashesNote: function (list) { return "Сохранено. Эти занятия пересекаются с другими бронями и не добавлены: " + list + ". Перенесите те брони или измените расписание и сохраните ещё раз."; },
+      courseSaved: function (n) { return n ? "Курс сохранён · в календарь добавлено занятий: " + n : "Курс сохранён"; },
+      joined: function (d) { return "с " + d; }, removeStudent: "Убрать", leftN: function (n) { return "Ранее курс покинули: " + n + "."; },
+      noStudents: "Учеников пока нет.", confirmRemoveStudent: function (n, c) { return "Убрать " + n + " из курса «" + c + "»? Прошлые оплаты сохранятся."; },
+      courseFull: "Курс заполнен.", alreadyInCourse: "Этот клиент уже в курсе.", studentAdded: "Ученик добавлен",
       undo: "Вернуть", keep: "Оставить бронь", priceLbl: "Цена", e_client: "Для урока или пробного занятия выберите клиента.",
       kind_court: "Аренда корта", kind_lesson: "Урок", kind_trial: "Пробный урок", legendMine: "Созданы мной",
       mineTitle: "Мои ближайшие брони", mineHint: "Брони, которые вы создали или где вы тренер, на 30 дней вперёд.",
@@ -401,6 +468,7 @@
     $$(".tabs [data-view]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-view") === v)); });
     $("#dayView").hidden = v !== "day"; $("#mineView").hidden = v !== "mine"; $("#staffView").hidden = v !== "staff";
     $("#clientsView").hidden = v !== "clients";
+    $("#coursesView").hidden = v !== "courses";
     refresh();
   }
   function refresh() {
@@ -409,10 +477,12 @@
     else if (view === "mine") loadMine();
     else if (view === "staff") loadStaff().then(renderStaff);
     else if (view === "clients") loadClients();
+    else if (view === "courses") refreshCourses();
   }
   function render() {
     if (view === "day") renderDay();
     else if (view === "clients") loadClients();
+    else if (view === "courses") renderCourses();
     else if (view === "mine") loadMine();
     else if (view === "staff") renderStaff();
   }
@@ -481,7 +551,7 @@
     loadRequests();
     dayBookings = dayBookings.filter(function (b) { return span(b).day === day; });
     renderDay();
-    sb.from("bookings").select("*, client:clients(id, full_name, phone)")
+    sb.from("bookings").select("*, client:clients(id, full_name, phone), course:courses(id, name)")
       .gte("starts_at", iso(from, 0)).lt("starts_at", iso(to, 0)).order("starts_at")
       .then(function (r) {
         if (seq !== loadSeq) return;
@@ -500,7 +570,7 @@
     var box = $("#requestsBox");
     if (!isAdmin()) { box.hidden = true; return; }
     var seq = ++reqSeq;
-    sb.from("bookings").select("*, client:clients(id, full_name, phone)").eq("status", "pending")
+    sb.from("bookings").select("*, client:clients(id, full_name, phone), course:courses(id, name)").eq("status", "pending")
       .gte("starts_at", new Date().toISOString()).order("starts_at").limit(30).then(function (r) {
         if (seq !== reqSeq || r.error) return;
         requestRows = r.data || [];
@@ -595,7 +665,7 @@
     setMode(phoneSize.matches ? "list" : "grid");   // open that day
   });
 
-  function whoOf(b) { return b.client ? b.client.full_name : staffName(b.trainer_id); }
+  function whoOf(b) { return b.course ? b.course.name : b.client ? b.client.full_name : staffName(b.trainer_id); }
 
   /* list view: bookings in time order, with the free times between them (tap a free time to book it) */
   function renderAgenda() {
@@ -677,7 +747,7 @@
       visible.filter(function (b) { return b.court_id === c; }).forEach(function (b) {
         var sp = span(b), top = (sp.s - CLUB.open) / 30 * ROW, h = (sp.e - sp.s) / 30 * ROW - 2;
         var line2 = t("kind_" + b.kind) + (b.trainer_id && b.client ? " · " + staffName(b.trainer_id) : "");
-        var movable = b.status !== "cancelled" && canEdit(b);
+        var movable = b.status !== "cancelled" && b.kind !== "class" && canEdit(b);   // course sessions follow the course schedule
         html += '<button class="bk ' + b.kind + (b.created_by === me.id ? " mine" : "") + (b.status !== "confirmed" ? " " + b.status : "") +
           (movable ? " can-drag" : "") + '" data-id="' + b.id + '" style="top:' + (top + 1) + "px;height:" + h + 'px"' +
           (movable ? ' title="' + esc(t(phoneSize.matches ? "dragHintTouch" : "dragHint")) + '"' : "") + ">" +
@@ -899,7 +969,7 @@
   function loadMine() {
     var list = $("#mineList");
     list.innerHTML = '<p class="empty">' + esc(t("loading")) + "</p>";
-    sb.from("bookings").select("*, client:clients(id, full_name, phone)")
+    sb.from("bookings").select("*, client:clients(id, full_name, phone), course:courses(id, name)")
       .or("created_by.eq." + me.id + ",trainer_id.eq." + me.id)
       .neq("status", "cancelled")
       .gte("ends_at", new Date().toISOString()).lt("starts_at", iso(addDays(todayKey(), 30), 0))
@@ -912,7 +982,7 @@
         rows.forEach(function (b) {
           var sp = span(b);
           if (sp.day !== last) { html += "<h3>" + esc(fmtDay(sp.day)) + "</h3>"; last = sp.day; }
-          var who = b.client ? b.client.full_name : staffName(b.trainer_id);
+          var who = whoOf(b);
           html += '<button class="item clickable" data-id="' + b.id + '"><div class="main"><b>' + hm(sp.s) + "–" + hm(sp.e) + " · " + esc(t("courtN", b.court_id)) +
             " · " + esc(who) + '</b><small><span class="pill ' + b.kind + '">' + esc(t("kind_" + b.kind)) + "</span>" +
             (b.trainer_id && b.client ? " " + esc(staffName(b.trainer_id)) : "") + (b.status === "pending" ? ' <span class="pill pending">' + esc(t("st_pending")) + "</span>" : "") +
@@ -944,6 +1014,7 @@
       [t("when"), fmtDay(sp.day) + ", " + hm(sp.s) + "–" + hm(sp.e)],
       [t("court"), t("courtN", b.court_id)],
       [t("type"), t("kind_" + b.kind)],
+      b.course ? [t("course"), esc(b.course.name), true] :
       [t("client"), b.client ? esc(b.client.full_name) + (phone ? '<span class="contact"><a href="tel:' + esc(phone.replace(/[^\d+]/g, "")) + '">' + esc(phone) + "</a>" +
         (wa ? '<a href="' + wa + '" target="_blank" rel="noopener">' + esc(t("whatsapp")) + "</a>" : "") + "</span>" : "") : "—", true],
       [t("trainer"), b.trainer_id ? staffName(b.trainer_id) : "—"],
@@ -965,12 +1036,13 @@
 
     var acts = "";
     if (canEdit(b)) {
-      if (b.status !== "cancelled") acts += '<button class="btn danger" data-act="cancel">' + esc(b.status === "pending" ? t("decline") : t("cancelBooking")) + "</button>";
+      if (b.status !== "cancelled") acts += '<button class="btn danger" data-act="cancel">' + esc(b.status === "pending" ? t("decline") : b.kind === "class" ? t("cancelSession") : t("cancelBooking")) + "</button>";
       if (b.status === "cancelled") acts += '<button class="btn" data-act="restore">' + esc(t("restore")) + "</button>";
     }
     acts += '<span class="spacer"></span><button class="btn" data-close>' + esc(t("close")) + "</button>";
+    if (b.course) acts += '<button class="btn" data-act="course">' + esc(t("openCourse")) + "</button>";
     if (canEdit(b)) {
-      if (b.status !== "cancelled") acts += '<button class="btn' + (b.status === "pending" && isAdmin() ? "" : " primary") + '" data-act="edit">' + esc(t("edit")) + "</button>";
+      if (b.status !== "cancelled" && b.kind !== "class") acts += '<button class="btn' + (b.status === "pending" && isAdmin() ? "" : " primary") + '" data-act="edit">' + esc(t("edit")) + "</button>";
       if (isAdmin() && b.status === "pending") acts += '<button class="btn primary" data-act="confirm">' + esc(t("confirm")) + "</button>";
     }
     $("#detailActions").innerHTML = acts;
@@ -1005,6 +1077,10 @@
     if (!a || !detailB) return;
     var b = detailB, act = a.getAttribute("data-act");
     if (act === "edit") { $("#detailDlg").close(); return openBookingForm(b); }
+    if (act === "course") {
+      $("#detailDlg").close();
+      return loadCourses().then(function () { openCourse(courseById(b.course_id)); });
+    }
     // a website lesson or trial arrives without a trainer: choose one in the form, which saves it as confirmed
     if (act === "confirm" && b.kind !== "court" && !b.trainer_id) {
       $("#detailDlg").close();
@@ -1359,7 +1435,7 @@
     var digits = q.replace(/\D/g, "").replace(/^(90|0)/, "");
     var cq = sb.from("clients").select("id, full_name, phone, notes").order("full_name").limit(100);
     if (q.length >= 2) cq = cq.or('full_name.ilike."*' + q + '*"' + (digits.length >= 3 ? ",phone_digits.ilike.*" + digits + "*" : ""));
-    var bq = refQ ? sb.from("bookings").select("*, client:clients(id, full_name, phone)").eq("ref", refQ).limit(1) : Promise.resolve({ data: [] });
+    var bq = refQ ? sb.from("bookings").select("*, client:clients(id, full_name, phone), course:courses(id, name)").eq("ref", refQ).limit(1) : Promise.resolve({ data: [] });
     if (!list.children.length) list.innerHTML = '<p class="empty">' + esc(t("loading")) + "</p>";
     Promise.all([cq, bq]).then(function (rs) {
       if (seq !== clientsSeq) return;
@@ -1400,7 +1476,7 @@
       : "";
     $("#clientBookings").innerHTML = '<p class="hint">' + esc(t("loading")) + "</p>";
     $("#clientDlg").showModal();
-    sb.from("bookings").select("*, client:clients(id, full_name, phone)").eq("client_id", c.id)
+    sb.from("bookings").select("*, client:clients(id, full_name, phone), course:courses(id, name)").eq("client_id", c.id)
       .order("starts_at", { ascending: false }).limit(60).then(function (r) {
         if (openC !== c) return;
         clientBookingRows = r.data || [];
@@ -1460,6 +1536,346 @@
     else if (k === "ArrowLeft") $("#prevDay").click();
     else if (k === "ArrowRight") $("#nextDay").click();
   });
+
+  /* ---------- courses and monthly payments ---------- */
+  var courses = [], courseSlots = [], courseStudents = [], coursePays = [];
+  var courseView = "list", payMonthKey = todayKey().slice(0, 8) + "01";
+
+  function dowName(d, style) { return new Date(Date.UTC(2024, 0, d, 12)).toLocaleDateString(t("locale"), { weekday: style || "short", timeZone: "UTC" }); }  // 1 Jan 2024 was a Monday
+  function monthAdd(mk, n) { var d = new Date(mk + "T12:00:00Z"); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); }
+  function monthEnd(mk) { return addDays(monthAdd(mk, 1), -1); }
+  function monthLabel(mk, l) { return new Date(mk + "T12:00:00Z").toLocaleDateString(tl(l || lang, "locale"), { month: "long", year: "numeric", timeZone: "UTC" }); }
+  function activeIn(en, mk) { return en.joined_on <= monthEnd(mk) && (!en.left_on || en.left_on >= mk); }
+  function courseById(id) { return courses.find(function (c) { return c.id === id; }); }
+  function feeOf(en) { var c = courseById(en.course_id); return en.fee != null ? Number(en.fee) : c ? Number(c.monthly_fee) : 0; }
+  function seesPayments(c) { return isAdmin() || (c && c.trainer_id === me.id); }
+  function canManageStudents(c) { return isAdmin() || (c && c.trainer_id === me.id); }
+  function slotsOf(cid) { return courseSlots.filter(function (s) { return s.course_id === cid; }).sort(function (a, b) { return a.weekday - b.weekday || a.start_min - b.start_min; }); }
+  function scheduleText(cid) {
+    var ss = slotsOf(cid);
+    return ss.length ? ss.map(function (s) { return dowName(s.weekday) + " " + hm(s.start_min) + "–" + hm(s.end_min) + " · " + t("courtN", s.court_id); }).join(" · ") : t("noSchedule");
+  }
+  function money(n) { return "₺" + Number(n || 0).toLocaleString(t("locale")); }
+  function payOf(en) { return coursePays.find(function (p) { return p.enrolment_id === en.id; }); }
+
+  function loadCourses() {
+    return Promise.all([
+      sb.from("courses").select("*").order("name"),
+      sb.from("course_slots").select("*"),
+      sb.from("course_students").select("*, client:clients(id, full_name, phone), course:courses(id, name)").order("joined_on"),
+      sb.from("course_payments").select("*").eq("month", payMonthKey)
+    ]).then(function (rs) {
+      var bad = rs.find(function (r) { return r.error; });
+      if (bad) throw bad.error;
+      courses = rs[0].data || []; courseSlots = rs[1].data || []; courseStudents = rs[2].data || []; coursePays = rs[3].data || [];
+    });
+  }
+  function refreshCourses() {
+    $("#courseListBox").innerHTML = courses.length ? $("#courseListBox").innerHTML : '<p class="empty">' + esc(t("loading")) + "</p>";
+    loadCourses().then(renderCourses, function (err) {
+      $("#courseListBox").innerHTML = '<p class="notice error">' + esc(errText(err)) + "</p>";
+    });
+  }
+
+  $$("#courseSeg [data-cv]").forEach(function (b) {
+    b.addEventListener("click", function () { courseView = b.getAttribute("data-cv"); renderCourses(); });
+  });
+  $("#payPrev").addEventListener("click", function () { payMonthKey = monthAdd(payMonthKey, -1); refreshCourses(); });
+  $("#payNext").addEventListener("click", function () { payMonthKey = monthAdd(payMonthKey, 1); refreshCourses(); });
+
+  function renderCourses() {
+    $$("#courseSeg [data-cv]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-cv") === courseView)); });
+    $("#courseListBox").hidden = courseView !== "list";
+    $("#payBox").hidden = courseView !== "pay";
+    $("#addCourseBtn").hidden = courseView !== "list";
+    if (courseView === "list") renderCourseList(); else renderPayments();
+  }
+
+  function renderCourseList() {
+    var list = courses.slice().sort(function (a, b) { return (b.active - a.active) || a.name.localeCompare(b.name); });
+    $("#courseListBox").innerHTML = list.length ? list.map(function (c) {
+      var studs = courseStudents.filter(function (en) { return en.course_id === c.id && activeIn(en, payMonthKey); });
+      var paid = studs.filter(payOf).length;
+      return '<button type="button" class="item clickable course-card' + (c.active ? "" : " off") + '" data-c="' + c.id + '">' +
+        '<span class="avatar course" aria-hidden="true">' + esc(initials(c.name)) + "</span>" +
+        '<div class="main"><b>' + esc(c.name) + (c.active ? "" : ' <span class="pill off">' + esc(t("inactive")) + "</span>") + "</b>" +
+        "<small>" + esc(staffName(c.trainer_id)) + " · " + esc(scheduleText(c.id)) + "</small>" +
+        "<small>" + esc(t("studentsN", studs.length)) + (c.max_students ? " / " + c.max_students : "") + " · " + esc(t("perMonth", money(c.monthly_fee))) +
+        (seesPayments(c) && studs.length ? ' · <span class="' + (paid === studs.length ? "ok" : "due") + '">' + esc(t("paidOfN", monthLabel(payMonthKey).split(" ")[0], paid, studs.length)) + "</span>" : "") +
+        "</small></div></button>";
+    }).join("") : '<p class="empty">' + esc(t("noCourses")) + "</p>";
+  }
+  $("#courseListBox").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-c]");
+    if (b) openCourse(courseById(+b.getAttribute("data-c")));
+  });
+
+  /* payments: one month, every student of every course you may see */
+  function renderPayments() {
+    $("#payMonth").textContent = monthLabel(payMonthKey);
+    var mine = courses.filter(seesPayments), html = "", paidN = 0, allN = 0, paidSum = 0, dueSum = 0;
+    mine.forEach(function (c) {
+      var studs = courseStudents.filter(function (en) { return en.course_id === c.id && activeIn(en, payMonthKey); });
+      if (!studs.length) return;
+      html += "<h3>" + esc(c.name) + " <small>" + esc(staffName(c.trainer_id)) + "</small></h3>";
+      studs.forEach(function (en) {
+        var p = payOf(en), fee = feeOf(en), name = en.client ? en.client.full_name : "?";
+        allN++;
+        if (p) { paidN++; paidSum += Number(p.amount); } else dueSum += fee;
+        var remind = !p && en.client && waLink(en.client.phone) ? reminderLink(en, c, fee) : null;
+        html += '<div class="item pay-row' + (p ? " is-paid" : "") + '"><div class="main"><b>' + esc(name) + "</b><small>" +
+          (p ? '<span class="ok">✓ ' + esc(t("paidLine", money(p.amount), t("m_" + p.method), fmtDay(p.paid_on, { day: "numeric", month: "short" }))) + "</span>"
+             : '<span class="due">' + esc(t("notPaid")) + "</span> · " + esc(money(fee))) +
+          "</small></div><div class=\"actions\">" +
+          (p ? (isAdmin() ? '<button class="btn small" data-unpay="' + p.id + '">' + esc(t("undoPaid")) + "</button>" : "")
+             : (remind ? '<a class="btn small" target="_blank" rel="noopener" href="' + esc(remind) + '">' + esc(t("sendReminder")) + "</a>" : "") +
+               (isAdmin() ? '<button class="btn small primary" data-pay="' + en.id + '">' + esc(t("markPaid")) + "</button>" : "")) +
+          "</div></div>";
+      });
+    });
+    $("#payList").innerHTML = html || '<p class="empty">' + esc(t("noStudentsMonth")) + "</p>";
+    $("#paySummary").textContent = allN ? t("paySummary", paidN, allN, money(paidSum), money(dueSum)) : "";
+  }
+
+  function reminderLink(en, c, fee) {
+    var l = lang, wa = waLink(en.client.phone);
+    var first = String(en.client.full_name).trim().split(/\s+/)[0];
+    return wa + "?text=" + encodeURIComponent(tl(l, "payReminder", first, c.name, monthLabel(payMonthKey, l), money(fee)));
+  }
+
+  var payFor = null;
+  $("#payList").addEventListener("click", function (e) {
+    var pb = e.target.closest("[data-pay]"), ub = e.target.closest("[data-unpay]");
+    if (pb) {
+      payFor = courseStudents.find(function (en) { return en.id === +pb.getAttribute("data-pay"); });
+      $("#payDlgTitle").textContent = (payFor.client ? payFor.client.full_name : "") + " · " + monthLabel(payMonthKey);
+      $("#pyAmount").value = feeOf(payFor);
+      $("#payForm").querySelector('input[name=pym][value="cash"]').checked = true;
+      $("#pyDate").value = todayKey();
+      showErr($("#payError"), "");
+      $("#payDlg").showModal();
+    } else if (ub) {
+      var p = coursePays.find(function (x) { return x.id === +ub.getAttribute("data-unpay"); });
+      ask(t("confirmUndoPaid", money(p.amount)), t("undoPaid"), t("close"), true).then(function (yes) {
+        if (!yes) return;
+        sb.from("course_payments").delete().eq("id", p.id).select("id").then(function (r) {
+          if (r.error || !r.data || !r.data.length) return toast(r.error ? errText(r.error) : t("e_notAllowed"));
+          toast(t("staffSaved")); refreshCourses();
+        });
+      });
+    }
+  });
+  $("#payForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var amount = $("#pyAmount").value, err = $("#payError");
+    if (amount === "" || !(+amount >= 0)) return showErr(err, t("e_price"));
+    var row = { enrolment_id: payFor.id, month: payMonthKey, amount: +amount,
+      method: $("#payForm").querySelector("input[name=pym]:checked").value, paid_on: $("#pyDate").value || todayKey() };
+    sb.from("course_payments").insert(row).select("id").then(function (r) {
+      if (r.error) return showErr(err, /unique|duplicate/i.test(r.error.message) ? t("alreadyPaid") : errText(r.error));
+      $("#payDlg").close();
+      toast(t("paidSaved"));
+      refreshCourses();
+    });
+  });
+
+  /* course window: details, weekly schedule, students */
+  var openCo = null, slotRows = [];
+  $("#addCourseBtn").addEventListener("click", function () { openCourse(null); });
+
+  function fillCourseTrainers(selected) {
+    $("#coTrainer").innerHTML = staff.filter(function (s) { return s.active || s.id === selected; }).map(function (s) {
+      return '<option value="' + s.id + '">' + esc(s.full_name) + "</option>";
+    }).join("");
+    if (selected) $("#coTrainer").value = selected;
+  }
+  function openCourse(c) {
+    openCo = c;
+    $("#courseDlgTitle").textContent = c ? c.name : t("newCourseTitle");
+    $("#coName").value = c ? c.name : "";
+    fillCourseTrainers(c ? c.trainer_id : (isAdmin() ? null : me.id));
+    $("#coFee").value = c ? Number(c.monthly_fee) : "";
+    $("#coStart").value = c ? c.starts_on : todayKey();
+    $("#coEnd").value = c && c.ends_on ? c.ends_on : "";
+    $("#coMax").value = c && c.max_students ? c.max_students : "";
+    $("#coActive").checked = c ? c.active : true;
+    $("#coNotes").value = c ? c.notes || "" : "";
+    slotRows = c ? slotsOf(c.id).map(function (s) { return { weekday: s.weekday, start_min: s.start_min, end_min: s.end_min, court_id: s.court_id }; })
+                 : [{ weekday: 1, start_min: 17 * 60, end_min: 18 * 60, court_id: 1 }];
+    renderSlotRows();
+    $("#courseFields").disabled = !isAdmin();
+    showErr($("#courseError"), ""); $("#courseSyncNote").hidden = true;
+    $("#coStudentsBox").hidden = !c;
+    if (c) renderCourseStudents();
+    $("#courseDlg").showModal();
+    $("#courseDlg .body").scrollTop = 0;
+  }
+
+  function opts(from, to, step, sel, label) {
+    var h = "";
+    for (var v = from; v <= to; v += step) h += '<option value="' + v + '"' + (v === sel ? " selected" : "") + ">" + esc(label(v)) + "</option>";
+    return h;
+  }
+  function renderSlotRows() {
+    $("#coSlots").innerHTML = slotRows.map(function (s, i) {
+      return '<div class="slot-row" data-i="' + i + '">' +
+        '<select data-f="weekday" aria-label="' + esc(t("dayLbl")) + '">' + opts(1, 7, 1, s.weekday, function (d) { return dowName(d, "long"); }) + "</select>" +
+        '<select data-f="start_min" aria-label="' + esc(t("start")) + '">' + opts(CLUB.open, CLUB.close - 30, 30, s.start_min, hm) + "</select>" +
+        '<span class="dash">–</span>' +
+        '<select data-f="end_min" aria-label="' + esc(t("endLbl")) + '">' + opts(CLUB.open + 30, CLUB.close, 30, s.end_min, hm) + "</select>" +
+        '<select data-f="court_id" aria-label="' + esc(t("court")) + '">' + opts(1, CLUB.courts, 1, s.court_id, function (c) { return t("courtN", c); }) + "</select>" +
+        '<button type="button" class="x admin-only" data-rm="' + i + '" aria-label="' + esc(t("removeDay")) + '">×</button></div>';
+    }).join("") || '<p class="hint">' + esc(t("noSchedule")) + "</p>";
+  }
+  $("#coSlots").addEventListener("change", function (e) {
+    var row = e.target.closest(".slot-row"), f = e.target.getAttribute("data-f");
+    if (row && f) slotRows[+row.getAttribute("data-i")][f] = +e.target.value;
+  });
+  $("#coSlots").addEventListener("click", function (e) {
+    var rm = e.target.closest("[data-rm]");
+    if (rm) { slotRows.splice(+rm.getAttribute("data-rm"), 1); renderSlotRows(); }
+  });
+  $("#coAddSlot").addEventListener("click", function () {
+    var last = slotRows[slotRows.length - 1];
+    slotRows.push(last ? { weekday: Math.min(7, last.weekday + 2), start_min: last.start_min, end_min: last.end_min, court_id: last.court_id }
+                       : { weekday: 1, start_min: 17 * 60, end_min: 18 * 60, court_id: 1 });
+    renderSlotRows();
+  });
+
+  $("#courseForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!isAdmin()) return;
+    var err = $("#courseError"); showErr(err, ""); $("#courseSyncNote").hidden = true;
+    var row = {
+      name: $("#coName").value.trim(), trainer_id: $("#coTrainer").value,
+      monthly_fee: $("#coFee").value === "" ? 0 : +$("#coFee").value,
+      starts_on: $("#coStart").value || todayKey(), ends_on: $("#coEnd").value || null,
+      max_students: $("#coMax").value ? +$("#coMax").value : null,
+      active: $("#coActive").checked, notes: $("#coNotes").value.trim() || null
+    };
+    if (row.name.length < 2) return showErr(err, t("e_courseName"));
+    if (!row.trainer_id) return showErr(err, t("e_trainer"));
+    if (!(row.monthly_fee >= 0)) return showErr(err, t("e_price"));
+    if (row.ends_on && row.ends_on < row.starts_on) return showErr(err, t("e_dates"));
+    var badSlot = slotRows.find(function (s) { return s.end_min <= s.start_min || s.end_min - s.start_min > 240; });
+    if (badSlot) return showErr(err, t("e_slots"));
+    var btn = $("#coSave"); btn.disabled = true;
+    var save = openCo ? sb.from("courses").update(row).eq("id", openCo.id).select("*").single() : sb.from("courses").insert(row).select("*").single();
+    save.then(function (r) {
+      if (r.error) throw r.error;
+      var c = r.data;
+      // the schedule is replaced as a whole, then the calendar is brought in line with it
+      return sb.from("course_slots").delete().eq("course_id", c.id).then(function (d) {
+        if (d.error) throw d.error;
+        if (!slotRows.length) return null;
+        return sb.from("course_slots").insert(slotRows.map(function (s) { return Object.assign({ course_id: c.id }, s); }));
+      }).then(function (ins) {
+        if (ins && ins.error) throw ins.error;
+        return sb.rpc("course_sync", { p_course: c.id, p_weeks: 8 });
+      }).then(function (sync) {
+        if (sync.error) throw sync.error;
+        return { c: c, res: sync.data || [] };
+      });
+    }).then(function (out) {
+      btn.disabled = false;
+      var made = out.res.filter(function (x) { return x.r_result === "created"; }).length;
+      var clashes = out.res.filter(function (x) { return x.r_result === "clash"; });
+      return loadCourses().then(function () {
+        renderCourses();
+        if (view === "day") loadDay();
+        if (clashes.length) {
+          openCourse(courseById(out.c.id));
+          $("#courseSyncNote").textContent = t("clashesNote", clashes.map(function (x) {
+            return fmtDay(x.r_day, { weekday: "short", day: "numeric", month: "short" }) + " " + hm(x.r_start) + " · " + t("courtN", x.r_court);
+          }).join("; "));
+          $("#courseSyncNote").hidden = false;
+        } else {
+          $("#courseDlg").close();
+          toast(t("courseSaved", made));
+        }
+      });
+    }).catch(function (e2) { btn.disabled = false; showErr(err, errText(e2)); });
+  });
+
+  function renderCourseStudents() {
+    var c = openCo, now = courseStudents.filter(function (en) { return en.course_id === c.id && !en.left_on; });
+    var gone = courseStudents.filter(function (en) { return en.course_id === c.id && en.left_on; }).length;
+    var can = canManageStudents(c), sees = seesPayments(c), thisMonth = todayKey().slice(0, 8) + "01";
+    $("#coStudentsTitle").textContent = t("studentsN", now.length) + (c.max_students ? " / " + c.max_students : "");
+    $("#coStudents").innerHTML = now.map(function (en) {
+      var p = sees && thisMonth === payMonthKey ? payOf(en) : null;
+      return '<div class="item"><div class="main"><b>' + esc(en.client ? en.client.full_name : "?") + "</b><small>" +
+        esc((en.client && en.client.phone) || t("noPhone")) + " · " + esc(t("joined", fmtDay(en.joined_on, { day: "numeric", month: "short", year: "numeric" }))) +
+        (sees && thisMonth === payMonthKey ? ' · <span class="' + (p ? "ok" : "due") + '">' + esc(p ? t("paidShort") : t("notPaid")) + "</span>" : "") +
+        "</small></div>" + (can ? '<div class="actions"><button type="button" class="btn small danger" data-leave="' + en.id + '">' + esc(t("removeStudent")) + "</button></div>" : "") + "</div>";
+    }).join("") + (gone ? '<p class="hint">' + esc(t("leftN", gone)) + "</p>" : "") + (now.length ? "" : '<p class="hint">' + esc(t("noStudents")) + "</p>");
+    $("#coAddStudent").hidden = !can || !c.active;
+    $("#coStudentSearch").value = ""; $("#coStudentResults").innerHTML = ""; $("#coNewClient").hidden = true;
+  }
+
+  $("#coStudents").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-leave]");
+    if (!b) return;
+    var en = courseStudents.find(function (x) { return x.id === +b.getAttribute("data-leave"); });
+    ask(t("confirmRemoveStudent", en.client ? en.client.full_name : "", openCo.name), t("removeStudent"), t("close"), true).then(function (yes) {
+      if (!yes) return;
+      sb.from("course_students").update({ left_on: todayKey() }).eq("id", en.id).select("id").then(function (r) {
+        if (r.error || !r.data || !r.data.length) return toast(r.error ? errText(r.error) : t("e_notAllowed"));
+        loadCourses().then(function () { renderCourseStudents(); renderCourses(); });
+      });
+    });
+  });
+
+  var stTimer, stSeq = 0, stResults = [];
+  $("#coStudentSearch").addEventListener("input", function () {
+    clearTimeout(stTimer);
+    var q = this.value.trim().replace(/[,()%*\\"]/g, " ").replace(/\s+/g, " ").trim();
+    $("#coNewClient").hidden = true;
+    if (q.length < 2) { $("#coStudentResults").innerHTML = ""; return; }
+    stTimer = setTimeout(function () {
+      var seq = ++stSeq, digits = q.replace(/\D/g, "").replace(/^(90|0)/, "");
+      sb.from("clients").select("id, full_name, phone").or('full_name.ilike."*' + q + '*"' + (digits.length >= 3 ? ",phone_digits.ilike.*" + digits + "*" : ""))
+        .order("full_name").limit(8).then(function (r) {
+          if (seq !== stSeq) return;
+          stResults = r.data || [];
+          $("#coStudentResults").innerHTML = stResults.map(function (c, i) {
+            return '<button type="button" data-i="' + i + '">' + esc(c.full_name) + (c.phone ? "<small>" + esc(c.phone) + "</small>" : "") + "</button>";
+          }).join("") + '<button type="button" data-new class="add-new">' + esc(t("newClientNamed", q)) + "</button>";
+        });
+    }, 220);
+  });
+  $("#coStudentResults").addEventListener("click", function (e) {
+    if (e.target.closest("[data-new]")) {
+      var q = $("#coStudentSearch").value.trim();
+      $("#coNcName").value = /^[+\d][\d ()-]*$/.test(q) ? "" : q;
+      $("#coNcPhone").value = /^[+\d][\d ()-]*$/.test(q) ? q : "";
+      $("#coStudentResults").innerHTML = "";
+      $("#coNewClient").hidden = false;
+      return ($("#coNcName").value ? $("#coNcPhone") : $("#coNcName")).focus();
+    }
+    var b = e.target.closest("[data-i]");
+    if (b) enrol(stResults[+b.getAttribute("data-i")].id);
+  });
+  $("#coNcAdd").addEventListener("click", function () {
+    var nc = { full_name: $("#coNcName").value.trim(), phone: $("#coNcPhone").value.trim() || null };
+    if (nc.full_name.length < 2) return showErr($("#courseError"), t("e_name"));
+    if (nc.phone && !/^\+?[0-9 ()-]{7,20}$/.test(nc.phone)) return showErr($("#courseError"), t("e_phone"));
+    sb.from("clients").insert(nc).select("id").single().then(function (r) {
+      if (r.error) return showErr($("#courseError"), errText(r.error));
+      enrol(r.data.id);
+    });
+  });
+  function enrol(clientId) {
+    var c = openCo, err = $("#courseError");
+    var count = courseStudents.filter(function (en) { return en.course_id === c.id && !en.left_on; }).length;
+    if (c.max_students && count >= c.max_students) return showErr(err, t("courseFull"));
+    sb.from("course_students").insert({ course_id: c.id, client_id: clientId }).select("id").then(function (r) {
+      if (r.error) return showErr(err, /course_students_once|duplicate|unique/i.test(r.error.message) ? t("alreadyInCourse") : errText(r.error));
+      showErr(err, "");
+      recentCache = null;
+      loadCourses().then(function () { renderCourseStudents(); renderCourses(); toast(t("studentAdded")); });
+    });
+  }
 
   /* ---------- staff (admin) ---------- */
   function renderStaff() {

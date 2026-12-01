@@ -29,6 +29,9 @@
       today: "Today", showCancelled: "Show cancelled", newBooking: "+ New booking",
       modeList: "List", modeGrid: "Grid", allFree: "All courts free", dayOver: "No more free times today.",
       freeCourts: function (c) { return "Free: " + (c.length === 1 ? "court " : "courts ") + c.join(", "); },
+      recent: "Recent:", sendWa: "Send WhatsApp", waConfirm: "Send confirmation on WhatsApp:",
+      courtTaken: function (name, free) { return name + " is taken at that time. " + (free.length ? "Free: " + (free.length === 1 ? "court " : "courts ") + free.join(", ") + "." : "No court is free then."); },
+      waMsg: function (n, d, s, e, c, k, ref) { return "Hello " + n + "! Your booking at Nashira is confirmed: " + d + ", " + s + "–" + e + ", " + c + " (" + k + "). Booking number: " + ref + ". Free cancellation up to 24 hours before the start. See you on court!"; },
       undo: "Undo", keep: "Keep booking", priceLbl: "Price", e_client: "Choose a client for a lesson or trial lesson.",
       kind_court: "Court hire", kind_lesson: "Lesson", kind_trial: "Trial lesson", legendMine: "Created by me",
       mineTitle: "My upcoming bookings", mineHint: "Bookings you created or where you are the trainer, next 30 days.",
@@ -77,6 +80,9 @@
       today: "Bugün", showCancelled: "İptalleri göster", newBooking: "+ Yeni rezervasyon",
       modeList: "Liste", modeGrid: "Tablo", allFree: "Tüm kortlar boş", dayOver: "Bugün için başka boş saat yok.",
       freeCourts: function (c) { return "Boş: kort " + c.join(", "); },
+      recent: "Son:", sendWa: "WhatsApp gönder", waConfirm: "WhatsApp'tan onay gönder:",
+      courtTaken: function (name, free) { return name + " o saatte dolu. " + (free.length ? "Boş: kort " + free.join(", ") + "." : "O saatte boş kort yok."); },
+      waMsg: function (n, d, s, e, c, k, ref) { return "Merhaba " + n + "! Nashira'daki rezervasyonunuz onaylandı: " + d + ", " + s + "–" + e + ", " + c + " (" + k + "). Rezervasyon numarası: " + ref + ". Başlangıçtan 24 saat öncesine kadar ücretsiz iptal edebilirsiniz. Kortta görüşmek üzere!"; },
       undo: "Geri al", keep: "Rezervasyonu koru", priceLbl: "Fiyat", e_client: "Ders ya da deneme dersi için müşteri seçin.",
       kind_court: "Kort kiralama", kind_lesson: "Ders", kind_trial: "Deneme dersi", legendMine: "Benim oluşturduklarım",
       mineTitle: "Yaklaşan rezervasyonlarım", mineHint: "Oluşturduğunuz ya da antrenörü olduğunuz rezervasyonlar, önümüzdeki 30 gün.",
@@ -125,6 +131,9 @@
       today: "Сегодня", showCancelled: "Показать отменённые", newBooking: "+ Новая бронь",
       modeList: "Список", modeGrid: "Сетка", allFree: "Все корты свободны", dayOver: "На сегодня свободного времени больше нет.",
       freeCourts: function (c) { return "Свободно: " + (c.length === 1 ? "корт " : "корты ") + c.join(", "); },
+      recent: "Недавние:", sendWa: "Отправить в WhatsApp", waConfirm: "Отправить подтверждение в WhatsApp:",
+      courtTaken: function (name, free) { return name + " в это время занят. " + (free.length ? "Свободно: " + (free.length === 1 ? "корт " : "корты ") + free.join(", ") + "." : "Свободных кортов в это время нет."); },
+      waMsg: function (n, d, s, e, c, k, ref) { return "Здравствуйте, " + n + "! Ваша бронь в Nashira подтверждена: " + d + ", " + s + "–" + e + ", " + c + " (" + k + "). Номер брони: " + ref + ". Бесплатная отмена — не позднее чем за 24 часа до начала. До встречи на корте!"; },
       undo: "Вернуть", keep: "Оставить бронь", priceLbl: "Цена", e_client: "Для урока или пробного занятия выберите клиента.",
       kind_court: "Аренда корта", kind_lesson: "Урок", kind_trial: "Пробный урок", legendMine: "Созданы мной",
       mineTitle: "Мои ближайшие брони", mineHint: "Брони, которые вы создали или где вы тренер, на 30 дней вперёд.",
@@ -641,7 +650,12 @@
     if (b.updated_by && b.updated_at !== b.created_at) rows.push([t("changedBy"), t("by", staffName(b.updated_by), fmtStamp(b.updated_at))]);
     $("#detailBody").innerHTML = '<dl class="facts">' + rows.map(function (r) {
       return "<dt>" + esc(r[0]) + "</dt><dd>" + (r[2] ? r[1] : esc(r[1])) + "</dd>";
-    }).join("") + '</dl><div class="history" id="historyBox"></div>' +
+    }).join("") + "</dl>" +
+      (b.status !== "cancelled" && waLink(phone) ? '<div class="wa-confirm"><span>' + esc(t("waConfirm")) + "</span>" +
+        LANGS.map(function (l) {
+          return '<a class="btn small" target="_blank" rel="noopener" href="' + esc(waConfirmLink(b, b.client, l)) + '">' + l.toUpperCase() + "</a>";
+        }).join("") + "</div>" : "") +
+      '<div class="history" id="historyBox"></div>' +
       (!canEdit(b) ? '<p class="hint" style="margin-top:12px">' + esc(t("noLongerEditable")) + "</p>" : "");
 
     var acts = "";
@@ -758,7 +772,17 @@
     // an existing booking keeps a hand-set price; a standard price follows changes to time and length
     priceTouched = !!b && b.price != null && Number(b.price) !== suggestedPrice();
     onKindChange();
+    busyCache = {};
+    renderChips();
+    loadRecent();
+    renderRecent();
     $("#bookingDlg").showModal();
+    $("#bookingDlg .body").scrollTop = 0;
+    scrollToChosenTime();
+  }
+  function scrollToChosenTime() {   // show the chosen time, not 07:00
+    var box = $("#startChips"), on = $("#startChips .chip.on");
+    if (on) box.scrollTop += on.getBoundingClientRect().top - box.getBoundingClientRect().top - 50;
   }
 
   function setClientMode(mode) {
@@ -802,6 +826,125 @@
     pickedClient = results[+b.getAttribute("data-i")];
     setClientMode("picked");
   });
+
+  /* recent clients: one tap instead of typing */
+  var recentCache = null, recentAt = 0;
+  function loadRecent() {
+    if (recentCache && Date.now() - recentAt < 60000) return renderRecent();
+    sb.from("bookings").select("created_at, client:clients(id, full_name, phone)").not("client_id", "is", null)
+      .order("created_at", { ascending: false }).limit(40).then(function (r) {
+        var seen = {}, list = [];
+        (r.data || []).forEach(function (x) {
+          if (x.client && !seen[x.client.id] && list.length < 6) { seen[x.client.id] = 1; list.push(x.client); }
+        });
+        recentCache = list; recentAt = Date.now();
+        renderRecent();
+      });
+  }
+  function renderRecent() {
+    var box = $("#recentClients");
+    var show = !!(recentCache && recentCache.length && !pickedClient && !$("#clientSearch").value.trim());
+    box.hidden = !show;
+    if (!show) return;
+    box.innerHTML = "<span>" + esc(t("recent")) + "</span>" + recentCache.map(function (c, i) {
+      return '<button type="button" class="chip" data-r="' + i + '">' + esc(c.full_name) + "</button>";
+    }).join("");
+  }
+  $("#recentClients").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-r]");
+    if (!b) return;
+    pickedClient = recentCache[+b.getAttribute("data-r")];
+    setClientMode("picked");
+  });
+  $("#clientSearch").addEventListener("input", renderRecent);
+  $("#clientClear").addEventListener("click", renderRecent);
+
+  /* court, start time and length as buttons; anything that would clash with a booking is greyed out */
+  var busyCache = {};
+  function busyList(k) {
+    var src = k === day ? dayBookings : busyCache[k];
+    if (!src) return null;
+    return src.filter(function (b) { return b.status !== "cancelled" && !(editing && b.id === editing.id); })
+      .map(function (b) { var sp = span(b); return { c: b.court_id, s: sp.s, e: sp.e }; });
+  }
+  function loadBusy(k) {
+    if (!k || k === day || busyCache.hasOwnProperty(k)) return;
+    busyCache[k] = null;
+    sb.from("bookings").select("id, court_id, starts_at, ends_at, status")
+      .gte("starts_at", iso(k, 0)).lt("starts_at", iso(k, 1440)).then(function (r) {
+        busyCache[k] = r.data || [];
+        if ($("#bookingDlg").open && $("#fDate").value === k) renderChips();
+      });
+  }
+  function isFree(busy, c, s, e) { return !busy.some(function (x) { return x.c === c && x.s < e && x.e > s; }); }
+
+  function renderChips() {
+    var k = $("#fDate").value, court = +$("#fCourt").value, start = +$("#fStart").value, dur = +$("#fDur").value;
+    var busy = busyList(k);
+    if (!busy) { loadBusy(k); busy = []; }
+    var today = todayKey(), nowM = k < today ? 1440 : k === today ? minOf(new Date()) : -1;
+    var hideBefore = isAdmin() ? -1 : nowM;   // trainers don't see times that have passed; the admin sees them dimmed
+    var html = "", c, m;
+
+    for (c = 1; c <= CLUB.courts; c++) {
+      var cFree = isFree(busy, c, start, start + dur);
+      html += '<button type="button" class="chip' + (c === court ? " on" : "") + (cFree ? "" : " taken") + '" data-court="' + c + '"' +
+        (!cFree && c !== court ? " disabled" : "") + ">" + esc(t("courtN", c)) + "</button>";
+    }
+    $("#courtChips").innerHTML = html;
+
+    html = "";
+    for (m = CLUB.open; m < CLUB.close; m += 30) {
+      if (m < hideBefore && m !== start) continue;
+      var mFree = m + dur <= CLUB.close && isFree(busy, court, m, m + dur);
+      html += '<button type="button" class="chip' + (m === start ? " on" : "") + (mFree ? "" : " taken") + (m % 60 ? " half" : "") + (m + 30 <= nowM ? " past" : "") + '" data-m="' + m + '"' +
+        (!mFree && m !== start ? " disabled" : "") + ">" + hm(m) + "</button>";
+    }
+    $("#startChips").innerHTML = html || '<p class="hint">' + esc(t("dayOver")) + "</p>";
+
+    html = "";
+    $$("#fDur option").forEach(function (o) {
+      var d = +o.value, dFree = start + d <= CLUB.close && isFree(busy, court, start, start + d);
+      html += '<button type="button" class="chip' + (d === dur ? " on" : "") + (dFree ? "" : " taken") + '" data-d="' + d + '"' +
+        (!dFree && d !== dur ? " disabled" : "") + ">" + esc(t("dur", d)) + "</button>";
+    });
+    $("#durChips").innerHTML = html;
+
+    // the chosen combination clashes: say which courts are free instead
+    var note = $("#slotNote");
+    if (start + dur > CLUB.close) { note.textContent = t("e_hours"); note.hidden = false; }
+    else if (!isFree(busy, court, start, start + dur)) {
+      var freeCourts = [];
+      for (c = 1; c <= CLUB.courts; c++) if (isFree(busy, c, start, start + dur)) freeCourts.push(c);
+      note.textContent = t("courtTaken", t("courtN", court), freeCourts);
+      note.hidden = false;
+    } else note.hidden = true;
+  }
+
+  function pick(selectId, value) {
+    var s = $(selectId); s.value = String(value);
+    s.dispatchEvent(new Event("change"));   // keeps the suggested price up to date
+    renderChips();
+  }
+  $("#courtChips").addEventListener("click", function (e) { var b = e.target.closest("[data-court]"); if (b && !b.disabled) pick("#fCourt", b.getAttribute("data-court")); });
+  $("#startChips").addEventListener("click", function (e) { var b = e.target.closest("[data-m]"); if (b && !b.disabled) pick("#fStart", b.getAttribute("data-m")); });
+  $("#durChips").addEventListener("click", function (e) { var b = e.target.closest("[data-d]"); if (b && !b.disabled) pick("#fDur", b.getAttribute("data-d")); });
+  $("#fDate").addEventListener("change", renderChips);
+
+  /* WhatsApp confirmation: opens the chat with a ready message in the chosen language */
+  function tl(l, k) {
+    var v = T[l][k] != null ? T[l][k] : T.en[k];
+    return typeof v === "function" ? v.apply(null, Array.prototype.slice.call(arguments, 2)) : v;
+  }
+  function waConfirmLink(b, client, l) {
+    var wa = waLink(client && client.phone);
+    if (!wa) return null;
+    var sp = span(b), loc = tl(l, "locale");
+    var date = new Date(sp.day + "T12:00:00Z").toLocaleDateString(loc, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
+    var first = String(client.full_name).trim().split(/\s+/)[0];
+    var msg = tl(l, "waMsg", first, date, hm(sp.s), hm(sp.e), tl(l, "courtN", b.court_id), tl(l, "kind_" + b.kind).toLocaleLowerCase(loc), b.ref);
+    return wa + "?text=" + encodeURIComponent(msg);
+  }
 
   function suggestedPrice() {
     var kind = kindNow(), start = +$("#fStart").value, dur = +$("#fDur").value, sum = 0;
@@ -863,13 +1006,15 @@
       };
       if (!$("#statusField").hidden) row.status = $("#fStatus").value;
       var q = editing ? sb.from("bookings").update(row).eq("id", editing.id) : sb.from("bookings").insert(row);
-      return q.select("id");
+      return q.select("*");
     }).then(function (r) {
       save.disabled = false;
       if (r.error) return showErr(err, errText(r.error));
       if (!r.data || !r.data.length) return showErr(err, t("e_notAllowed"));
       $("#bookingDlg").close();
-      toast(t("saved"));
+      var link = waConfirmLink(r.data[0], pickedClient, lang);
+      if (link) toast(t("saved"), t("sendWa"), function () { window.open(link, "_blank", "noopener"); });
+      else toast(t("saved"));
       if (view === "day" && k !== day) day = k;
       refresh();
     }).catch(function (e2) { save.disabled = false; showErr(err, errText(e2)); });

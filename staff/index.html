@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="staff.css?v=5">
+  <link rel="stylesheet" href="staff.css?v=7">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231b2a5c'/%3E%3Cpolygon fill='none' stroke='%23f26b1d' stroke-width='6' points='50.0,11.0 61.4,22.4 77.6,22.4 77.6,38.6 89.0,50.0 77.6,61.4 77.6,77.6 61.4,77.6 50.0,89.0 38.6,77.6 22.4,77.6 22.4,61.4 11.0,50.0 22.4,38.6 22.4,22.4 38.6,22.4'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -118,13 +118,7 @@
           <label><input type="radio" name="kind" value="lesson"><span data-t="kind_lesson">Lesson</span></label>
           <label><input type="radio" name="kind" value="trial"><span data-t="kind_trial">Trial</span></label>
         </fieldset>
-        <div class="row3">
-          <label class="field"><span data-t="date">Date</span><input type="date" id="fDate" required></label>
-          <label class="field"><span data-t="start">Start</span><select id="fStart"></select></label>
-          <label class="field"><span data-t="duration">Duration</span><select id="fDur"></select></label>
-        </div>
-        <label class="field"><span data-t="court">Court</span><select id="fCourt"></select></label>
-
+        <!-- who -->
         <div class="field">
           <span data-t="client">Client</span>
           <div id="clientPicked" class="picked" hidden>
@@ -134,6 +128,7 @@
           <div id="clientSearchBox">
             <input type="search" id="clientSearch" autocomplete="off" data-tp="clientSearchPh" placeholder="Search name or phone">
             <div id="clientResults" class="results" role="listbox"></div>
+            <div id="recentClients" class="recent" hidden></div>
             <button type="button" class="link" id="clientNewBtn" data-t="newClient">+ New client</button>
           </div>
           <div id="clientNewBox" class="newclient" hidden>
@@ -142,9 +137,27 @@
             <button type="button" class="link" id="clientNewCancel" data-t="back">Back to search</button>
           </div>
         </div>
-
         <label class="field"><span data-t="trainer">Trainer</span><select id="fTrainer"></select></label>
         <p class="hint" id="whoHint" data-t="whoHint">Court hire for a trainer: leave the client empty and choose the trainer.</p>
+
+        <!-- when and where: buttons; taken ones are greyed out (the hidden selects hold the values) -->
+        <label class="field"><span data-t="date">Date</span><input type="date" id="fDate" required></label>
+        <div class="field">
+          <span data-t="court">Court</span>
+          <div class="chips courts" id="courtChips" role="group"></div>
+        </div>
+        <div class="field">
+          <span data-t="start">Start</span>
+          <div class="chips times" id="startChips" role="group"></div>
+        </div>
+        <div class="field">
+          <span data-t="duration">Duration</span>
+          <div class="chips durs" id="durChips" role="group"></div>
+        </div>
+        <p class="notice warn" id="slotNote" hidden></p>
+        <div class="hidden-selects" aria-hidden="true">
+          <select id="fCourt" tabindex="-1"></select><select id="fStart" tabindex="-1"></select><select id="fDur" tabindex="-1"></select>
+        </div>
         <div class="row2">
           <label class="field"><span data-t="price">Price (₺)</span><input type="number" id="fPrice" min="0" step="10" inputmode="numeric"></label>
           <label class="field" id="statusField" hidden><span data-t="status">Status</span>
@@ -219,6 +232,6 @@
 
   <script src="config.js?v=2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
-  <script src="staff.js?v=5"></script>
+  <script src="staff.js?v=9"></script>
 </body>
 </html>

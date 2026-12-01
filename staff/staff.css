@@ -338,5 +338,32 @@ input, select, textarea, .field input, .field select, .field textarea, .newclien
   .toast { bottom: calc(150px + env(safe-area-inset-bottom)); }
 }
 .daybar .day-title h1 { flex: none; min-width: 0; order: 0; flex-basis: auto; }
+
+/* =====================================================================
+   Booking form: buttons instead of dropdowns, greyed when taken
+   ===================================================================== */
+.hidden-selects { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips.times { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); max-height: 188px; overflow-y: auto; padding: 2px; }
+.chip { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); cursor: pointer; font-size: 15px; font-variant-numeric: tabular-nums; }
+.chips.times .chip { border-radius: 8px; padding: 0; }
+.chip:hover:not(:disabled) { border-color: var(--navy); }
+.chip.on { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 500; }
+.chip.taken { color: #a3a6ad; background: repeating-linear-gradient(135deg, #f6f6f6 0 5px, #eeeeee 5px 10px); border-style: dashed; cursor: not-allowed; text-decoration: line-through; }
+.chip.on.taken { background: #fdf0ee; color: var(--red); border: 1.5px solid var(--red); text-decoration: none; cursor: default; }
+.chip.half:not(.on):not(.taken) { color: var(--muted); }
+.chip.past:not(.on) { opacity: .45; }
+#slotNote { margin-top: -4px; }
+.recent { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.recent > span { font-size: 13px; color: var(--muted); }
+.recent .chip { min-height: 34px; font-size: 14px; }
+.wa-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 14px; padding: 10px 12px; border-radius: var(--radius); background: #eaf7ee; }
+.wa-confirm span { flex: 1 1 100%; font-size: 13.5px; color: #1e6b34; font-weight: 500; }
+.btn.small { min-height: 34px; padding: 0 12px; font-size: 14px; text-decoration: none; color: var(--ink); }
+@media (max-width: 700px) {
+  .chips.times { grid-template-columns: repeat(5, 1fr); max-height: 176px; }
+  .chips.courts { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .chip { min-height: 44px; }
+}
 @keyframes sheet-up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .dlg[open] { animation: none; } }

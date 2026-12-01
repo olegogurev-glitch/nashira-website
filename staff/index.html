@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Staff — Nashira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="staff.css?v=3">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231b2a5c'/%3E%3Cpolygon fill='none' stroke='%23f26b1d' stroke-width='6' points='50.0,11.0 61.4,22.4 77.6,22.4 77.6,38.6 89.0,50.0 77.6,61.4 77.6,77.6 61.4,77.6 50.0,89.0 38.6,77.6 22.4,77.6 22.4,61.4 11.0,50.0 22.4,38.6 22.4,22.4 38.6,22.4'/%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- ============ sign in ============ -->
+  <main id="loginView" class="login" hidden>
+    <form id="loginForm" class="login-card" novalidate>
+      <div class="brand"><span class="brand-name">NASHIRA</span><span class="brand-sub" data-t="staffArea">Staff area</span></div>
+      <p id="notConnected" class="notice warn" hidden data-t="notConnected">Not connected to the booking database yet.</p>
+      <label class="field"><span data-t="email">Email</span><input id="loginEmail" type="email" autocomplete="username" required></label>
+      <label class="field"><span data-t="password">Password</span><input id="loginPassword" type="password" autocomplete="current-password" required></label>
+      <p id="loginError" class="notice error" role="alert" hidden></p>
+      <button class="btn primary block" type="submit" data-t="signIn">Sign in</button>
+      <p class="hint" data-t="forgotHint">Forgot your password? Ask the club admin to set a new one.</p>
+      <div class="langs" aria-label="Language"></div>
+    </form>
+  </main>
+
+  <!-- ============ app ============ -->
+  <div id="appView" hidden>
+    <header class="topbar">
+      <div class="brand small"><span class="brand-name">NASHIRA</span><span class="brand-sub" data-t="staffArea">Staff area</span></div>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-view="day" data-t="tabDay">Day</button>
+        <button role="tab" data-view="mine" data-t="tabMine">My bookings</button>
+        <button role="tab" data-view="staff" data-t="tabStaff" class="admin-only">Staff</button>
+      </nav>
+      <div class="me">
+        <button class="link" id="meBtn" aria-haspopup="true" aria-expanded="false"><span id="meName"></span> ▾</button>
+        <div class="menu" id="meMenu" hidden>
+          <div class="langs" aria-label="Language"></div>
+          <button id="pwBtn" data-t="changePassword">Change my password</button>
+          <button id="signOutBtn" data-t="signOut">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- day view -->
+    <section id="dayView" class="view">
+      <div class="daybar">
+        <div class="daynav">
+          <button class="btn icon" id="prevDay" aria-label="Previous day">‹</button>
+          <button class="btn" id="todayBtn" data-t="today">Today</button>
+          <button class="btn icon" id="nextDay" aria-label="Next day">›</button>
+          <input type="date" id="dayPick" aria-label="Date">
+        </div>
+        <h1 id="dayTitle"></h1>
+        <div class="dayopts">
+          <label class="check"><input type="checkbox" id="showCancelled"> <span data-t="showCancelled">Show cancelled</span></label>
+          <button class="btn primary" id="newBtn" data-t="newBooking">+ New booking</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="k court" data-t="kind_court">Court hire</span>
+        <span class="k lesson" data-t="kind_lesson">Lesson</span>
+        <span class="k trial" data-t="kind_trial">Trial</span>
+        <span class="k mine" data-t="legendMine">Created by me</span>
+      </div>
+      <div class="grid-wrap" id="gridWrap"><div class="grid" id="grid"></div></div>
+      <p class="status-line" id="dayStatus" aria-live="polite"></p>
+    </section>
+
+    <!-- my bookings -->
+    <section id="mineView" class="view" hidden>
+      <h1 data-t="mineTitle">My upcoming bookings</h1>
+      <p class="hint" data-t="mineHint">Bookings you created or where you are the trainer, next 30 days.</p>
+      <div id="mineList" class="list"></div>
+    </section>
+
+    <!-- staff (admin) -->
+    <section id="staffView" class="view" hidden>
+      <div class="view-head">
+        <h1 data-t="staffTitle">Staff</h1>
+        <button class="btn primary" id="addStaffBtn" data-t="addStaff">+ Add staff member</button>
+      </div>
+      <div id="staffList" class="list"></div>
+    </section>
+  </div>
+
+  <!-- ============ dialogs ============ -->
+  <dialog id="bookingDlg" class="dlg">
+    <form id="bookingForm" method="dialog" novalidate>
+      <header><h2 id="bookingDlgTitle"></h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+      <div class="body">
+        <fieldset class="seg" id="kindSeg">
+          <legend data-t="type">Type</legend>
+          <label><input type="radio" name="kind" value="court" checked><span data-t="kind_court">Court hire</span></label>
+          <label><input type="radio" name="kind" value="lesson"><span data-t="kind_lesson">Lesson</span></label>
+          <label><input type="radio" name="kind" value="trial"><span data-t="kind_trial">Trial</span></label>
+        </fieldset>
+        <div class="row3">
+          <label class="field"><span data-t="date">Date</span><input type="date" id="fDate" required></label>
+          <label class="field"><span data-t="start">Start</span><select id="fStart"></select></label>
+          <label class="field"><span data-t="duration">Duration</span><select id="fDur"></select></label>
+        </div>
+        <label class="field"><span data-t="court">Court</span><select id="fCourt"></select></label>
+
+        <div class="field">
+          <span data-t="client">Client</span>
+          <div id="clientPicked" class="picked" hidden>
+            <span id="clientPickedText"></span>
+            <button type="button" class="link" id="clientClear" data-t="change">Change</button>
+          </div>
+          <div id="clientSearchBox">
+            <input type="search" id="clientSearch" autocomplete="off" data-tp="clientSearchPh" placeholder="Search name or phone">
+            <div id="clientResults" class="results" role="listbox"></div>
+            <button type="button" class="link" id="clientNewBtn" data-t="newClient">+ New client</button>
+          </div>
+          <div id="clientNewBox" class="newclient" hidden>
+            <input type="text" id="ncName" data-tp="clientNamePh" placeholder="Full name" autocomplete="off">
+            <input type="tel" id="ncPhone" data-tp="clientPhonePh" placeholder="Phone, e.g. +90 5xx xxx xx xx" autocomplete="off">
+            <button type="button" class="link" id="clientNewCancel" data-t="back">Back to search</button>
+          </div>
+        </div>
+
+        <label class="field"><span data-t="trainer">Trainer</span><select id="fTrainer"></select></label>
+        <p class="hint" id="whoHint" data-t="whoHint">Court hire for a trainer: leave the client empty and choose the trainer.</p>
+        <div class="row2">
+          <label class="field"><span data-t="price">Price (₺)</span><input type="number" id="fPrice" min="0" step="10" inputmode="numeric"></label>
+          <label class="field" id="statusField" hidden><span data-t="status">Status</span>
+            <select id="fStatus"><option value="confirmed" data-t="st_confirmed">Confirmed</option><option value="pending" data-t="st_pending">Waiting for confirmation</option></select>
+          </label>
+        </div>
+        <label class="field"><span data-t="notes">Notes</span><textarea id="fNotes" rows="2" maxlength="1000"></textarea></label>
+        <p id="bookingError" class="notice error" role="alert" hidden></p>
+      </div>
+      <footer>
+        <button type="button" class="btn" data-close data-t="close">Close</button>
+        <button type="submit" class="btn primary" id="bookingSave" data-t="save">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="detailDlg" class="dlg">
+    <div>
+      <header><h2 id="detailTitle"></h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+      <div class="body" id="detailBody"></div>
+      <footer id="detailActions"></footer>
+    </div>
+  </dialog>
+
+  <dialog id="staffDlg" class="dlg">
+    <form id="staffForm" method="dialog" novalidate>
+      <header><h2 id="staffDlgTitle"></h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+      <div class="body">
+        <label class="field"><span data-t="fullName">Full name</span><input id="sName" type="text" maxlength="80" required></label>
+        <label class="field" id="sEmailField"><span data-t="email">Email</span><input id="sEmail" type="email" autocomplete="off"></label>
+        <label class="field"><span data-t="phone">Phone</span><input id="sPhone" type="tel" autocomplete="off"></label>
+        <label class="field"><span data-t="role">Role</span>
+          <select id="sRole"><option value="trainer" data-t="role_trainer">Trainer</option><option value="admin" data-t="role_admin">Admin</option></select>
+        </label>
+        <label class="field" id="sPwField"><span data-t="tempPassword">Temporary password (8+ characters)</span><input id="sPw" type="text" autocomplete="new-password"></label>
+        <p class="hint" id="sPwHint" data-t="tempPasswordHint">Give this password to the person. They can change it after signing in.</p>
+        <p id="staffError" class="notice error" role="alert" hidden></p>
+      </div>
+      <footer>
+        <button type="button" class="btn" data-close data-t="close">Close</button>
+        <button type="submit" class="btn primary" data-t="save">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="pwDlg" class="dlg small">
+    <form id="pwForm" method="dialog" novalidate>
+      <header><h2 id="pwDlgTitle"></h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+      <div class="body">
+        <label class="field"><span data-t="newPassword">New password (8+ characters)</span><input id="pw1" type="password" autocomplete="new-password"></label>
+        <label class="field" id="pw2Field"><span data-t="repeatPassword">Repeat new password</span><input id="pw2" type="password" autocomplete="new-password"></label>
+        <p id="pwError" class="notice error" role="alert" hidden></p>
+      </div>
+      <footer>
+        <button type="button" class="btn" data-close data-t="close">Close</button>
+        <button type="submit" class="btn primary" data-t="save">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js?v=2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
+  <script src="staff.js?v=3"></script>
+</body>
+</html>

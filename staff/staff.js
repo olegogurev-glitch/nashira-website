@@ -42,6 +42,7 @@
       pickTrainerToConfirm: "Choose the trainer for this lesson, then press Save to confirm it.", h_expired: "Released automatically: not confirmed in time",
       dragHint: "Drag to move · drag the bottom edge to change the length", dragHintTouch: "Hold, then drag to move",
       confirmMove: function (r, c, w) { return "Move " + r + " to " + c + ", " + w + "?"; }, confirmResize: function (r, w) { return "Change " + r + " to " + w + "?"; },
+      lessonNeedsClient: "This lesson has no client yet. Choose or add the client, then press Save to move it.",
       moveBtn: "Move", movedMsg: "Booking moved", dropClash: "That time is taken, so the booking stays where it was.",
       undo: "Undo", keep: "Keep booking", priceLbl: "Price", e_client: "Choose a client for a lesson or trial lesson.",
       kind_court: "Court hire", kind_lesson: "Lesson", kind_trial: "Trial lesson", legendMine: "Created by me",
@@ -104,6 +105,7 @@
       pickTrainerToConfirm: "Bu ders için antrenörü seçin, sonra onaylamak için Kaydet'e basın.", h_expired: "Otomatik olarak serbest bırakıldı: zamanında onaylanmadı",
       dragHint: "Taşımak için sürükleyin · süreyi değiştirmek için alt kenarı sürükleyin", dragHintTouch: "Basılı tutun, sonra sürükleyin",
       confirmMove: function (r, c, w) { return r + " şuraya taşınsın mı: " + c + ", " + w + "?"; }, confirmResize: function (r, w) { return r + " şöyle değiştirilsin mi: " + w + "?"; },
+      lessonNeedsClient: "Bu dersin henüz müşterisi yok. Müşteriyi seçin ya da ekleyin, sonra taşımak için Kaydet'e basın.",
       moveBtn: "Taşı", movedMsg: "Rezervasyon taşındı", dropClash: "O saat dolu, rezervasyon yerinde kaldı.",
       undo: "Geri al", keep: "Rezervasyonu koru", priceLbl: "Fiyat", e_client: "Ders ya da deneme dersi için müşteri seçin.",
       kind_court: "Kort kiralama", kind_lesson: "Ders", kind_trial: "Deneme dersi", legendMine: "Benim oluşturduklarım",
@@ -166,6 +168,7 @@
       pickTrainerToConfirm: "Выберите тренера для урока и нажмите «Сохранить», чтобы подтвердить.", h_expired: "Снята автоматически: не подтверждена вовремя",
       dragHint: "Перетащите, чтобы перенести · потяните нижний край, чтобы изменить длительность", dragHintTouch: "Удерживайте, затем перетащите",
       confirmMove: function (r, c, w) { return "Перенести " + r + " на " + c + ", " + w + "?"; }, confirmResize: function (r, w) { return "Изменить " + r + " на " + w + "?"; },
+      lessonNeedsClient: "У этого урока ещё нет клиента. Выберите или добавьте клиента и нажмите «Сохранить», чтобы перенести.",
       moveBtn: "Перенести", movedMsg: "Бронь перенесена", dropClash: "Это время занято — бронь осталась на месте.",
       undo: "Вернуть", keep: "Оставить бронь", priceLbl: "Цена", e_client: "Для урока или пробного занятия выберите клиента.",
       kind_court: "Аренда корта", kind_lesson: "Урок", kind_trial: "Пробный урок", legendMine: "Созданы мной",
@@ -820,6 +823,7 @@
     var result = { ok: d.ok, changed: d.changed, b: d.b, court: d.court, s: d.s, e: d.e, mode: d.mode };
     endDrag(true);
     if (!result.changed) return renderGrid();
+    if (result.ok && result.b.kind !== "court" && !result.b.client_id) return moveNeedsClient(result);
     if (!result.ok) { renderGrid(); return toast(t(isFree(dayBookings.filter(function (x) { return x.status !== "cancelled" && x.id !== result.b.id; })
       .map(function (x) { var s = span(x); return { c: x.court_id, s: s.s, e: s.e }; }), result.court, result.s, result.e) ? "e_past" : "dropClash")); }
     confirmMove(result);
@@ -835,6 +839,22 @@
     $("#grid").classList.remove("dragging");
     drag = null;
     if (d.active && !keepGhost) renderGrid();
+  }
+
+  // an older lesson / trial without a client can only be saved with one: open the form at the new time and ask for the client
+  function moveNeedsClient(r) {
+    renderGrid();
+    openBookingForm(r.b);
+    var dur = r.e - r.s;
+    if (!$('#fDur option[value="' + dur + '"]')) $("#fDur").insertAdjacentHTML("beforeend", '<option value="' + dur + '">' + esc(t("dur", dur)) + "</option>");
+    $("#fCourt").value = String(r.court);
+    $("#fStart").value = String(r.s);
+    $("#fDur").value = String(dur);
+    $("#fStart").dispatchEvent(new Event("change"));   // the suggested price follows
+    renderChips();
+    scrollToChosenTime();
+    showErr($("#bookingError"), t("lessonNeedsClient"));
+    $("#clientSearch").focus();
   }
 
   function confirmMove(r) {

@@ -32,6 +32,11 @@
       recent: "Recent:", sendWa: "Send WhatsApp", waConfirm: "Send confirmation on WhatsApp:",
       courtTaken: function (name, free) { return name + " is taken at that time. " + (free.length ? "Free: " + (free.length === 1 ? "court " : "courts ") + free.join(", ") + "." : "No court is free then."); },
       waMsg: function (n, d, s, e, c, k, ref) { return "Hello " + n + "! Your booking at Nashira is confirmed: " + d + ", " + s + "–" + e + ", " + c + " (" + k + "). Booking number: " + ref + ". Free cancellation up to 24 hours before the start. See you on court!"; },
+      tabClients: "Clients", clientsTitle: "Clients", clientsSearchPh: "Name, phone or booking number", modeWeek: "Week", weekHint: "Each line is a court, court 1 at the top. Tap a day to open it.",
+      noBookingsWeek: "No bookings this week.", occupancy: function (p) { return p + "% of court time"; },
+      prevDay: "Previous day", nextDay: "Next day", prevWeek: "Previous week", nextWeek: "Next week", free: "free",
+      noPhone: "no phone", noClientsFound: "No clients found.", noClients: "No clients yet.", upcoming: "Upcoming",
+      pastVisits: function (n) { return "Past (" + n + (n === 1 ? " visit)" : " visits)"); }, noneYet: "None.", bookForClient: "+ Booking for this client",
       undo: "Undo", keep: "Keep booking", priceLbl: "Price", e_client: "Choose a client for a lesson or trial lesson.",
       kind_court: "Court hire", kind_lesson: "Lesson", kind_trial: "Trial lesson", legendMine: "Created by me",
       mineTitle: "My upcoming bookings", mineHint: "Bookings you created or where you are the trainer, next 30 days.",
@@ -83,6 +88,11 @@
       recent: "Son:", sendWa: "WhatsApp gönder", waConfirm: "WhatsApp'tan onay gönder:",
       courtTaken: function (name, free) { return name + " o saatte dolu. " + (free.length ? "Boş: kort " + free.join(", ") + "." : "O saatte boş kort yok."); },
       waMsg: function (n, d, s, e, c, k, ref) { return "Merhaba " + n + "! Nashira'daki rezervasyonunuz onaylandı: " + d + ", " + s + "–" + e + ", " + c + " (" + k + "). Rezervasyon numarası: " + ref + ". Başlangıçtan 24 saat öncesine kadar ücretsiz iptal edebilirsiniz. Kortta görüşmek üzere!"; },
+      tabClients: "Müşteriler", clientsTitle: "Müşteriler", clientsSearchPh: "Ad, telefon ya da rezervasyon numarası", modeWeek: "Hafta", weekHint: "Her çizgi bir kort, en üstte kort 1. Açmak için bir güne dokunun.",
+      noBookingsWeek: "Bu hafta rezervasyon yok.", occupancy: function (p) { return "kort zamanının %" + p + "'i"; },
+      prevDay: "Önceki gün", nextDay: "Sonraki gün", prevWeek: "Önceki hafta", nextWeek: "Sonraki hafta", free: "boş",
+      noPhone: "telefon yok", noClientsFound: "Müşteri bulunamadı.", noClients: "Henüz müşteri yok.", upcoming: "Yaklaşan",
+      pastVisits: function (n) { return "Geçmiş (" + n + " ziyaret)"; }, noneYet: "Yok.", bookForClient: "+ Bu müşteriye rezervasyon",
       undo: "Geri al", keep: "Rezervasyonu koru", priceLbl: "Fiyat", e_client: "Ders ya da deneme dersi için müşteri seçin.",
       kind_court: "Kort kiralama", kind_lesson: "Ders", kind_trial: "Deneme dersi", legendMine: "Benim oluşturduklarım",
       mineTitle: "Yaklaşan rezervasyonlarım", mineHint: "Oluşturduğunuz ya da antrenörü olduğunuz rezervasyonlar, önümüzdeki 30 gün.",
@@ -134,6 +144,11 @@
       recent: "Недавние:", sendWa: "Отправить в WhatsApp", waConfirm: "Отправить подтверждение в WhatsApp:",
       courtTaken: function (name, free) { return name + " в это время занят. " + (free.length ? "Свободно: " + (free.length === 1 ? "корт " : "корты ") + free.join(", ") + "." : "Свободных кортов в это время нет."); },
       waMsg: function (n, d, s, e, c, k, ref) { return "Здравствуйте, " + n + "! Ваша бронь в Nashira подтверждена: " + d + ", " + s + "–" + e + ", " + c + " (" + k + "). Номер брони: " + ref + ". Бесплатная отмена — не позднее чем за 24 часа до начала. До встречи на корте!"; },
+      tabClients: "Клиенты", clientsTitle: "Клиенты", clientsSearchPh: "Имя, телефон или номер брони", modeWeek: "Неделя", weekHint: "Каждая линия — корт, сверху корт 1. Нажмите на день, чтобы открыть его.",
+      noBookingsWeek: "На этой неделе броней нет.", occupancy: function (p) { return p + "% времени кортов"; },
+      prevDay: "Предыдущий день", nextDay: "Следующий день", prevWeek: "Предыдущая неделя", nextWeek: "Следующая неделя", free: "свободно",
+      noPhone: "нет телефона", noClientsFound: "Клиенты не найдены.", noClients: "Клиентов пока нет.", upcoming: "Предстоящие",
+      pastVisits: function (n) { var m10 = n % 10, m100 = n % 100; return "Прошедшие (" + n + (m10 === 1 && m100 !== 11 ? " визит)" : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? " визита)" : " визитов)"); }, noneYet: "Нет.", bookForClient: "+ Бронь для клиента",
       undo: "Вернуть", keep: "Оставить бронь", priceLbl: "Цена", e_client: "Для урока или пробного занятия выберите клиента.",
       kind_court: "Аренда корта", kind_lesson: "Урок", kind_trial: "Пробный урок", legendMine: "Созданы мной",
       mineTitle: "Мои ближайшие брони", mineHint: "Брони, которые вы создали или где вы тренер, на 30 дней вперёд.",
@@ -364,6 +379,7 @@
     document.body.setAttribute("data-view", v);
     $$(".tabs [data-view]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-view") === v)); });
     $("#dayView").hidden = v !== "day"; $("#mineView").hidden = v !== "mine"; $("#staffView").hidden = v !== "staff";
+    $("#clientsView").hidden = v !== "clients";
     refresh();
   }
   function refresh() {
@@ -371,9 +387,11 @@
     if (view === "day") loadDay();
     else if (view === "mine") loadMine();
     else if (view === "staff") loadStaff().then(renderStaff);
+    else if (view === "clients") loadClients();
   }
   function render() {
     if (view === "day") renderDay();
+    else if (view === "clients") loadClients();
     else if (view === "mine") loadMine();
     else if (view === "staff") renderStaff();
   }
@@ -385,15 +403,16 @@
     return phoneSize.matches ? "list" : "grid";
   })();
   function setMode(m) {
+    var wasWeek = mode === "week";
     mode = m;
     try { localStorage.setItem(MODE_KEY, m); } catch (e) { /* blocked */ }
-    renderDay();
+    if (wasWeek !== (m === "week")) loadDay(); else renderDay();   // the week needs 7 days of bookings
   }
   $$("#modeSeg [data-mode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
 
   function goDay(k) { if (k && k !== day) { day = k; loadDay(); } }
-  $("#prevDay").addEventListener("click", function () { goDay(addDays(day, -1)); });
-  $("#nextDay").addEventListener("click", function () { goDay(addDays(day, 1)); });
+  $("#prevDay").addEventListener("click", function () { goDay(addDays(day, mode === "week" ? -7 : -1)); });
+  $("#nextDay").addEventListener("click", function () { goDay(addDays(day, mode === "week" ? 7 : 1)); });
   $("#todayBtn").addEventListener("click", function () { goDay(todayKey()); });
   $("#dayPick").addEventListener("change", function () { goDay(this.value); });
   // the day title is the date picker, so the date is shown once
@@ -407,12 +426,17 @@
     if (b) goDay(b.getAttribute("data-day"));
   });
 
-  function newBookingNow() {
+  // a new booking at the next half hour (today) or 10:00, on the first court that is free then
+  function newBookingNow(client) {
     var start = day === todayKey() ? Math.max(CLUB.open, Math.ceil((minOf(new Date()) + 1) / 30) * 30) : 10 * 60;
-    openBookingForm(null, { court: 1, start: Math.min(start, CLUB.close - 60) });
+    start = Math.min(start, CLUB.close - 60);
+    var busy = dayBookings.filter(function (b) { return b.status !== "cancelled"; }).map(function (b) { var sp = span(b); return { c: b.court_id, s: sp.s, e: sp.e }; });
+    var court = 1;
+    for (var c = 1; c <= CLUB.courts; c++) { if (!busy.some(function (x) { return x.c === c && x.s < start + 60 && x.e > start; })) { court = c; break; } }
+    openBookingForm(null, { court: court, start: start, client: client || null });
   }
-  $("#newBtn").addEventListener("click", newBookingNow);
-  $("#fab").addEventListener("click", newBookingNow);
+  $("#newBtn").addEventListener("click", function () { newBookingNow(); });
+  $("#fab").addEventListener("click", function () { newBookingNow(); });
 
   // swipe left / right on the list to change day
   (function () {
@@ -426,21 +450,40 @@
     }, { passive: true });
   })();
 
-  var loadSeq = 0;
+  var loadSeq = 0, weekBookings = [];
+  function mondayOf(k) { var dow = (new Date(k + "T12:00:00Z").getUTCDay() + 6) % 7; return addDays(k, -dow); }
   function loadDay() {
-    var seq = ++loadSeq;
+    var seq = ++loadSeq, week = mode === "week";
+    var from = week ? mondayOf(day) : day, to = week ? addDays(from, 7) : addDays(day, 1);
     $("#dayPick").value = day;
     $("#dayStatus").textContent = t("loading");
     dayBookings = dayBookings.filter(function (b) { return span(b).day === day; });
     renderDay();
     sb.from("bookings").select("*, client:clients(id, full_name, phone)")
-      .gte("starts_at", iso(day, 0)).lt("starts_at", iso(day, 1440)).order("starts_at")
+      .gte("starts_at", iso(from, 0)).lt("starts_at", iso(to, 0)).order("starts_at")
       .then(function (r) {
         if (seq !== loadSeq) return;
         if (r.error) { $("#dayStatus").textContent = errText(r.error); return; }
-        dayBookings = r.data || [];
+        var rows = r.data || [];
+        weekBookings = week ? rows : [];
+        // dayBookings only ever holds the chosen day: the booking form checks clashes against it
+        dayBookings = rows.filter(function (b) { return span(b).day === day; });
         renderDay();
       });
+  }
+
+  // share of court time as text: "<1" rather than a misleading "0" when a little is booked
+  function pctText(f) { var p = Math.round(f * 100); return f > 0 && p < 1 ? "<1" : String(p); }
+
+  /* "3 bookings · 9% of court time · ₺4,000" (the money only for the admin) */
+  function summary(list, days) {
+    var active = list.filter(function (b) { return b.status !== "cancelled"; });
+    if (!active.length) return days > 1 ? t("noBookingsWeek") : t("noBookings");
+    var mins = 0, money = 0;
+    active.forEach(function (b) { var sp = span(b); mins += sp.e - sp.s; money += Number(b.price) || 0; });
+    var parts = [t("count", active.length), t("occupancy", pctText(mins / (days * CLUB.courts * (CLUB.close - CLUB.open))))];
+    if (isAdmin()) parts.push("₺" + money.toLocaleString(t("locale")));
+    return parts.join(" · ");
   }
 
   function renderWeek() {
@@ -457,17 +500,51 @@
   function renderDay() {
     var k = day, isToday = k === todayKey();
     ROW = phoneSize.matches ? 36 : 26;
-    $("#dayTitle").textContent = fmtDay(k);
+    var week = mode === "week", mon = mondayOf(k);
+    $("#dayTitle").textContent = week
+      ? fmtDay(mon, { day: "numeric", month: "short" }) + " – " + fmtDay(addDays(mon, 6), { day: "numeric", month: "short" })
+      : fmtDay(k);
     $("#dayPick").value = k;
-    $("#todayBtn").hidden = isToday;
-    $("#dayView").classList.toggle("mode-list", mode === "list");
-    $("#dayView").classList.toggle("mode-grid", mode === "grid");
+    $("#todayBtn").hidden = week ? mon === mondayOf(todayKey()) : isToday;
+    $("#prevDay").setAttribute("aria-label", week ? t("prevWeek") : t("prevDay"));
+    $("#nextDay").setAttribute("aria-label", week ? t("nextWeek") : t("nextDay"));
+    ["list", "grid", "week"].forEach(function (m) { $("#dayView").classList.toggle("mode-" + m, mode === m); });
     $$("#modeSeg [data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === mode)); });
     renderWeek();
-    var active = dayBookings.filter(function (b) { return b.status !== "cancelled"; }).length;
-    $("#dayStatus").textContent = active ? t("count", active) : t("noBookings");
-    if (mode === "list") renderAgenda(); else renderGrid();
+    $("#dayStatus").textContent = week ? summary(weekBookings, 7) : summary(dayBookings, 1);
+    if (mode === "list") renderAgenda(); else if (mode === "grid") renderGrid(); else renderWeekView();
   }
+
+  /* week view: one row per day, one thin timeline per court; tap a day to open it */
+  function renderWeekView() {
+    var mon = mondayOf(day), today = todayKey(), span0 = CLUB.close - CLUB.open, html = '<div class="wk-head"><span></span><span class="wk-scale">';
+    for (var h = 8; h < 24; h += 2) html += '<i style="left:' + ((h * 60 - CLUB.open) / span0 * 100) + '%">' + pad(h) + "</i>";
+    html += "</span></div>";
+    for (var i = 0; i < 7; i++) {
+      var k = addDays(mon, i), list = weekBookings.filter(function (b) { return span(b).day === k && b.status !== "cancelled"; });
+      var mins = list.reduce(function (s, b) { var sp = span(b); return s + sp.e - sp.s; }, 0);
+      var pct = pctText(mins / (CLUB.courts * span0));
+      html += '<button type="button" class="wk-day' + (k === today ? " is-today" : "") + (k < today ? " is-past" : "") + '" data-day="' + k + '">' +
+        '<span class="wk-label"><b>' + esc(fmtDay(k, { weekday: "short", day: "numeric" })) + "</b><small>" +
+        (list.length ? esc(t("count", list.length)) + " · " + pct + "%" : esc(t("free"))) + "</small></span><span class=\"wk-courts\">";
+      for (var c = 1; c <= CLUB.courts; c++) {
+        html += '<span class="wk-bar" title="' + esc(t("courtN", c)) + '">';
+        list.filter(function (b) { return b.court_id === c; }).forEach(function (b) {
+          var sp = span(b);
+          html += '<i class="' + b.kind + '" style="left:' + ((sp.s - CLUB.open) / span0 * 100) + "%;width:" + ((sp.e - sp.s) / span0 * 100) + '%"></i>';
+        });
+        html += "</span>";
+      }
+      html += "</span></button>";
+    }
+    $("#weekView").innerHTML = html + '<p class="hint wk-hint">' + esc(t("weekHint")) + "</p>";
+  }
+  $("#weekView").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-day]");
+    if (!b) return;
+    day = b.getAttribute("data-day");
+    setMode(phoneSize.matches ? "list" : "grid");   // open that day
+  });
 
   function whoOf(b) { return b.client ? b.client.full_name : staffName(b.trainer_id); }
 
@@ -748,7 +825,7 @@
 
   function openBookingForm(b, at) {
     editing = b;
-    pickedClient = b && b.client ? b.client : null;
+    pickedClient = b && b.client ? b.client : (at && at.client) || null;
     priceTouched = !!b;
     var f = $("#bookingForm");
     $("#bookingDlgTitle").textContent = b ? t("editBookingTitle") + " " + b.ref : t("newBookingTitle");
@@ -1018,6 +1095,122 @@
       if (view === "day" && k !== day) day = k;
       refresh();
     }).catch(function (e2) { save.disabled = false; showErr(err, errText(e2)); });
+  });
+
+  /* ---------- clients ---------- */
+  var clientRows = [], clientsSeq = 0, clientsTimer;
+  $("#clientsSearch").addEventListener("input", function () {
+    clearTimeout(clientsTimer);
+    clientsTimer = setTimeout(loadClients, 220);
+  });
+
+  function loadClients() {
+    var seq = ++clientsSeq, list = $("#clientsList");
+    var q = $("#clientsSearch").value.trim().replace(/[,()%*\\"]/g, " ").replace(/\s+/g, " ").trim();
+    var refQ = /^n?-?\s*\d{3,}$/i.test(q) ? "N-" + q.replace(/\D/g, "") : null;   // "1002" or "N-1002"
+    var digits = q.replace(/\D/g, "").replace(/^(90|0)/, "");
+    var cq = sb.from("clients").select("id, full_name, phone, notes").order("full_name").limit(100);
+    if (q.length >= 2) cq = cq.or('full_name.ilike."*' + q + '*"' + (digits.length >= 3 ? ",phone_digits.ilike.*" + digits + "*" : ""));
+    var bq = refQ ? sb.from("bookings").select("*, client:clients(id, full_name, phone)").eq("ref", refQ).limit(1) : Promise.resolve({ data: [] });
+    if (!list.children.length) list.innerHTML = '<p class="empty">' + esc(t("loading")) + "</p>";
+    Promise.all([cq, bq]).then(function (rs) {
+      if (seq !== clientsSeq) return;
+      if (rs[0].error) { list.innerHTML = '<p class="notice error">' + esc(errText(rs[0].error)) + "</p>"; return; }
+      clientRows = rs[0].data || [];
+      var hit = (rs[1].data || [])[0], html = "";
+      if (hit) {
+        clientRefHit = hit;
+        var sp = span(hit);
+        html += '<button type="button" class="item clickable ref-hit" data-ref="1"><div class="main"><b>' + esc(t("ref") + " " + hit.ref) + "</b><small>" +
+          esc(fmtDay(sp.day) + ", " + hm(sp.s) + "–" + hm(sp.e) + " · " + t("courtN", hit.court_id) + " · " + whoOf(hit)) + "</small></div></button>";
+      }
+      html += clientRows.map(function (c, i) {
+        return '<button type="button" class="item clickable" data-i="' + i + '"><span class="avatar" aria-hidden="true">' + esc(initials(c.full_name)) + "</span>" +
+          '<div class="main"><b>' + esc(c.full_name) + "</b><small>" + esc(c.phone || t("noPhone")) + (c.notes ? " · " + esc(c.notes.split("\n")[0].slice(0, 60)) : "") + "</small></div></button>";
+      }).join("");
+      list.innerHTML = html || '<p class="empty">' + esc(q ? t("noClientsFound") : t("noClients")) + "</p>";
+    });
+  }
+  var clientRefHit = null;
+  function initials(name) { return String(name || "?").trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join("").toUpperCase(); }
+  $("#clientsList").addEventListener("click", function (e) {
+    if (e.target.closest("[data-ref]")) return openDetail(clientRefHit);
+    var it = e.target.closest("[data-i]");
+    if (it) openClient(clientRows[+it.getAttribute("data-i")]);
+  });
+
+  var openC = null, clientBookingRows = [];
+  function openClient(c) {
+    openC = c;
+    $("#clientDlgTitle").textContent = c.full_name;
+    $("#cName").value = c.full_name; $("#cPhone").value = c.phone || ""; $("#cNotes").value = c.notes || "";
+    showErr($("#clientError"), "");
+    var wa = waLink(c.phone);
+    $("#clientContact").innerHTML = c.phone
+      ? '<a class="btn small" href="tel:' + esc(c.phone.replace(/[^\d+]/g, "")) + '">' + esc(t("call")) + "</a>" +
+        (wa ? '<a class="btn small" href="' + wa + '" target="_blank" rel="noopener">' + esc(t("whatsapp")) + "</a>" : "")
+      : "";
+    $("#clientBookings").innerHTML = '<p class="hint">' + esc(t("loading")) + "</p>";
+    $("#clientDlg").showModal();
+    sb.from("bookings").select("*, client:clients(id, full_name, phone)").eq("client_id", c.id)
+      .order("starts_at", { ascending: false }).limit(60).then(function (r) {
+        if (openC !== c) return;
+        clientBookingRows = r.data || [];
+        var now = new Date(), up = clientBookingRows.filter(function (b) { return new Date(b.ends_at) >= now; }).reverse();
+        var past = clientBookingRows.filter(function (b) { return new Date(b.ends_at) < now; });
+        var row = function (b) {
+          var sp = span(b);
+          return '<button type="button" class="item clickable' + (b.status === "cancelled" ? " off" : "") + '" data-id="' + b.id + '"><div class="main"><b>' +
+            esc(fmtDay(sp.day, { weekday: "short", day: "numeric", month: "short" }) + ", " + hm(sp.s) + "–" + hm(sp.e)) + "</b><small>" +
+            '<span class="pill ' + b.kind + '">' + esc(t("kind_" + b.kind)) + "</span> " + esc(t("courtN", b.court_id)) +
+            (b.trainer_id ? " · " + esc(staffName(b.trainer_id)) : "") +
+            (b.status === "cancelled" ? ' <span class="pill cancelled">' + esc(t("st_cancelled")) + "</span>" : "") + "</small></div></button>";
+        };
+        var visits = past.filter(function (b) { return b.status !== "cancelled"; }).length;
+        $("#clientBookings").innerHTML =
+          "<h3>" + esc(t("upcoming")) + "</h3>" + (up.length ? up.map(row).join("") : '<p class="hint">' + esc(t("noneYet")) + "</p>") +
+          "<h3>" + esc(t("pastVisits", visits)) + "</h3>" + (past.length ? past.slice(0, 20).map(row).join("") : '<p class="hint">' + esc(t("noneYet")) + "</p>");
+      });
+  }
+  $("#clientBookings").addEventListener("click", function (e) {
+    var it = e.target.closest("[data-id]");
+    if (!it) return;
+    var b = clientBookingRows.find(function (x) { return String(x.id) === it.getAttribute("data-id"); });
+    $("#clientDlg").close();
+    openDetail(b);
+  });
+  $("#clientBookBtn").addEventListener("click", function () {
+    var c = openC;
+    $("#clientDlg").close();
+    if (view !== "day") setView("day");
+    newBookingNow(c);
+  });
+  $("#clientForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var err = $("#clientError"), name = $("#cName").value.trim(), phone = $("#cPhone").value.trim() || null;
+    if (name.length < 2) return showErr(err, t("e_name"));
+    if (phone && !/^\+?[0-9 ()-]{7,20}$/.test(phone)) return showErr(err, t("e_phone"));
+    sb.from("clients").update({ full_name: name, phone: phone, notes: $("#cNotes").value.trim() || null }).eq("id", openC.id).select("id").then(function (r) {
+      if (r.error || !r.data || !r.data.length) return showErr(err, r.error ? errText(r.error) : t("e_notAllowed"));
+      $("#clientDlg").close();
+      toast(t("staffSaved"));
+      recentCache = null;
+      loadClients();
+    });
+  });
+
+  /* ---------- keyboard shortcuts (desktop): N new booking, T today, ← → day, / search clients ---------- */
+  document.addEventListener("keydown", function (e) {
+    if (!me || e.metaKey || e.ctrlKey || e.altKey || document.querySelector("dialog[open]")) return;
+    var tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select" || e.target.isContentEditable) return;
+    var k = e.key;
+    if (k === "/") { e.preventDefault(); setView("clients"); $("#clientsSearch").focus(); return; }
+    if (k === "n" || k === "N") { e.preventDefault(); if (view !== "day") setView("day"); newBookingNow(); return; }
+    if (view !== "day") return;
+    if (k === "t" || k === "T") goDay(todayKey());
+    else if (k === "ArrowLeft") $("#prevDay").click();
+    else if (k === "ArrowRight") $("#nextDay").click();
   });
 
   /* ---------- staff (admin) ---------- */

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="staff.css?v=7">
+  <link rel="stylesheet" href="staff.css?v=9">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%231b2a5c'/%3E%3Cpolygon fill='none' stroke='%23f26b1d' stroke-width='6' points='50.0,11.0 61.4,22.4 77.6,22.4 77.6,38.6 89.0,50.0 77.6,61.4 77.6,77.6 61.4,77.6 50.0,89.0 38.6,77.6 22.4,77.6 22.4,61.4 11.0,50.0 22.4,38.6 22.4,22.4 38.6,22.4'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -39,6 +39,10 @@
         <button role="tab" data-view="mine">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>
           <span data-t="tabMine">My bookings</span>
+        </button>
+        <button role="tab" data-view="clients">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>
+          <span data-t="tabClients">Clients</span>
         </button>
         <button role="tab" data-view="staff" class="admin-only">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.4.2 4 1.7 4.5 4.3"/></svg>
@@ -71,6 +75,7 @@
           <div class="mode" role="group" id="modeSeg">
             <button type="button" data-mode="list" data-t="modeList">List</button>
             <button type="button" data-mode="grid" data-t="modeGrid">Grid</button>
+            <button type="button" data-mode="week" data-t="modeWeek">Week</button>
           </div>
           <label class="check"><input type="checkbox" id="showCancelled"> <span data-t="showCancelled">Show cancelled</span></label>
           <button class="btn primary desk-only" id="newBtn" data-t="newBooking">+ New booking</button>
@@ -86,6 +91,7 @@
       </div>
       <div class="agenda list-only" id="agenda"></div>
       <div class="grid-wrap grid-only" id="gridWrap"><div class="grid" id="grid"></div></div>
+      <div class="wk week-only" id="weekView"></div>
     </section>
 
     <button class="fab" id="fab" type="button" aria-label="New booking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -95,6 +101,16 @@
       <h1 data-t="mineTitle">My upcoming bookings</h1>
       <p class="hint" data-t="mineHint">Bookings you created or where you are the trainer, next 30 days.</p>
       <div id="mineList" class="list"></div>
+    </section>
+
+    <!-- clients -->
+    <section id="clientsView" class="view" hidden>
+      <h1 data-t="clientsTitle">Clients</h1>
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/></svg>
+        <input type="search" id="clientsSearch" autocomplete="off" data-tp="clientsSearchPh" placeholder="Name, phone or booking number">
+      </div>
+      <div id="clientsList" class="list"></div>
     </section>
 
     <!-- staff (admin) -->
@@ -218,6 +234,26 @@
     </form>
   </dialog>
 
+  <dialog id="clientDlg" class="dlg">
+    <form id="clientForm" method="dialog" novalidate>
+      <header><h2 id="clientDlgTitle"></h2><button type="button" class="x" data-close aria-label="Close">×</button></header>
+      <div class="body">
+        <div class="contact-row" id="clientContact"></div>
+        <label class="field"><span data-t="fullName">Full name</span><input id="cName" type="text" maxlength="80"></label>
+        <label class="field"><span data-t="phone">Phone</span><input id="cPhone" type="tel" autocomplete="off"></label>
+        <label class="field"><span data-t="notes">Notes</span><textarea id="cNotes" rows="2" maxlength="1000"></textarea></label>
+        <p id="clientError" class="notice error" role="alert" hidden></p>
+        <div id="clientBookings" class="client-bookings"></div>
+      </div>
+      <footer>
+        <button type="button" class="btn" id="clientBookBtn" data-t="bookForClient">+ Booking for this client</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" data-close data-t="close">Close</button>
+        <button type="submit" class="btn primary" data-t="save">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
   <dialog id="askDlg" class="dlg small">
     <div>
       <div class="body ask-body"><p id="askText"></p></div>
@@ -232,6 +268,6 @@
 
   <script src="config.js?v=2"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
-  <script src="staff.js?v=9"></script>
+  <script src="staff.js?v=11"></script>
 </body>
 </html>

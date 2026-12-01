@@ -258,7 +258,8 @@ input, select, textarea, .field input, .field select, .field textarea, .newclien
 
 .status-line { margin: 0 2px 10px; font-size: 13.5px; color: var(--muted); }
 .legend { font-size: 13.5px; color: var(--ink); }
-#dayView.mode-list .grid-only, #dayView.mode-grid .list-only { display: none !important; }
+#dayView:not(.mode-list) .list-only, #dayView:not(.mode-grid) .grid-only, #dayView:not(.mode-week) .week-only { display: none !important; }
+#dayView.mode-week .weekstrip { display: none; }   /* the week view is the week */
 
 /* list view */
 .agenda { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
@@ -367,3 +368,46 @@ input, select, textarea, .field input, .field select, .field textarea, .newclien
 }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .dlg[open] { animation: none; } }
+
+/* =====================================================================
+   Week view, clients, client window
+   ===================================================================== */
+.wk { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 6px 10px 10px; max-width: 1100px; }
+.wk-head, .wk-day { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
+.wk-head { height: 22px; }
+.wk-scale { position: relative; height: 100%; }
+.wk-scale i { position: absolute; top: 4px; transform: translateX(-50%); font-style: normal; font-size: 11px; color: var(--muted); }
+.wk-day { width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line-2); padding: 10px 4px; cursor: pointer; border-radius: 8px; }
+.wk-day:hover { background: #fff4dc; }
+.wk-day.is-today .wk-label b { color: var(--orange); }
+.wk-day.is-past { opacity: .6; }
+.wk-label b { display: block; font-family: var(--display); font-weight: 500; letter-spacing: .03em; text-transform: uppercase; color: var(--navy); font-size: 15px; }
+.wk-label small { color: var(--muted); font-size: 12.5px; }
+.wk-courts { display: grid; gap: 3px; }
+.wk-bar { position: relative; display: block; height: 8px; border-radius: 4px; background: #eef0f4; overflow: hidden; }
+.wk-bar i { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: var(--blue); }
+.wk-bar i.lesson { background: var(--orange); }
+.wk-bar i.trial { background: var(--green); }
+
+.searchbox { position: relative; max-width: 560px; margin: 12px 0 4px; }
+.searchbox svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; }
+.searchbox input { width: 100%; min-height: 46px; padding: 8px 12px 8px 40px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+#clientsList { max-width: 760px; }
+.avatar { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--sand); color: var(--navy); font-weight: 600; font-size: 14px; }
+.item.ref-hit { border-color: var(--orange); background: #fff7f1; }
+.contact-row { display: flex; gap: 8px; margin: 0 0 12px; }
+.contact-row:empty { display: none; }
+.client-bookings h3 { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: 14px; color: var(--navy); margin: 16px 0 6px; }
+.client-bookings .item { margin-bottom: 6px; }
+.client-bookings .hint { margin: 0 0 8px; }
+
+@media (max-width: 700px) {
+  .wk { padding: 4px 8px 8px; }
+  .wk-head, .wk-day { grid-template-columns: 78px 1fr; gap: 8px; }
+  .wk-label b { font-size: 14px; }
+  .wk-label small { font-size: 11.5px; }
+  .wk-bar { height: 7px; }
+  .tabs button { font-size: 11.5px; }
+  #dayView .mode button { padding: 0 11px; }
+}
+.wk-hint { margin: 8px 4px 0; }

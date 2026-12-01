@@ -427,3 +427,23 @@ input, select, textarea, .field input, .field select, .field textarea, .newclien
 .requests .main small { color: var(--muted); font-size: 13px; }
 .requests .go { font-size: 22px; color: var(--muted); }
 .facts dd { white-space: pre-line; }   /* website notes keep their lines */
+
+/* =====================================================================
+   Drag and drop in the grid
+   ===================================================================== */
+.bk { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.bk.can-drag { cursor: grab; }
+.bk .grip { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; cursor: ns-resize; }
+.bk .grip::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 22px; height: 3px; margin-left: -11px; border-radius: 2px; background: rgba(27, 42, 92, .25); }
+.bk.drag-src { opacity: .3; }
+.grid.dragging, .grid.dragging .bk, .grid.dragging .slot { cursor: grabbing; }
+.grid.dragging .slot:hover { background: none; }
+.grid.dragging .slot:hover::after { content: none; }
+.ghost { position: absolute; z-index: 9; pointer-events: none; border-radius: 6px; padding: 3px 6px; font-size: 12px; line-height: 1.25;
+  border: 2px solid var(--green); background: rgba(233, 246, 234, .94); box-shadow: 0 8px 24px rgba(27, 42, 92, .22); transition: top .06s, left .06s, height .06s; }
+.ghost b { display: block; font-variant-numeric: tabular-nums; }
+.ghost span { color: var(--muted); }
+.ghost.bad { border-color: var(--red); background: rgba(253, 240, 238, .95); }
+.ghost.bad b { color: var(--red); }
+@media (max-width: 700px) { .bk .grip { height: 14px; } }
+@media (prefers-reduced-motion: reduce) { .ghost { transition: none; } }

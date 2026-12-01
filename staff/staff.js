@@ -40,6 +40,9 @@
       requestsTitle: function (n) { return "Website requests waiting (" + n + ")"; }, requestedAgo: function (w) { return "sent " + w; },
       decline: "Decline", confirmDecline: function (r) { return "Decline request " + r + "? The time becomes free again. Let the client know on WhatsApp."; },
       pickTrainerToConfirm: "Choose the trainer for this lesson, then press Save to confirm it.", h_expired: "Released automatically: not confirmed in time",
+      dragHint: "Drag to move · drag the bottom edge to change the length", dragHintTouch: "Hold, then drag to move",
+      confirmMove: function (r, c, w) { return "Move " + r + " to " + c + ", " + w + "?"; }, confirmResize: function (r, w) { return "Change " + r + " to " + w + "?"; },
+      moveBtn: "Move", movedMsg: "Booking moved", dropClash: "That time is taken, so the booking stays where it was.",
       undo: "Undo", keep: "Keep booking", priceLbl: "Price", e_client: "Choose a client for a lesson or trial lesson.",
       kind_court: "Court hire", kind_lesson: "Lesson", kind_trial: "Trial lesson", legendMine: "Created by me",
       mineTitle: "My upcoming bookings", mineHint: "Bookings you created or where you are the trainer, next 30 days.",
@@ -99,6 +102,9 @@
       requestsTitle: function (n) { return "Bekleyen web talepleri (" + n + ")"; }, requestedAgo: function (w) { return "gönderildi: " + w; },
       decline: "Reddet", confirmDecline: function (r) { return r + " numaralı talep reddedilsin mi? Saat yeniden boşa çıkar. Müşteriye WhatsApp'tan haber verin."; },
       pickTrainerToConfirm: "Bu ders için antrenörü seçin, sonra onaylamak için Kaydet'e basın.", h_expired: "Otomatik olarak serbest bırakıldı: zamanında onaylanmadı",
+      dragHint: "Taşımak için sürükleyin · süreyi değiştirmek için alt kenarı sürükleyin", dragHintTouch: "Basılı tutun, sonra sürükleyin",
+      confirmMove: function (r, c, w) { return r + " şuraya taşınsın mı: " + c + ", " + w + "?"; }, confirmResize: function (r, w) { return r + " şöyle değiştirilsin mi: " + w + "?"; },
+      moveBtn: "Taşı", movedMsg: "Rezervasyon taşındı", dropClash: "O saat dolu, rezervasyon yerinde kaldı.",
       undo: "Geri al", keep: "Rezervasyonu koru", priceLbl: "Fiyat", e_client: "Ders ya da deneme dersi için müşteri seçin.",
       kind_court: "Kort kiralama", kind_lesson: "Ders", kind_trial: "Deneme dersi", legendMine: "Benim oluşturduklarım",
       mineTitle: "Yaklaşan rezervasyonlarım", mineHint: "Oluşturduğunuz ya da antrenörü olduğunuz rezervasyonlar, önümüzdeki 30 gün.",
@@ -158,6 +164,9 @@
       requestsTitle: function (n) { return "Заявки с сайта ждут ответа (" + n + ")"; }, requestedAgo: function (w) { return "отправлена " + w; },
       decline: "Отклонить", confirmDecline: function (r) { return "Отклонить заявку " + r + "? Время снова станет свободным. Сообщите клиенту в WhatsApp."; },
       pickTrainerToConfirm: "Выберите тренера для урока и нажмите «Сохранить», чтобы подтвердить.", h_expired: "Снята автоматически: не подтверждена вовремя",
+      dragHint: "Перетащите, чтобы перенести · потяните нижний край, чтобы изменить длительность", dragHintTouch: "Удерживайте, затем перетащите",
+      confirmMove: function (r, c, w) { return "Перенести " + r + " на " + c + ", " + w + "?"; }, confirmResize: function (r, w) { return "Изменить " + r + " на " + w + "?"; },
+      moveBtn: "Перенести", movedMsg: "Бронь перенесена", dropClash: "Это время занято — бронь осталась на месте.",
       undo: "Вернуть", keep: "Оставить бронь", priceLbl: "Цена", e_client: "Для урока или пробного занятия выберите клиента.",
       kind_court: "Аренда корта", kind_lesson: "Урок", kind_trial: "Пробный урок", legendMine: "Созданы мной",
       mineTitle: "Мои ближайшие брони", mineHint: "Брони, которые вы создали или где вы тренер, на 30 дней вперёд.",
@@ -665,10 +674,13 @@
       visible.filter(function (b) { return b.court_id === c; }).forEach(function (b) {
         var sp = span(b), top = (sp.s - CLUB.open) / 30 * ROW, h = (sp.e - sp.s) / 30 * ROW - 2;
         var line2 = t("kind_" + b.kind) + (b.trainer_id && b.client ? " · " + staffName(b.trainer_id) : "");
+        var movable = b.status !== "cancelled" && canEdit(b);
         html += '<button class="bk ' + b.kind + (b.created_by === me.id ? " mine" : "") + (b.status !== "confirmed" ? " " + b.status : "") +
-          '" data-id="' + b.id + '" style="top:' + (top + 1) + "px;height:" + h + 'px">' +
+          (movable ? " can-drag" : "") + '" data-id="' + b.id + '" style="top:' + (top + 1) + "px;height:" + h + 'px"' +
+          (movable ? ' title="' + esc(t(phoneSize.matches ? "dragHintTouch" : "dragHint")) + '"' : "") + ">" +
           '<span class="t">' + hm(sp.s) + "–" + hm(sp.e) + "</span><b>" + esc(whoOf(b)) + "</b>" +
-          (h > 2 * ROW - 6 ? "<span>" + esc(line2) + "</span>" : "") + "</button>";
+          (h > 2 * ROW - 6 ? "<span>" + esc(line2) + "</span>" : "") +
+          (movable ? '<i class="grip" aria-hidden="true"></i>' : "") + "</button>";
       });
       html += "</div>";
     }
@@ -688,7 +700,166 @@
   }
   window.addEventListener("resize", function () { if (me && view === "day") renderDay(); });
 
+  /* ---------- drag a booking to another court / time, or drag its bottom edge to change the length ----------
+     mouse: press and move; touch: hold about half a second, then move (a quick swipe still scrolls).
+     Nothing is saved until the drop is confirmed; the database still refuses clashes. */
+  var drag = null, suppressClick = false;
+
+  function stdPrice(kind, start, dur) {
+    if (kind === "trial") return 0;
+    var sum = 0;
+    for (var m = start; m < start + dur; m += 30) sum += (m >= CLUB.peakFrom ? CLUB.pricePeak : CLUB.priceDay) / 2;
+    if (kind === "lesson") sum += CLUB.coachPerHour * dur / 60;
+    return Math.round(sum);
+  }
+
+  $("#grid").addEventListener("pointerdown", function (e) {
+    var el = e.target.closest(".bk.can-drag");
+    if (!el || drag || e.button > 0) return;
+    var b = dayBookings.find(function (x) { return String(x.id) === el.getAttribute("data-id"); });
+    if (!b) return;
+    var sp = span(b);
+    drag = {
+      el: el, b: b, id: e.pointerId, touch: e.pointerType !== "mouse",
+      mode: e.target.classList.contains("grip") ? "resize" : "move",
+      x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY,
+      s0: sp.s, e0: sp.e, court0: b.court_id, s: sp.s, e: sp.e, court: b.court_id,
+      grabY: e.clientY - el.getBoundingClientRect().top, active: false, timer: null
+    };
+    if (drag.touch) {
+      drag.timer = setTimeout(function () { if (drag && !drag.active) startDrag(); }, 450);
+    }
+  });
+
+  function startDrag() {
+    var d = drag;
+    d.active = true;
+    try { d.el.setPointerCapture(d.id); } catch (err) { /* pointer already gone */ }
+    if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) { /* not allowed */ } }
+    d.el.classList.add("drag-src");
+    $("#grid").classList.add("dragging");
+    d.ghost = document.createElement("div");
+    d.ghost.className = "ghost " + d.b.kind;
+    $("#grid").appendChild(d.ghost);
+    d.busy = dayBookings.filter(function (x) { return x.status !== "cancelled" && x.id !== d.b.id; })
+      .map(function (x) { var s = span(x); return { c: x.court_id, s: s.s, e: s.e }; });
+    placeGhost();
+    autoScroll();
+  }
+
+  function colAt(clientX) {
+    var cols = $$("#grid .col"), best = null, bestDist = Infinity;
+    cols.forEach(function (c) {
+      var r = c.getBoundingClientRect(), mid = (r.left + r.right) / 2, dist = Math.abs(clientX - mid);
+      if (clientX >= r.left && clientX < r.right) dist = -1;
+      if (dist < bestDist) { bestDist = dist; best = c; }
+    });
+    return best;
+  }
+
+  function placeGhost() {
+    var d = drag, dur = d.e0 - d.s0;
+    var col = d.mode === "move" ? colAt(d.x) : $('#grid .col[data-court="' + d.court0 + '"]');
+    var top = col.getBoundingClientRect().top;
+    if (d.mode === "move") {
+      d.court = +col.getAttribute("data-court");
+      var s = CLUB.open + Math.round((d.y - d.grabY - top) / ROW) * 30;
+      d.s = Math.max(CLUB.open, Math.min(CLUB.close - dur, s));
+      d.e = d.s + dur;
+    } else {
+      var e = CLUB.open + Math.round((d.y - top) / ROW) * 30;
+      d.e = Math.max(d.s0 + 30, Math.min(CLUB.close, e));
+    }
+    var nowM = day === todayKey() ? minOf(new Date()) : day < todayKey() ? 1440 : -1;
+    d.ok = isFree(d.busy, d.court, d.s, d.e) && (isAdmin() || d.s >= nowM);
+    d.changed = d.s !== d.s0 || d.e !== d.e0 || d.court !== d.court0;
+    var g = d.ghost;
+    g.classList.toggle("bad", !d.ok);
+    g.style.left = (col.offsetLeft + 3) + "px";
+    g.style.width = (col.offsetWidth - 6) + "px";
+    g.style.top = (col.offsetTop + (d.s - CLUB.open) / 30 * ROW + 1) + "px";
+    g.style.height = ((d.e - d.s) / 30 * ROW - 2) + "px";
+    g.innerHTML = "<b>" + hm(d.s) + "–" + hm(d.e) + "</b><span>" + esc(t("courtN", d.court)) + "</span>";
+  }
+
+  // near the edge of the grid, keep scrolling so far courts and late hours can be reached
+  function autoScroll() {
+    if (!drag || !drag.active) return;
+    var w = $("#gridWrap"), r = w.getBoundingClientRect(), edge = 44, dx = 0, dy = 0;
+    if (drag.x < r.left + edge + 54) dx = -12; else if (drag.x > r.right - edge) dx = 12;
+    if (drag.y < r.top + edge + 34) dy = -12; else if (drag.y > r.bottom - edge) dy = 12;
+    if (dx || dy) { w.scrollLeft += dx; w.scrollTop += dy; placeGhost(); }
+    drag.raf = requestAnimationFrame(autoScroll);
+  }
+
+  $("#grid").addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.x = e.clientX; drag.y = e.clientY;
+    var moved = Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0);
+    if (!drag.active) {
+      if (drag.touch) { if (moved > 10) endDrag(); }   // moving before the hold = scrolling
+      else if (moved > 5) startDrag();
+      return;
+    }
+    e.preventDefault();
+    placeGhost();
+  });
+  // while a booking is lifted, a finger moving must not scroll the page
+  $("#grid").addEventListener("touchmove", function (e) { if (drag && drag.active) e.preventDefault(); }, { passive: false });
+  $("#grid").addEventListener("contextmenu", function (e) { if (e.target.closest(".bk.can-drag")) e.preventDefault(); });
+  $("#grid").addEventListener("pointercancel", function (e) { if (drag && e.pointerId === drag.id) endDrag(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && drag && drag.active) endDrag(); });
+
+  $("#grid").addEventListener("pointerup", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag;
+    if (!d.active) { endDrag(); return; }           // a plain tap or click: open the booking as usual
+    suppressClick = true;
+    setTimeout(function () { suppressClick = false; }, 400);
+    placeGhost();
+    var result = { ok: d.ok, changed: d.changed, b: d.b, court: d.court, s: d.s, e: d.e, mode: d.mode };
+    endDrag(true);
+    if (!result.changed) return renderGrid();
+    if (!result.ok) { renderGrid(); return toast(t(isFree(dayBookings.filter(function (x) { return x.status !== "cancelled" && x.id !== result.b.id; })
+      .map(function (x) { var s = span(x); return { c: x.court_id, s: s.s, e: s.e }; }), result.court, result.s, result.e) ? "e_past" : "dropClash")); }
+    confirmMove(result);
+  });
+
+  function endDrag(keepGhost) {
+    var d = drag;
+    if (!d) return;
+    clearTimeout(d.timer);
+    if (d.raf) cancelAnimationFrame(d.raf);
+    if (d.ghost && !keepGhost) d.ghost.remove();
+    d.el.classList.remove("drag-src");
+    $("#grid").classList.remove("dragging");
+    drag = null;
+    if (d.active && !keepGhost) renderGrid();
+  }
+
+  function confirmMove(r) {
+    var b = r.b, sp = span(b), when = hm(r.s) + "–" + hm(r.e);
+    var q = r.mode === "resize" ? t("confirmResize", b.ref, when) : t("confirmMove", b.ref, t("courtN", r.court), when);
+    ask(q, r.mode === "resize" ? t("change") : t("moveBtn"), t("keep"), false).then(function (yes) {
+      if (!yes) return renderGrid();
+      var before = { court_id: b.court_id, starts_at: b.starts_at, ends_at: b.ends_at, price: b.price };
+      var row = { court_id: r.court, starts_at: iso(day, r.s), ends_at: iso(day, r.e) };
+      // a standard price follows the new time / length; a price set by hand stays
+      if (b.price != null && Number(b.price) === stdPrice(b.kind, sp.s, sp.e - sp.s)) row.price = stdPrice(b.kind, r.s, r.e - r.s);
+      sb.from("bookings").update(row).eq("id", b.id).select("id").then(function (res) {
+        if (res.error || !res.data || !res.data.length) { renderGrid(); return toast(res.error ? errText(res.error) : t("e_notAllowed")); }
+        toast(t("movedMsg"), t("undo"), function () {
+          sb.from("bookings").update(before).eq("id", b.id).select("id").then(function (u) {
+            toast(u.error ? errText(u.error) : t("restoredMsg")); refresh();
+          });
+        });
+        refresh();
+      });
+    });
+  }
+
   $("#grid").addEventListener("click", function (e) {
+    if (suppressClick) { suppressClick = false; return; }   // the click that ends a drag
     var bk = e.target.closest(".bk");
     if (bk) return openDetail(dayBookings.find(function (b) { return String(b.id) === bk.getAttribute("data-id"); }));
     var slot = e.target.closest(".slot");
@@ -1399,12 +1570,12 @@
     sb.channel("bookings-live")
       .on("postgres_changes", { event: "*", schema: "public", table: "bookings" }, function () {
         clearTimeout(rtTimer);
-        rtTimer = setTimeout(function () { if (view !== "staff" && !$("#bookingDlg").open) refresh(); }, 400);
+        rtTimer = setTimeout(function () { if (view !== "staff" && !$("#bookingDlg").open && !drag) refresh(); }, 400);
       })
       .subscribe();
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden && me && view !== "staff") refresh(); });
-  setInterval(function () { if (me && view === "day" && !document.hidden) renderDay(); }, 60000); // moves the "now" line
+  setInterval(function () { if (me && view === "day" && !document.hidden && !drag) renderDay(); }, 60000); // moves the "now" line
 
   /* ---------- start ---------- */
   applyLang();

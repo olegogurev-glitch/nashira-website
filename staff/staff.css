@@ -411,3 +411,4 @@ input, select, textarea, .field input, .field select, .field textarea, .newclien
   #dayView .mode button { padding: 0 11px; }
 }
 .wk-hint { margin: 8px 4px 0; }
+#dayView.mode-week .dayopts .check { visibility: hidden; }   /* the week never shows cancelled bookings */

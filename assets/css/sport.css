@@ -209,16 +209,48 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em {
 .today-slots a { border-radius: 4px; border-color: rgba(242, 107, 29, 0.35); font-weight: 500; }
 .today-slots a:hover { background: var(--orange); border-color: var(--orange); }
 
-/* ---------- Coaches: colour cards until real portraits arrive ---------- */
-.coach-photo { border-radius: 10px; background: linear-gradient(150deg, #ff8a3d, var(--orange)); }
-.coach:nth-child(2) .coach-photo { background: linear-gradient(150deg, #ffd34f, var(--yellow)); }
-.coach:nth-child(3) .coach-photo { background: linear-gradient(150deg, #5cc45e, var(--green)); }
-.coach:nth-child(4) .coach-photo { background: linear-gradient(150deg, #48a8e8, var(--blue)); }
-.coach-photo::before { border: 2px solid rgba(255, 255, 255, 0.45); border-radius: 6px; }
-.coach-photo .mono { font-family: var(--display); font-style: normal; font-weight: 700; color: #fff; font-size: clamp(64px, 6vw, 92px); }
-.coach-photo .ph-note { color: rgba(255, 255, 255, 0.75); font-family: var(--display); }
+/* ---------- Coaches ---------- */
+.team-grid { grid-template-columns: repeat(3, 1fr); }
+.coach-photo { border-radius: 10px; aspect-ratio: 4 / 5; background: var(--cream); }
+.coach-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%;
+  transition: transform 0.6s var(--ease);
+}
+.coach:hover .coach-photo img { transform: scale(1.03); }
+.coach-photo::before { z-index: 1; border: 2px solid rgba(255, 255, 255, 0.5); border-radius: 6px; }
 .coach .role { font-family: var(--display); letter-spacing: 0.12em; font-size: 13px; color: var(--orange); }
 .coach h3 { font-size: 28px; }
+.coach .langs span { border-radius: 4px; font-family: var(--display); }
+.coach-facts { margin: 4px 0 16px; border-top: 1px solid var(--line); }
+.coach-facts > div { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.coach-facts dt {
+  font-family: var(--display); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 2px;
+}
+.coach-facts dd { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--navy); }
+.coach-lead .coach-facts { max-width: 56ch; }
+.coach-lead .coach-facts dd { font-size: 15.5px; }
+
+/* head coach: wide card above the grid */
+.coach-lead {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 64px); align-items: center;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.coach-lead .coach-photo { margin-bottom: 0; }
+.coach-lead h3 { font-size: clamp(32px, 3.4vw, 46px); }
+.coach-lead p { font-size: 17px; max-width: 56ch; }
+.coach-lead .role { font-size: 14px; }
+
+@media (max-width: 1080px) {
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .coach-lead { grid-template-columns: 1fr; }
+  .coach-lead .coach-photo { aspect-ratio: 4 / 5; max-width: 420px; }
+  .coach-lead p { font-size: 16px; }
+}
 
 /* ---------- Reviews ---------- */
 .reviews { background: var(--cream); }
@@ -372,7 +404,7 @@ img { max-width: 100%; }
 /* Hero photo card */
 .hero-art { aspect-ratio: 4 / 5; max-width: 420px; }
 .court-wrap.photo { background: var(--sand); }
-.court-wrap.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; display: block; }
+.court-wrap.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; display: block; }
 
 /* About: text left, photo collage right */
 .about-grid {
@@ -388,11 +420,11 @@ img { max-width: 100%; }
   background: url("../img/splash.svg") no-repeat center / contain; z-index: 0; opacity: 0.85;
 }
 .about-photos .ph-main {
-  position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 70% 50%;
+  position: relative; z-index: 1; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 45% 60%;
   border-radius: 12px; box-shadow: 0 30px 60px rgba(27, 42, 92, 0.16);
 }
 .about-photos .ph-inset {
-  position: absolute; z-index: 2; left: -34px; bottom: -40px; width: 46%; aspect-ratio: 1; object-fit: cover; object-position: 35% 40%;
+  position: absolute; z-index: 2; left: -34px; bottom: -40px; width: 46%; aspect-ratio: 1; object-fit: cover; object-position: 70% 50%;
   border-radius: 12px; border: 6px solid #fff; box-shadow: 0 20px 40px rgba(27, 42, 92, 0.2);
 }
 
@@ -410,16 +442,15 @@ img { max-width: 100%; }
   color: #fff; transition: background-color 0.3s;
 }
 .g-insta:hover { background-color: var(--orange-2); }
-.g-insta svg { width: 34px; height: 34px; margin-bottom: 6px; }
-.g-insta b { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2vw, 28px); text-transform: uppercase; line-height: 1.05; max-width: 12ch; }
+.g-insta svg { width: 34px; height: 34px; margin-bottom: 6px; flex-shrink: 0; }
+.g-insta b { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2vw, 28px); text-transform: uppercase; line-height: 1.05; max-width: 12ch; overflow-wrap: break-word; }
 .g-insta span { font-size: 14px; opacity: 0.9; }
 
 /* Booking page header photo */
 .page-hero.has-photo { overflow: hidden; }
 .page-hero-photo {
   position: absolute; inset: 0; z-index: 0;
-  background: url("../img/photos/booking-ball.jpg") 30% 55% / cover no-repeat;
-  transform: scaleX(-1);
+  background: url("../img/photos/booking-clay.jpg") 50% 50% / cover no-repeat;
 }
 .page-hero.has-photo::before {
   content: ""; position: absolute; inset: 0; z-index: 0;
@@ -433,9 +464,15 @@ img { max-width: 100%; }
   .gallery-grid { grid-template-columns: repeat(2, 1fr); }
   .g-wide { grid-column: span 2; }
 }
+@media (max-width: 1080px) {
+  .g-insta { padding: 14px 28px; }
+}
 @media (max-width: 620px) {
   .gallery-grid { grid-auto-rows: 160px; gap: 10px; }
-  .g-insta { padding: 18px; }
+  .g-insta { padding: 18px; gap: 6px; }
+  .g-insta svg { width: 26px; height: 26px; margin-bottom: 2px; }
+  .g-insta b { font-size: 19px; }
+  .g-insta span { font-size: 13px; line-height: 1.4; }
   .about-photos .ph-inset { left: -16px; bottom: -28px; }
   .page-hero.has-photo::before { background: linear-gradient(180deg, rgba(246, 244, 239, 0.94), rgba(246, 244, 239, 0.86)); }
 }
@@ -578,7 +615,7 @@ img { max-width: 100%; }
   .team-grid::-webkit-scrollbar, .review-grid::-webkit-scrollbar { display: none; }
   .team-grid > *, .review-grid > * { scroll-snap-align: start; }
   .review-grid > .review-card blockquote { font-size: 17px; }
-  .coach-photo { aspect-ratio: 4 / 3; }
+  .team-grid .coach-photo { aspect-ratio: 4 / 5; }
   /* footer link columns side by side */
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
@@ -618,3 +655,51 @@ html[lang="ru"] .legal article[lang="ru"] { display: block; }
 .fine.privacy-line a { color: var(--navy); border-bottom: 1px solid var(--orange); }
 .legal-hero h1 { overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 620px) { .legal-hero h1 { font-size: 34px; } }
+
+/* ==========================================================
+   Header video (club's own footage) behind the hero text
+   ========================================================== */
+.hero.has-video { background: #1a1410; color: #fff; }
+.hero-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #1a1410 url("../video/hero-poster-wide.jpg") center / cover no-repeat; }
+@media (max-aspect-ratio: 4 / 5) { .hero-media { background-image: url("../video/hero-poster-tall.jpg"); } }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.8s var(--ease); }
+.hero-video.on { opacity: 1; }
+.hero-media::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(14, 18, 34, 0.78) 0%, rgba(14, 18, 34, 0.5) 45%, rgba(14, 18, 34, 0.12) 75%, rgba(14, 18, 34, 0) 100%),
+    linear-gradient(180deg, rgba(14, 18, 34, 0) 55%, rgba(14, 18, 34, 0.55) 100%);
+}
+.hero.has-video .hero-art { display: none; }
+.hero.has-video .hero-grid { grid-template-columns: minmax(0, 900px); }
+.hero.has-video .eyebrow { color: var(--yellow); }
+.hero.has-video h1 { color: #fff; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.25); }
+.hero.has-video .lead { color: rgba(255, 255, 255, 0.86); max-width: 40ch; }
+.hero.has-video .btn-ghost { border-color: rgba(255, 255, 255, 0.85); color: #fff; }
+.hero.has-video .btn-ghost:hover { background: #fff; border-color: #fff; color: var(--navy); }
+.hero.has-video .hero-rating { color: rgba(255, 255, 255, 0.78); }
+.hero.has-video .hero-rating:hover { color: #fff; }
+.hero.has-video .hero-rating b { color: #fff; }
+.hero.has-video .hero-foot small { color: rgba(255, 255, 255, 0.72); }
+.hero.has-video .scroll-cue i { background: rgba(255, 255, 255, 0.3); }
+.hero-foot-right { display: flex; align-items: center; gap: 22px; }
+.video-toggle {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.55); background: rgba(14, 18, 34, 0.25); color: #fff; cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.video-toggle:hover { background: rgba(255, 255, 255, 0.18); border-color: #fff; }
+.video-toggle:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.video-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+.video-toggle .i-play, .video-toggle.paused .i-pause { display: none; }
+.video-toggle.paused .i-play { display: inline; }
+.video-toggle[hidden] { display: none; }
+@media (max-width: 960px) {
+  .hero-media::after {
+    background: linear-gradient(180deg, rgba(14, 18, 34, 0.55) 0%, rgba(14, 18, 34, 0.45) 40%, rgba(14, 18, 34, 0.72) 100%);
+  }
+}
+/* Header a bit shorter than the screen on larger displays so the next section peeks in */
+@media (min-width: 961px) {
+  .hero.has-video { min-height: 85vh; min-height: 85svh; padding: 120px 0 96px; }
+}

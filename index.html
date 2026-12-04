@@ -79,7 +79,7 @@
   <!-- the serif is only used for the NASHIRA wordmark, so only those letters are downloaded -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&text=NASHIRA&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <link rel="stylesheet" href="assets/css/sport.css?v=2">
+  <link rel="stylesheet" href="assets/css/sport.css?v=16">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230e2442'/%3E%3Cpolygon fill='none' stroke='%23b3925a' stroke-width='6' points='50.0,11.0 61.4,22.4 77.6,22.4 77.6,38.6 89.0,50.0 77.6,61.4 77.6,77.6 61.4,77.6 50.0,89.0 38.6,77.6 22.4,77.6 22.4,61.4 11.0,50.0 22.4,38.6 22.4,22.4 38.6,22.4'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -134,8 +134,11 @@
 <main id="top">
 
   <!-- ================= HERO ================= -->
-  <section class="hero">
+  <section class="hero has-video">
     <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="hero-media" aria-hidden="true">
+      <video class="hero-video" muted loop playsinline preload="none" data-wide="assets/video/hero-wide" data-tall="assets/video/hero-tall"></video>
+    </div>
     <div class="wrap hero-grid">
       <div class="hero-text">
         <div class="eyebrow" data-i18n="hero.eyebrow">Tennis Academy · Antalya</div>
@@ -179,7 +182,7 @@
         </svg>
         <div class="frame"></div>
         <div class="court-wrap photo">
-          <img src="assets/img/photos/hero-forehand-900.jpg" srcset="assets/img/photos/hero-forehand-900.jpg 900w, assets/img/photos/hero-forehand.jpg 1800w" sizes="(max-width: 960px) 80vw, 420px" alt="Tennis player hitting a forehand on a red clay court" decoding="async" fetchpriority="high">
+          <img src="assets/img/photos/hero-player-700.jpg" srcset="assets/img/photos/hero-player-700.jpg 700w, assets/img/photos/hero-player.jpg 1000w" sizes="(max-width: 960px) 80vw, 420px" alt="Player hitting a forehand on a Nashira clay court" decoding="async" fetchpriority="high">
         </div>
         <div class="hero-badge">
           <strong>6</strong>
@@ -191,7 +194,12 @@
     <div class="hero-foot">
       <div class="wrap">
         <small data-i18n="hero.open">Open daily · 07:00 – 00:00</small>
-        <a href="#academy" class="scroll-cue"><small data-i18n="hero.discover">Discover</small><i></i></a>
+        <div class="hero-foot-right">
+          <button type="button" class="video-toggle" id="videoToggle" aria-label="Pause video" hidden>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect class="i-pause" x="3.5" y="2.5" width="3" height="11" rx="1"/><rect class="i-pause" x="9.5" y="2.5" width="3" height="11" rx="1"/><path class="i-play" d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
+          </button>
+          <a href="#academy" class="scroll-cue"><small data-i18n="hero.discover">Discover</small><i></i></a>
+        </div>
       </div>
     </div>
   </section>
@@ -213,8 +221,8 @@
           </div>
         </div>
         <figure class="about-photos reveal d1" aria-hidden="true">
-          <img class="ph-main" src="assets/img/photos/about-net-900.jpg" srcset="assets/img/photos/about-net-900.jpg 900w, assets/img/photos/about-net.jpg 1800w" sizes="(max-width: 960px) 92vw, 560px" alt="Player resting at the net on a clay court" loading="lazy" decoding="async">
-          <img class="ph-inset" src="assets/img/photos/about-ball-900.jpg" srcset="assets/img/photos/about-ball-900.jpg 900w, assets/img/photos/about-ball.jpg 1800w" sizes="(max-width: 960px) 45vw, 260px" alt="Coach holding out a tennis ball" loading="lazy" decoding="async">
+          <img class="ph-main" src="assets/img/photos/about-racket-net-700.jpg" srcset="assets/img/photos/about-racket-net-700.jpg 700w, assets/img/photos/about-racket-net.jpg 1100w" sizes="(max-width: 960px) 92vw, 560px" alt="Racket and balls resting against the net in the evening sun" loading="lazy" decoding="async">
+          <img class="ph-inset" src="assets/img/photos/about-balls-600.jpg" srcset="assets/img/photos/about-balls-600.jpg 600w, assets/img/photos/about-balls.jpg 1200w" sizes="(max-width: 960px) 45vw, 260px" alt="Two tennis balls on the court edge" loading="lazy" decoding="async">
         </figure>
       </div>
 
@@ -425,33 +433,91 @@
       <div class="section-head">
         <div class="eyebrow reveal" data-i18n="team.eyebrow">Our Team</div>
         <h2 class="reveal d1" data-i18n="team.title">Coaches who have lived the <em class="serif-i">game</em>.</h2>
-        <p class="lead reveal d2" data-i18n="team.lead">Led by a national team coach — and known by parents and players for patience, discipline and real progress.</p>
+        <p class="lead reveal d2" data-i18n="team.lead">Led by a former U12 and U14 national team coach — and known by parents and players for patience, discipline and real progress.</p>
       </div>
+
+      <article class="coach coach-lead reveal">
+        <div class="coach-photo"><img src="assets/img/team/orhan.jpg?v=2" srcset="assets/img/team/orhan-480.jpg?v=2 480w, assets/img/team/orhan.jpg?v=2 800w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 45vw, 460px" alt="Orhan Özdemir, head coach, on a Nashira clay court" loading="lazy" decoding="async"></div>
+        <div class="coach-body">
+          <div class="role" data-i18n="c1.role">Head Coach</div>
+          <h3>Orhan Özdemir</h3>
+          <p data-i18n="c1.bio">Many players coached by Orhan have gone on to be selected for the national team. As head coach, Orhan leads the technical, tactical and athletic development of every Nashira player and passes that experience straight on to them.</p>
+          <dl class="coach-facts">
+            <div><dt data-i18n="cf.cert">Certification</dt><dd data-i18n="c1.f1">Level 3 Senior Tennis Coach, Turkish Tennis Federation</dd></div>
+            <div><dt data-i18n="cf.exp">Experience</dt><dd data-i18n="c1.f2">Coach of Turkey&#x27;s U12 and U14 national teams</dd></div>
+            <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c1.f3">Coaching Education, Muğla University (2009)</dd></div>
+          </dl>
+          <div class="langs"><span>TR</span><span>EN</span><span>RU</span></div>
+        </div>
+      </article>
 
       <div class="team-grid">
         <article class="coach reveal">
-          <div class="coach-photo"><span class="mono">O</span><span class="ph-note" data-i18n="team.photo">Photo</span></div>
-          <div class="role" data-i18n="c1.role">Juniors &amp; Performance</div>
-          <h3 data-i18n="c1.name">Orhan</h3>
-          <p data-i18n="c1.bio">Leads junior and performance training: intense, structured sessions and weekend match play.</p>
+          <div class="coach-photo"><img src="assets/img/team/batuhan-480.jpg?v=2" srcset="assets/img/team/batuhan-480.jpg?v=2 480w, assets/img/team/batuhan.jpg?v=2 800w" sizes="(max-width: 620px) 78vw, (max-width: 1080px) 45vw, 380px" alt="Batuhan Çetinkaya" loading="lazy" decoding="async"></div>
+          <div class="role" data-i18n="c2.role">Coach</div>
+          <h3>Batuhan Çetinkaya</h3>
+          <p data-i18n="c2.bio">Builds every session on scientific, up-to-date training methods, working on players&#x27; technique, fitness and match performance together.</p>
+          <dl class="coach-facts">
+            <div><dt data-i18n="cf.cert">Certification</dt><dd data-i18n="c2.f1">Level 3 Senior Tennis Coach</dd></div>
+            <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c2.f2">Coaching Education, Akdeniz University</dd></div>
+            <div><dt data-i18n="cf.res">Research</dt><dd data-i18n="c2.f3">Sports biomechanics and athlete health</dd></div>
+          </dl>
+          <div class="langs"><span>TR</span><span>EN</span></div>
         </article>
         <article class="coach reveal d1">
-          <div class="coach-photo"><span class="mono">D</span><span class="ph-note" data-i18n="team.photo">Photo</span></div>
-          <div class="role" data-i18n="c2.role">Junior Programme</div>
-          <h3 data-i18n="c2.name">Dilek</h3>
-          <p data-i18n="c2.bio">Works with the academy's young players, making disciplined training something children genuinely enjoy.</p>
+          <div class="coach-photo"><img src="assets/img/team/kubilay-480.jpg?v=2" srcset="assets/img/team/kubilay-480.jpg?v=2 480w, assets/img/team/kubilay.jpg?v=2 800w" sizes="(max-width: 620px) 78vw, (max-width: 1080px) 45vw, 380px" alt="Kubilay Orhan" loading="lazy" decoding="async"></div>
+          <div class="role" data-i18n="c3.role">Coach</div>
+          <h3>Kubilay Orhan</h3>
+          <p data-i18n="c3.bio">Sees teaching skill as just as important as technique, and brings both a coach&#x27;s and a teacher&#x27;s know-how to every lesson.</p>
+          <dl class="coach-facts">
+            <div><dt data-i18n="cf.cert">Certification</dt><dd data-i18n="c3.f1">Level 2 Tennis Coach · teaching qualification</dd></div>
+            <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c3.f2">Coaching Education, Akdeniz University (2019)</dd></div>
+          </dl>
+          <div class="langs"><span>TR</span><span>EN</span></div>
         </article>
         <article class="coach reveal d2">
-          <div class="coach-photo"><span class="mono">M</span><span class="ph-note" data-i18n="team.photo">Photo</span></div>
-          <div class="role" data-i18n="c3.role">Junior Coach</div>
-          <h3 data-i18n="c3.name">Musa</h3>
-          <p data-i18n="c3.bio">Patient and encouraging, taking juniors from their first lessons to their first competitions.</p>
+          <div class="coach-photo"><img src="assets/img/team/musa-480.jpg?v=2" srcset="assets/img/team/musa-480.jpg?v=2 480w, assets/img/team/musa.jpg?v=2 800w" sizes="(max-width: 620px) 78vw, (max-width: 1080px) 45vw, 380px" alt="Musa Yüce" loading="lazy" decoding="async"></div>
+          <div class="role" data-i18n="c4.role">Coach</div>
+          <h3>Musa Yüce</h3>
+          <p data-i18n="c4.bio">Puts physical and mental preparation at the centre of player development, alongside technique. Also speaks some Russian.</p>
+          <dl class="coach-facts">
+            <div><dt data-i18n="cf.cert">Certification</dt><dd data-i18n="c4.f1">Level 2 Tennis Coach · Level 1 Fitness Coach</dd></div>
+            <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c4.f2">Sport Management, Akdeniz University · master&#x27;s in sport psychology</dd></div>
+          </dl>
+          <div class="langs"><span>TR</span><span>EN</span></div>
         </article>
-        <article class="coach reveal d3">
-          <div class="coach-photo"><span class="mono">A</span><span class="ph-note" data-i18n="team.photo">Photo</span></div>
-          <div class="role" data-i18n="c4.role">Adult Lessons</div>
-          <h3 data-i18n="c4.name">Arda</h3>
-          <p data-i18n="c4.bio">Coaches adults and beginners in relaxed, enjoyable lessons with fast, visible progress.</p>
+        <article class="coach reveal">
+          <div class="coach-photo"><img src="assets/img/team/bedirhan-480.jpg?v=2" srcset="assets/img/team/bedirhan-480.jpg?v=2 480w, assets/img/team/bedirhan.jpg?v=2 800w" sizes="(max-width: 620px) 78vw, (max-width: 1080px) 45vw, 380px" alt="Bedirhan Bilen" loading="lazy" decoding="async"></div>
+          <div class="role" data-i18n="c5.role">Coach</div>
+          <h3>Bedirhan Bilen</h3>
+          <p data-i18n="c5.bio">Brings the experience of competing as a performance player to every lesson, while continuing to grow as a coach.</p>
+          <dl class="coach-facts">
+            <div><dt data-i18n="cf.play">Playing career</dt><dd data-i18n="c5.f1">Former performance tennis player</dd></div>
+            <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c5.f2">Coaching Education student, Akdeniz University</dd></div>
+          </dl>
+          <div class="langs"><span>TR</span><span>EN</span></div>
+        </article>
+        <article class="coach reveal d1">
+          <div class="coach-photo"><img src="assets/img/team/tuna-480.jpg?v=2" srcset="assets/img/team/tuna-480.jpg?v=2 480w, assets/img/team/tuna.jpg?v=2 800w" sizes="(max-width: 620px) 78vw, (max-width: 1080px) 45vw, 380px" alt="İ. Tuna Yıldız" loading="lazy" decoding="async"></div>
+          <div class="role" data-i18n="c6.role">Coach</div>
+          <h3>İ. Tuna Yıldız</h3>
+          <p data-i18n="c6.bio">Passes on the experience of competitive tennis to players as part of the Nashira coaching team.</p>
+          <dl class="coach-facts">
+            <div><dt data-i18n="cf.play">Playing career</dt><dd data-i18n="c6.f1">Former performance tennis player</dd></div>
+            <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c6.f2">Recreation student, Akdeniz University</dd></div>
+          </dl>
+          <div class="langs"><span>TR</span><span>EN</span></div>
+        </article>
+        <article class="coach reveal d2">
+          <div class="coach-photo"><img src="assets/img/team/tufan-480.jpg?v=2" srcset="assets/img/team/tufan-480.jpg?v=2 480w, assets/img/team/tufan.jpg?v=2 800w" sizes="(max-width: 620px) 78vw, (max-width: 1080px) 45vw, 380px" alt="Tufan Can Bayraktar" loading="lazy" decoding="async"></div>
+          <div class="role" data-i18n="c7.role">Fitness Coach</div>
+          <h3>Tufan Can Bayraktar</h3>
+          <p data-i18n="c7.bio">Runs the conditioning programme: strength and endurance work that supports players&#x27; physical development on court.</p>
+          <dl class="coach-facts">
+            <div><dt data-i18n="cf.cert">Certification</dt><dd data-i18n="c7.f1">Level 1 Bodybuilding Coach</dd></div>
+            <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c7.f2">Recreation, Akdeniz University</dd></div>
+          </dl>
+          <div class="langs"><span>TR</span><span>EN</span></div>
         </article>
       </div>
     </div>
@@ -468,10 +534,10 @@
         <a class="link-arrow reveal d2" href="https://www.instagram.com/nashiratenisakademi/" target="_blank" rel="noopener">@nashiratenisakademi &rarr;</a>
       </div>
       <div class="gallery-grid">
-        <figure class="g-tile g-wide reveal"><img src="assets/img/photos/gallery-aerial-900.jpg" srcset="assets/img/photos/gallery-aerial-900.jpg 900w, assets/img/photos/gallery-aerial.jpg 1800w" sizes="(max-width: 960px) 92vw, 800px" alt="Aerial view of a clay court with two players" loading="lazy" decoding="async"></figure>
-        <figure class="g-tile reveal d1"><img src="assets/img/photos/gallery-shoe-900.jpg" srcset="assets/img/photos/gallery-shoe-900.jpg 900w, assets/img/photos/gallery-shoe.jpg 1800w" sizes="(max-width: 620px) 92vw, 400px" alt="Player tying a shoe next to a racket and ball" loading="lazy" decoding="async"></figure>
-        <figure class="g-tile reveal"><img src="assets/img/photos/gallery-racket-900.jpg" srcset="assets/img/photos/gallery-racket-900.jpg 900w, assets/img/photos/gallery-racket.jpg 1800w" sizes="(max-width: 620px) 92vw, 400px" alt="Racket and ball on court in the evening sun" loading="lazy" decoding="async"></figure>
-        <figure class="g-tile reveal d1"><img src="assets/img/photos/gallery-line-900.jpg" srcset="assets/img/photos/gallery-line-900.jpg 900w, assets/img/photos/gallery-line.jpg 1800w" sizes="(max-width: 620px) 92vw, 400px" alt="Tennis ball beside a court line" loading="lazy" decoding="async"></figure>
+        <figure class="g-tile g-wide reveal"><img src="assets/img/photos/gallery-aerial-real-900.jpg" srcset="assets/img/photos/gallery-aerial-real-900.jpg 900w, assets/img/photos/gallery-aerial-real.jpg 1800w" sizes="(max-width: 960px) 92vw, 800px" alt="Two players rallying on a Nashira clay court, seen from above" loading="lazy" decoding="async"></figure>
+        <figure class="g-tile reveal d1"><img src="assets/img/photos/gallery-team-900.jpg" srcset="assets/img/photos/gallery-team-900.jpg 900w, assets/img/photos/gallery-team.jpg 1800w" sizes="(max-width: 620px) 92vw, 400px" alt="The Nashira coaching team on court" loading="lazy" decoding="async"></figure>
+        <figure class="g-tile reveal"><img src="assets/img/photos/gallery-courts-900.jpg" srcset="assets/img/photos/gallery-courts-900.jpg 900w, assets/img/photos/gallery-courts.jpg 1800w" sizes="(max-width: 620px) 92vw, 400px" alt="The clay courts surrounded by pine trees" loading="lazy" decoding="async"></figure>
+        <figure class="g-tile reveal d1"><img src="assets/img/photos/gallery-racket-clay-900.jpg" srcset="assets/img/photos/gallery-racket-clay-900.jpg 900w, assets/img/photos/gallery-racket-clay.jpg 1800w" sizes="(max-width: 620px) 92vw, 400px" alt="Racket and ball lying on the clay near the net" loading="lazy" decoding="async"></figure>
         <a class="g-tile g-insta reveal d2" href="https://www.instagram.com/nashiratenisakademi/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
           <b data-i18n="gal.follow">Follow us on Instagram</b>
@@ -708,7 +774,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=2"></script>
-<script src="assets/js/app.js?v=2"></script>
+<script src="assets/js/i18n.js?v=6"></script>
+<script src="assets/js/app.js?v=5"></script>
 </body>
 </html>

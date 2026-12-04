@@ -249,6 +249,53 @@
     counters.forEach(function (el) { countIO.observe(el); });
   }
 
+  /* ---------- Header video (loads only when it can play; poster otherwise) ---------- */
+  var heroVideo = $(".hero-video"), videoToggle = $("#videoToggle");
+  if (heroVideo) {
+    var saveData = navigator.connection && navigator.connection.saveData;
+    if (calm || saveData) {
+      heroVideo.removeAttribute("autoplay");
+    } else {
+      // Upright screens (phones, iPad portrait) get a full-resolution upright crop;
+      // HEVC where the browser plays it (smaller at the same sharpness), H.264 otherwise
+      var tall = window.innerWidth / window.innerHeight < 0.8;
+      var hevc = heroVideo.canPlayType('video/mp4; codecs="hvc1"') !== "";
+      heroVideo.poster = "assets/video/hero-poster-" + (tall ? "tall" : "wide") + ".jpg";
+      heroVideo.src = heroVideo.getAttribute(tall ? "data-tall" : "data-wide") + (hevc ? "-hevc" : "") + ".mp4";
+      heroVideo.preload = "auto";
+      var userPaused = false;
+      var labelToggle = function () {
+        if (!videoToggle) return;
+        videoToggle.classList.toggle("paused", heroVideo.paused);
+        videoToggle.setAttribute("aria-label", t(heroVideo.paused ? "videoPlay" : "videoPause"));
+      };
+      var tryPlay = function () {
+        var p = heroVideo.play();
+        if (p && p.catch) p.catch(function () { labelToggle(); });
+      };
+      heroVideo.addEventListener("playing", function () { heroVideo.classList.add("on"); labelToggle(); });
+      heroVideo.addEventListener("pause", labelToggle);
+      tryPlay();
+      if (videoToggle) {
+        videoToggle.hidden = false;
+        videoToggle.addEventListener("click", function () {
+          if (heroVideo.paused) { userPaused = false; tryPlay(); }
+          else { userPaused = true; heroVideo.pause(); }
+        });
+        rerenders.push(labelToggle);
+      }
+      // Pause while scrolled out of view to save battery
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { if (!userPaused) tryPlay(); }
+            else if (!heroVideo.paused) heroVideo.pause();
+          });
+        }).observe(heroVideo);
+      }
+    }
+  }
+
   /* ---------- Gentle hero parallax (text drifts, court lags behind its frame) ---------- */
   var heroText = $(".hero-text"), courtWrap = $(".hero-art .court-wrap"), courtFrame = $(".hero-art .frame");
   if (heroText && courtWrap && !calm && window.matchMedia("(min-width: 961px)").matches) {

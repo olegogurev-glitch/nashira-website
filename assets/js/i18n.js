@@ -28,7 +28,7 @@ window.NASHIRA_I18N = {
     "nav.book": "Kort ayırt",
 
     "hero.eyebrow": "Tenis Akademisi · Antalya",
-    "hero.title": "Kırmızı toprakta <em>en iyi</em> tenis.",
+    "hero.title": "En iyi tenisinizi <em>kırmızı toprakta</em> oynayın.",
     "hero.lead": "Toros Dağları ile deniz arasında altı kırmızı toprak kort. Her seviyeye ders ve kort kiralama — ilk ralliden turnuva maçlarına.",
     "hero.trial": "Ücretsiz deneme dersi",
     "prog.cta": "Bilgi al",
@@ -321,7 +321,7 @@ window.NASHIRA_I18N = {
     "nav.book": "Бронирование",
 
     "hero.eyebrow": "Теннисная академия · Анталья",
-    "hero.title": "<em>Лучший</em> теннис на красном грунте.",
+    "hero.title": "Ваш лучший теннис — на <em>красном грунте</em>.",
     "hero.lead": "Шесть кортов с красным грунтом между горами Тавр и морем. Тренировки и аренда кортов для любого уровня — от первого розыгрыша до турниров.",
     "hero.trial": "Бесплатный пробный урок",
     "prog.cta": "Подробнее",

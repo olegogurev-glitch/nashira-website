@@ -75,11 +75,11 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Jost:wght@400;500&family=Oswald:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Oswald:wght@400..700&display=swap" rel="stylesheet">
   <!-- the serif is only used for the NASHIRA wordmark, so only those letters are downloaded -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&text=NASHIRA&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <link rel="stylesheet" href="assets/css/sport.css?v=16">
+  <link rel="stylesheet" href="assets/css/sport.css?v=17">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230e2442'/%3E%3Cpolygon fill='none' stroke='%23b3925a' stroke-width='6' points='50.0,11.0 61.4,22.4 77.6,22.4 77.6,38.6 89.0,50.0 77.6,61.4 77.6,77.6 61.4,77.6 50.0,89.0 38.6,77.6 22.4,77.6 22.4,61.4 11.0,50.0 22.4,38.6 22.4,22.4 38.6,22.4'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -142,7 +142,7 @@
     <div class="wrap hero-grid">
       <div class="hero-text">
         <div class="eyebrow" data-i18n="hero.eyebrow">Tennis Academy · Antalya</div>
-        <h1 data-i18n="hero.title"><em>Best</em> tennis on red clay.</h1>
+        <h1 data-i18n="hero.title">Play your best tennis on <em>red clay</em>.</h1>
         <p class="lead" data-i18n="hero.lead">Six red clay courts between the Taurus mountains and the sea. Coaching and court hire for every level — from a first rally to tournament play.</p>
         <div class="hero-actions">
           <a href="booking.html" class="btn btn-gold"><span data-i18n="cta.book">Book a court</span> <svg><use href="#arrow"/></svg></a>
@@ -152,34 +152,6 @@
       </div>
 
       <div class="hero-art" aria-hidden="true">
-        <svg class="splash" viewBox="0 0 600 640" aria-hidden="true">
-          <defs>
-            <filter id="paint" x="-25%" y="-25%" width="150%" height="150%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="3" seed="4" result="n"/>
-              <feDisplacementMap in="SourceGraphic" in2="n" scale="80" xChannelSelector="R" yChannelSelector="G"/>
-              <feGaussianBlur stdDeviation="1.4"/>
-            </filter>
-            <filter id="drops" x="-50%" y="-50%" width="200%" height="200%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="11" result="n"/>
-              <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
-            </filter>
-          </defs>
-          <g filter="url(#paint)" class="blobs">
-            <circle cx="400" cy="200" r="150" fill="#ffc21a" opacity=".9"/>
-            <circle cx="230" cy="330" r="130" fill="#f26b1d" opacity=".82"/>
-            <circle cx="430" cy="420" r="115" fill="#3cae3f" opacity=".78"/>
-            <circle cx="180" cy="170" r="85" fill="#1f8fd6" opacity=".75"/>
-            <ellipse cx="320" cy="520" rx="150" ry="62" fill="#ffc21a" opacity=".65"/>
-            <circle cx="520" cy="300" r="55" fill="#f26b1d" opacity=".6"/>
-          </g>
-          <g filter="url(#drops)">
-            <circle cx="90" cy="300" r="12" fill="#f26b1d"/><circle cx="60" cy="350" r="6" fill="#ffc21a"/>
-            <circle cx="555" cy="140" r="14" fill="#3cae3f"/><circle cx="585" cy="190" r="7" fill="#1f8fd6"/>
-            <circle cx="120" cy="520" r="10" fill="#1f8fd6"/><circle cx="540" cy="540" r="16" fill="#f26b1d"/>
-            <circle cx="300" cy="60" r="9" fill="#f26b1d"/><circle cx="470" cy="70" r="6" fill="#ffc21a"/>
-            <circle cx="70" cy="120" r="7" fill="#3cae3f"/><circle cx="575" cy="420" r="5" fill="#ffc21a"/>
-          </g>
-        </svg>
         <div class="frame"></div>
         <div class="court-wrap photo">
           <img src="assets/img/photos/hero-player-700.jpg" srcset="assets/img/photos/hero-player-700.jpg 700w, assets/img/photos/hero-player.jpg 1000w" sizes="(max-width: 960px) 80vw, 420px" alt="Player hitting a forehand on a Nashira clay court" decoding="async" fetchpriority="high">
@@ -246,7 +218,7 @@
 
       <div class="program-grid">
         <article class="program reveal">
-          <div class="program-num">I.</div>
+          <div class="program-num">01</div>
           <h3 data-i18n="p1.title">Private Lessons</h3>
           <p data-i18n="p1.text">One coach, one player, total focus. Technique, tactics and match play tailored precisely to your game and your goals.</p>
           <div class="program-price" data-i18n="p1.price">₺2,000 <small>/ hour</small></div>
@@ -254,7 +226,7 @@
           <a href="#contact" class="program-cta" data-enquire="private"><span data-i18n="prog.cta">Enquire</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         <article class="program reveal d1">
-          <div class="program-num">II.</div>
+          <div class="program-num">02</div>
           <h3 data-i18n="p2.title">Semi-Private</h3>
           <p data-i18n="p2.text">Train with a partner of similar level — twice the rallies, shared cost, and a built-in rival to push you further.</p>
           <div class="program-price" data-i18n="p2.price">Price on request</div>
@@ -262,7 +234,7 @@
           <a href="#contact" class="program-cta" data-enquire="semi"><span data-i18n="prog.cta">Enquire</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         <article class="program reveal d2">
-          <div class="program-num">III.</div>
+          <div class="program-num">03</div>
           <h3 data-i18n="p3.title">Adult Group Clinics</h3>
           <p data-i18n="p3.text">Small groups of four to six, matched by level. Drills, point play and good company — beginner to advanced.</p>
           <div class="program-price" data-i18n="p3.price">Price on request</div>
@@ -270,7 +242,7 @@
           <a href="#contact" class="program-cta" data-enquire="group"><span data-i18n="prog.cta">Enquire</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         <article class="program reveal">
-          <div class="program-num">IV.</div>
+          <div class="program-num">04</div>
           <h3 data-i18n="p4.title">Junior Academy</h3>
           <p data-i18n="p4.text">Ages 4 to 16. Red, orange and green ball stages give children a clear pathway from first swing to first tournament.</p>
           <div class="program-price" data-i18n="p4.price">Price on request</div>
@@ -278,7 +250,7 @@
           <a href="#contact" class="program-cta" data-enquire="junior"><span data-i18n="prog.cta">Enquire</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         <article class="program reveal d1">
-          <div class="program-num">V.</div>
+          <div class="program-num">05</div>
           <h3 data-i18n="p5.title">Performance Squad</h3>
           <p data-i18n="p5.text">High-intensity training for competitive players: on-court fitness, match analysis and tournament planning.</p>
           <div class="program-price" data-i18n="p5.price">Price on request</div>
@@ -286,7 +258,7 @@
           <a href="#contact" class="program-cta" data-enquire="performance"><span data-i18n="prog.cta">Enquire</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </article>
         <article class="program reveal d2">
-          <div class="program-num">VI.</div>
+          <div class="program-num">06</div>
           <h3 data-i18n="p6.title">Tennis Holidays</h3>
           <p data-i18n="p6.text">Visiting Antalya? Join an intensive three- or five-day camp and pair your stay by the sea with real progress on court.</p>
           <div class="program-price" data-i18n="p6.price">Price on request</div>
@@ -536,8 +508,7 @@
       <div class="gallery-grid">
         <figure class="g-tile g-wide reveal"><img src="assets/img/photos/gallery-aerial-real-900.jpg" srcset="assets/img/photos/gallery-aerial-real-900.jpg 900w, assets/img/photos/gallery-aerial-real.jpg 1800w" sizes="(max-width: 960px) 92vw, 800px" alt="Two players rallying on a Nashira clay court, seen from above" loading="lazy" decoding="async"></figure>
         <figure class="g-tile reveal d1"><img src="assets/img/photos/gallery-team-900.jpg" srcset="assets/img/photos/gallery-team-900.jpg 900w, assets/img/photos/gallery-team.jpg 1800w" sizes="(max-width: 620px) 92vw, 400px" alt="The Nashira coaching team on court" loading="lazy" decoding="async"></figure>
-        <figure class="g-tile reveal"><img src="assets/img/photos/gallery-courts-900.jpg" srcset="assets/img/photos/gallery-courts-900.jpg 900w, assets/img/photos/gallery-courts.jpg 1800w" sizes="(max-width: 620px) 92vw, 400px" alt="The clay courts surrounded by pine trees" loading="lazy" decoding="async"></figure>
-        <figure class="g-tile reveal d1"><img src="assets/img/photos/gallery-racket-clay-900.jpg" srcset="assets/img/photos/gallery-racket-clay-900.jpg 900w, assets/img/photos/gallery-racket-clay.jpg 1800w" sizes="(max-width: 620px) 92vw, 400px" alt="Racket and ball lying on the clay near the net" loading="lazy" decoding="async"></figure>
+        <figure class="g-tile g-wide reveal"><img src="assets/img/photos/gallery-racket-clay-900.jpg" srcset="assets/img/photos/gallery-racket-clay-900.jpg 900w, assets/img/photos/gallery-racket-clay.jpg 1800w" sizes="(max-width: 960px) 92vw, 800px" alt="Racket and ball lying on the clay near the net" loading="lazy" decoding="async"></figure>
         <a class="g-tile g-insta reveal d2" href="https://www.instagram.com/nashiratenisakademi/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
           <b data-i18n="gal.follow">Follow us on Instagram</b>
@@ -774,7 +745,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=6"></script>
+<script src="assets/js/i18n.js?v=7"></script>
 <script src="assets/js/app.js?v=5"></script>
 </body>
 </html>

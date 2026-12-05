@@ -10,9 +10,9 @@
     open: 7 * 60,        // minutes from midnight
     close: 24 * 60,
     peakFrom: 17 * 60,   // evening price from 17:00
-    priceDay: 900,       // ₺ per court-hour
+    priceDay: 600,       // ₺ per court-hour
     pricePeak: 1100,
-    coachPerHour: 1100,
+    coachPerHour: 1400,
     tz: "Europe/Istanbul",
     offsetMin: 180       // Turkey is UTC+3 all year
   };

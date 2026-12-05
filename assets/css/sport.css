@@ -638,3 +638,10 @@ html[lang="ru"] .legal article[lang="ru"] { display: block; }
 @media (min-width: 961px) {
   .hero.has-video { min-height: 85vh; min-height: 85svh; padding: 120px 0 96px; }
 }
+
+/* ---------- Pricing: three cards (court, private, group) ---------- */
+.price-grid { grid-template-columns: repeat(3, 1fr); max-width: 1180px; }
+.price .amount-ask { font-size: 40px; line-height: 1.1; min-height: 54px; }
+@media (max-width: 1080px) {
+  .price-grid { grid-template-columns: 1fr; max-width: 520px; }
+}

@@ -13,9 +13,9 @@
     openHour: 7,        // first slot starts 07:00
     closeHour: 24,      // last slot ends at midnight
     peakFrom: 17,       // floodlit / evening price from 17:00
-    priceDay: 900,      // ₺ per court-hour
+    priceDay: 600,      // ₺ per court-hour
     pricePeak: 1100,
-    coachPerHour: 1100, // add-on: coach on court
+    coachPerHour: 1400, // add-on: coach on court (day lesson = 600 + 1400 = ₺2,000, as on the price card)
     rackets: 250,       // add-on: racket rental (per booking)
     balls: 200,         // add-on: new ball tube (per booking)
     daysAhead: 14,

@@ -211,6 +211,18 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em {
   color: var(--muted); margin-bottom: 2px;
 }
 .coach-facts dd { margin: 0; font-size: 14.5px; line-height: 1.45; color: var(--navy); }
+/* each card in the grid shares its row's tracks (photo, role + languages,
+   name, bio, then one track per fact), so every divider line sits at the
+   same height across a row */
+.team-grid > .coach {
+  display: grid; grid-row: span 6; grid-template-rows: subgrid;
+  row-gap: 0; align-content: start;
+}
+.team-grid > .coach .role { grid-row: 2; grid-column: 1; justify-self: start; align-self: center; margin-bottom: 0; }
+.team-grid > .coach .langs { grid-row: 2; grid-column: 1; justify-self: end; align-self: center; }
+.team-grid > .coach h3 { margin-top: 6px; }
+.team-grid > .coach .coach-facts { display: contents; }
+.team-grid > .coach .coach-facts > div:first-child { border-top: 1px solid var(--line); }
 .coach-lead .coach-facts { max-width: 56ch; }
 .coach-lead .coach-facts dd { font-size: 15.5px; }
 

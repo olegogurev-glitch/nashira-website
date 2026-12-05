@@ -1095,12 +1095,12 @@ h3 { letter-spacing: -0.005em; }
 /* ---------- Calmer, softer reveal ---------- */
 .js .reveal {
   opacity: 0; transform: translateY(18px); filter: blur(6px);
-  transition: opacity 1.2s var(--ease), transform 1.2s var(--ease), filter 1.2s var(--ease);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease), filter 0.7s var(--ease);
 }
 .reveal.in { opacity: 1; transform: none; filter: none; }
-.reveal.d1 { transition-delay: 0.12s; }
-.reveal.d2 { transition-delay: 0.24s; }
-.reveal.d3 { transition-delay: 0.36s; }
+.reveal.d1 { transition-delay: 0.06s; }
+.reveal.d2 { transition-delay: 0.12s; }
+.reveal.d3 { transition-delay: 0.18s; }
 .hero-text, .hero-art .court-wrap, .hero-art .frame { will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { filter: none; transition: none; }

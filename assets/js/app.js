@@ -15,9 +15,9 @@
     peakFrom: 17,       // floodlit / evening price from 17:00
     priceDay: 600,      // ₺ per court-hour
     pricePeak: 1100,
-    coachPerHour: 1400, // add-on: coach on court (day lesson = 600 + 1400 = ₺2,000, as on the price card)
-    rackets: 250,       // add-on: racket rental (per booking)
-    balls: 200,         // add-on: new ball tube (per booking)
+    // Only the court price is shown to visitors. The add-ons go to the booking system for the staff.
+    rackets: 250,       // racket rental (per booking)
+    balls: 200,         // new ball tube (per booking)
     daysAhead: 14,
     currency: "₺",
     whatsapp: "905072412021", // club WhatsApp number, digits only (booking requests + enquiries go here)
@@ -507,12 +507,9 @@
     var TYPES = ["court", "lesson", "trial"];
     var bookType = TYPES.indexOf(params.get("type")) > -1 ? params.get("type") : "court";
     var bookingSection = $(".booking"), typeTabs = $("#typeTabs");
-    function slotPrice(h) {
-      if (bookType === "trial") return 0;
-      return priceFor(h) + (bookType === "lesson" ? CONFIG.coachPerHour : 0);
-    }
-    function priceLabel(h) { return bookType === "trial" ? t("freeLabel") : money(slotPrice(h)); }
-    function totalLabel(sum) { return bookType === "trial" && !sum ? t("freeLabel") : money(sum); }
+    // only court hire shows a price; the club gives lesson prices on request
+    function slotLabel(h) { return bookType === "trial" ? t("freeLabel") : bookType === "lesson" ? t("slotOpen") : money(priceFor(h)); }
+    function totalLabel(items) { return bookType === "trial" ? t("freeLabel") : bookType === "lesson" ? "" : money(courtTotal(items)); }
     function itemTitle(s) {
       var head = bookType === "lesson" ? t("lessonShort") + " · " : bookType === "trial" ? t("trialShort") + " · " : "";
       return head + t("court") + " " + s.court + " · " + hh(s.hour) + "–" + hh(s.hour + 1);
@@ -525,7 +522,7 @@
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
       var note = $("#typeNote");
-      if (note) note.textContent = bookType === "lesson" ? t("typeNoteLesson", money(CONFIG.priceDay + CONFIG.coachPerHour))
+      if (note) note.textContent = bookType === "lesson" ? t("typeNoteLesson")
         : bookType === "trial" ? t("typeNoteTrial") : t("typeNoteCourt");
     }
 
@@ -563,10 +560,10 @@
           total++;
           if (st === "free") freeCount++;
           var label = t("court") + " " + c2 + ", " + hh(h) + " – " +
-            (st === "free" ? t("available") + ", " + priceLabel(h) : st === "mine" ? t("yourBooking") : t("unavailable"));
+            (st === "free" ? t("available") + (bookType === "lesson" ? "" : ", " + slotLabel(h)) : st === "mine" ? t("yourBooking") : t("unavailable"));
           html += '<button class="slot ' + st + (isSel ? " sel" : "") + '" data-c="' + c2 + '" data-h="' + h + '"' +
             (st !== "free" ? " disabled" : "") + ' aria-pressed="' + isSel + '" aria-label="' + label + '">' +
-            (st === "free" ? '<span class="p">' + (isSel ? "✓ " : "") + priceLabel(h) + "</span>" : st === "mine" ? t("yours") : "") +
+            (st === "free" ? '<span class="p">' + (isSel ? "✓ " : "") + slotLabel(h) + "</span>" : st === "mine" ? t("yours") : "") +
             "</button>";
         }
       }
@@ -608,7 +605,7 @@
         html += '<button class="slot ' + st + (isSel ? " sel" : "") + '" data-c="' + listCourt + '" data-h="' + h2 + '"' +
           (st !== "free" ? " disabled" : "") + ' aria-pressed="' + isSel + '">' +
           "<b>" + (h2 >= CONFIG.peakFrom ? moon : "") + hh(h2) + "</b>" +
-          '<span class="p">' + (st === "free" ? (isSel ? "✓ " : "") + priceLabel(h2) : st === "mine" ? t("yours") : t("taken")) + "</span></button>";
+          '<span class="p">' + (st === "free" ? (isSel ? "✓ " : "") + slotLabel(h2) : st === "mine" ? t("yours") : t("taken")) + "</span></button>";
       }
       slotList.innerHTML = html;
     }
@@ -632,7 +629,7 @@
         html += '<button class="slot ' + st + (isSel ? " sel" : "") + '" data-c="' + c + '" data-h="' + listHour + '"' +
           (st !== "free" ? " disabled" : "") + ' aria-pressed="' + isSel + '">' +
           "<b>" + t("court") + " " + c + "</b>" +
-          '<span class="p">' + (st === "free" ? (isSel ? "✓ " : "") + priceLabel(listHour) : st === "mine" ? t("yours") : t("taken")) + "</span></button>";
+          '<span class="p">' + (st === "free" ? (isSel ? "✓ " : "") + slotLabel(listHour) : st === "mine" ? t("yours") : t("taken")) + "</span></button>";
       }
       slotList.innerHTML = html;
     }
@@ -717,14 +714,8 @@
         return a.date < b.date ? -1 : a.date > b.date ? 1 : a.hour - b.hour || a.court - b.court;
       });
     }
-    function computeTotal(items) {
-      var sum = 0;
-      items.forEach(function (s) { sum += slotPrice(s.hour); });
-      if (items.length && bookType !== "trial") {
-        if ($("#xRackets").checked) sum += CONFIG.rackets;
-        if ($("#xBalls").checked) sum += CONFIG.balls;
-      }
-      return sum;
+    function courtTotal(items) {
+      return items.reduce(function (sum, s) { return sum + priceFor(s.hour); }, 0);
     }
     function renderSummary() {
       var items = selArray();
@@ -732,21 +723,19 @@
       selList.innerHTML = items.map(function (s) {
         return "<li><div><b>" + itemTitle(s) + "</b><small>" +
           fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + (s.hour >= CONFIG.peakFrom ? " · " + t("floodlit") : "") +
-          "</small></div><span>" + priceLabel(s.hour) + '</span><button class="rm" data-k="' + s.date + "|" + s.court + "|" + s.hour +
+          "</small></div><span>" + (bookType === "lesson" ? "" : slotLabel(s.hour)) + '</span><button class="rm" data-k="' + s.date + "|" + s.court + "|" + s.hour +
           '" aria-label="' + t("remove") + '">×</button></li>';
       }).join("");
-      totalEl.textContent = totalLabel(computeTotal(items));
+      totalEl.textContent = totalLabel(items);
       if (bookBar) {
         $("#bbCount").textContent = bookType === "trial" ? t("trialShort") : t("barCount", items.length);
-        $("#bbTotal").textContent = totalLabel(computeTotal(items));
+        $("#bbTotal").textContent = totalLabel(items);
         updateBar();
       }
       confirmBtn.disabled = !items.length;
       confirmBtn.textContent = !items.length ? t("selectSlot")
         : bookType === "lesson" ? t("lessonN", items.length)
         : bookType === "trial" ? t("trialBtn") : t("confirmN", items.length);
-      $("#xRacketsPrice").textContent = "+" + money(CONFIG.rackets);
-      $("#xBallsPrice").textContent = "+" + money(CONFIG.balls);
     }
     selList.addEventListener("click", function (e) {
       var b = e.target.closest(".rm");
@@ -769,7 +758,7 @@
       if (email.value.trim() && !/^\S+@\S+\.\S+$/.test(email.value.trim())) { email.parentNode.classList.add("err"); ok = false; }
       if (!ok) { toast(t("checkFields")); return; }
 
-      var totalSum = computeTotal(items);
+      var totalSum = courtTotal(items);
       var form = this, submitBtn = $('button[type="submit"]', form);
 
       /* The request goes to the club on WhatsApp; the club confirms it there. */
@@ -810,11 +799,11 @@
         if (refs) lines.push(t("ref") + ": " + refs, "");
         items.forEach(function (s) {
           lines.push("• " + fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + " · " +
-            hh(s.hour) + "–" + hh(s.hour + 1) + " · " + t("court") + " " + s.court + (bookType === "trial" ? "" : " · " + money(slotPrice(s.hour))));
+            hh(s.hour) + "–" + hh(s.hour + 1) + " · " + t("court") + " " + s.court + (bookType === "court" ? " · " + money(priceFor(s.hour)) : ""));
         });
         lines.push("");
         details.forEach(function (l) { lines.push(l); });
-        if (bookType !== "trial") lines.push(t("totalPay") + ": " + money(totalSum));
+        if (bookType === "court") lines.push(t("totalPay") + ": " + money(totalSum));
         lines.push("", labelText("fName") + ": " + name.value.trim(), labelText("fPhone") + ": " + phone.value.trim());
         return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
       }
@@ -831,7 +820,7 @@
         $("#mList").innerHTML = items.map(function (s) {
           return "<li><span>" + fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + " · " + hh(s.hour) +
             "</span><span>" + (bookType === "lesson" ? t("lessonShort") + " · " : bookType === "trial" ? t("trialShort") + " · " : "") + t("court") + " " + s.court + "</span></li>";
-        }).join("") + (bookType === "trial" ? "" : "<li><span><b>" + t("totalPay") + "</b></span><span><b>" + money(totalSum) + "</b></span></li>");
+        }).join("") + (bookType === "court" ? "<li><span><b>" + t("totalPay") + "</b></span><span><b>" + money(totalSum) + "</b></span></li>" : "");
         openModal();
         selected = {};
         form.reset();

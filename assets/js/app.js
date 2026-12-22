@@ -408,13 +408,14 @@
   var enq = $("#enquiry");
   if (enq) {
     var WA_NUMBER = CONFIG.whatsapp;
-    var enqForm = $("#enqForm"), enqDone = $("#enqDone"), enqLastFocus = null;
+    var enqForm = $("#enqForm"), enqDone = $("#enqDone"), enqLastFocus = null, enqPrice = false;
     var ageField = $("#eAgeField");
     var syncAge = function () {
       var c = $('input[name="eFor"]:checked');
       ageField.hidden = !c || c.value !== "child";
     };
-    var openEnq = function (interest) {
+    var openEnq = function (interest, askPrice) {
+      enqPrice = !!askPrice;   // opened from "Request the price": the message asks for it
       enqLastFocus = document.activeElement;
       enqForm.hidden = false; enqDone.hidden = true;
       $(".enquiry-card").scrollTop = 0;
@@ -431,7 +432,7 @@
       if (enqLastFocus && enqLastFocus.focus) enqLastFocus.focus();
     };
     $$("[data-enquire]").forEach(function (b) {
-      b.addEventListener("click", function (e) { e.preventDefault(); openEnq(b.getAttribute("data-enquire")); });
+      b.addEventListener("click", function (e) { e.preventDefault(); openEnq(b.getAttribute("data-enquire"), b.hasAttribute("data-ask-price")); });
     });
     $("#enqClose").addEventListener("click", closeEnq);
     $("#enqDoneClose").addEventListener("click", closeEnq);
@@ -464,7 +465,7 @@
       var sel = $("#eInterest");
       var who = $('input[name="eFor"]:checked'), level = $('input[name="eLevel"]:checked');
       var times = $$('input[name="eWhen"]:checked').map(chipText);
-      var lines = [t("enqHello"), ""];
+      var lines = [t(enqPrice ? "enqPriceHello" : "enqHello"), ""];
       lines.push(labelOf("eInterest") + ": " + sel.options[sel.selectedIndex].text.trim());
       lines.push(legendOf("eFor") + ": " + chipText(who) + (who.value === "child" && $("#eAge").value ? " (" + labelOf("eAge") + ": " + $("#eAge").value + ")" : ""));
       lines.push(legendOf("eLevel") + ": " + chipText(level));
@@ -802,6 +803,7 @@
         lines.push("");
         details.forEach(function (l) { lines.push(l); });
         if (bookType === "court") lines.push(t("totalPay") + ": " + money(totalSum));
+        if (bookType === "lesson") lines.push("", t("lessonAskPrice"));
         lines.push("", labelText("fName") + ": " + name.value.trim(), labelText("fPhone") + ": " + phone.value.trim());
         return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
       }

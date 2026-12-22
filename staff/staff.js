@@ -10,7 +10,6 @@
     open: 7 * 60,        // minutes from midnight
     close: 24 * 60,
     courtPrice: 600,     // ₺ per court-hour, any time of day
-    coachPerHour: 1400,
     tz: "Europe/Istanbul",
     offsetMin: 180       // Turkey is UTC+3 all year
   };
@@ -73,7 +72,7 @@
       newClientNamed: function (q) { return "+ New client: " + q; }, checkNewClient: "This looks like a new client. Add their phone if you have it, then press Save again.", clientNamePh: "Full name",
       clientPhonePh: "Phone, e.g. +90 5xx xxx xx xx", back: "Back to search", trainer: "Trainer",
       whoHint: "Court hire for a trainer: leave the client empty and choose the trainer.",
-      price: "Price (₺)", status: "Status", st_confirmed: "Confirmed", st_pending: "Waiting for confirmation", st_cancelled: "Cancelled",
+      price: "Price (₺)", lessonPricePh: "Agreed price", status: "Status", st_confirmed: "Confirmed", st_pending: "Waiting for confirmation", st_cancelled: "Cancelled",
       notes: "Notes", close: "Close", save: "Save", fullName: "Full name", phone: "Phone", role: "Role",
       role_trainer: "Trainer", role_admin: "Admin", tempPassword: "Temporary password (8+ characters)",
       tempPasswordHint: "Give this password to the person. They can change it after signing in.",
@@ -158,7 +157,7 @@
       newClientNamed: function (q) { return "+ Yeni müşteri: " + q; }, checkNewClient: "Bu yeni bir müşteri gibi görünüyor. Varsa telefonunu ekleyip tekrar Kaydet'e basın.", clientNamePh: "Ad soyad",
       clientPhonePh: "Telefon, örn. +90 5xx xxx xx xx", back: "Aramaya dön", trainer: "Antrenör",
       whoHint: "Antrenörün kendi kort kiralaması için müşteriyi boş bırakıp antrenörü seçin.",
-      price: "Fiyat (₺)", status: "Durum", st_confirmed: "Onaylandı", st_pending: "Onay bekliyor", st_cancelled: "İptal edildi",
+      price: "Fiyat (₺)", lessonPricePh: "Anlaşılan fiyat", status: "Durum", st_confirmed: "Onaylandı", st_pending: "Onay bekliyor", st_cancelled: "İptal edildi",
       notes: "Notlar", close: "Kapat", save: "Kaydet", fullName: "Ad soyad", phone: "Telefon", role: "Rol",
       role_trainer: "Antrenör", role_admin: "Yönetici", tempPassword: "Geçici şifre (en az 8 karakter)",
       tempPasswordHint: "Bu şifreyi kişiye iletin. Giriş yaptıktan sonra değiştirebilir.",
@@ -244,7 +243,7 @@
       newClientNamed: function (q) { return "+ Новый клиент: " + q; }, checkNewClient: "Похоже, это новый клиент. Добавьте телефон, если он есть, и снова нажмите «Сохранить».", clientNamePh: "Имя и фамилия",
       clientPhonePh: "Телефон, напр. +90 5xx xxx xx xx", back: "Назад к поиску", trainer: "Тренер",
       whoHint: "Корт для самого тренера: оставьте клиента пустым и выберите тренера.",
-      price: "Цена (₺)", status: "Статус", st_confirmed: "Подтверждена", st_pending: "Ждёт подтверждения", st_cancelled: "Отменена",
+      price: "Цена (₺)", lessonPricePh: "Согласованная цена", status: "Статус", st_confirmed: "Подтверждена", st_pending: "Ждёт подтверждения", st_cancelled: "Отменена",
       notes: "Заметки", close: "Закрыть", save: "Сохранить", fullName: "Имя и фамилия", phone: "Телефон", role: "Роль",
       role_trainer: "Тренер", role_admin: "Администратор", tempPassword: "Временный пароль (от 8 символов)",
       tempPasswordHint: "Передайте этот пароль сотруднику. После входа его можно сменить.",
@@ -776,12 +775,10 @@
      Nothing is saved until the drop is confirmed; the database still refuses clashes. */
   var drag = null, suppressClick = false;
 
-  function stdPrice(kind, start, dur) {
+  // only court hire has a standard price; a lesson price is agreed with the client and typed in
+  function stdPrice(kind, dur) {
     if (kind === "trial") return 0;
-    var sum = 0;
-    sum += CLUB.courtPrice * dur / 60;
-    if (kind === "lesson") sum += CLUB.coachPerHour * dur / 60;
-    return Math.round(sum);
+    return kind === "court" ? Math.round(CLUB.courtPrice * dur / 60) : null;
   }
 
   $("#grid").addEventListener("pointerdown", function (e) {
@@ -933,7 +930,7 @@
       var before = { court_id: b.court_id, starts_at: b.starts_at, ends_at: b.ends_at, price: b.price };
       var row = { court_id: r.court, starts_at: iso(day, r.s), ends_at: iso(day, r.e) };
       // a standard price follows the new time / length; a price set by hand stays
-      if (b.price != null && Number(b.price) === stdPrice(b.kind, sp.s, sp.e - sp.s)) row.price = stdPrice(b.kind, r.s, r.e - r.s);
+      if (b.price != null && Number(b.price) === stdPrice(b.kind, sp.e - sp.s)) row.price = stdPrice(b.kind, r.e - r.s);
       sb.from("bookings").update(row).eq("id", b.id).select("id").then(function (res) {
         if (res.error || !res.data || !res.data.length) { renderGrid(); return toast(res.error ? errText(res.error) : t("e_notAllowed")); }
         toast(t("movedMsg"), t("undo"), function () {
@@ -1345,16 +1342,14 @@
   }
 
   function suggestedPrice() {
-    var kind = kindNow(), start = +$("#fStart").value, dur = +$("#fDur").value, sum = 0;
-    if (kind === "trial") return 0;
-    sum += CLUB.courtPrice * dur / 60;
-    if (kind === "lesson") sum += CLUB.coachPerHour * dur / 60;
-    return Math.round(sum);
+    var p = stdPrice(kindNow(), +$("#fDur").value);
+    return p == null ? "" : p;
   }
   function onKindChange() {
     var kind = kindNow();
     if (!editing && kind !== "court" && !$("#fTrainer").value && !isAdmin()) $("#fTrainer").value = me.id;
     $("#whoHint").hidden = kind !== "court";
+    $("#fPrice").placeholder = kind === "lesson" ? t("lessonPricePh") : "";
     if (!priceTouched) $("#fPrice").value = suggestedPrice();
   }
   $("#kindSeg").addEventListener("change", onKindChange);

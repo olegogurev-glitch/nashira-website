@@ -150,6 +150,7 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em {
 .program-num::after { content: ""; flex: 0 0 28px; height: 2px; background: currentColor; }
 .program:hover .program-num { color: var(--orange); }
 .program h3 { color: var(--navy); }
+.program p { margin-bottom: 20px; }
 .program-meta { border-top: 2px solid var(--line); font-family: var(--display); text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
 .program-meta b { color: var(--orange); font-weight: 500; }
 
@@ -460,13 +461,6 @@ img { max-width: 100%; }
   .lang button { min-width: 44px; min-height: 44px; font-size: 14px; }
 }
 
-/* Programme cards: price line */
-.program-price {
-  margin-top: auto; padding-top: 18px;
-  font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: 0.02em; color: var(--navy);
-}
-.program-price small { font-size: 14px; font-weight: 500; color: var(--muted); }
-.program-price + .program-meta { margin-top: 12px; }
 
 
 /* ---------- Booking page: phones & tablets (Nov 2026) ---------- */
@@ -568,13 +562,13 @@ img { max-width: 100%; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
 }
 
-/* Phones: tighter programme cards (price and "Enquire" share one row) */
+/* Phones: tighter programme cards */
 @media (max-width: 620px) {
   .program { flex-flow: row wrap; align-items: center; column-gap: 12px; }
   .program > * { flex: 1 1 100%; }
   .program-num { font-size: 14px; margin-bottom: 10px; }
+  .program p { margin-bottom: 0; }
   .program-meta { order: 3; margin-top: 14px; padding-top: 14px; }
-  .program-price { order: 4; flex: 1 1 auto; margin-top: 10px; padding-top: 0; }
   .program-cta { order: 5; flex: 0 0 auto; margin-top: 10px; }
 }
 
@@ -653,7 +647,10 @@ html[lang="ru"] .legal article[lang="ru"] { display: block; }
 
 /* ---------- Pricing: three cards (court, private, group) ---------- */
 .price-grid { grid-template-columns: repeat(3, 1fr); max-width: 1180px; }
-.price .amount-ask { font-size: 40px; line-height: 1.1; min-height: 54px; }
+.price .amount-ask { font-size: 30px; line-height: 1.2; min-height: 54px; }
+.amount-ask a { color: inherit; border-bottom: 2px solid var(--orange); transition: color 0.2s; }
+.amount-ask a:hover, .amount-ask a:focus-visible { color: var(--orange); }
+.price.featured .amount-ask a:hover, .price.featured .amount-ask a:focus-visible { color: #fff; }
 @media (max-width: 1080px) {
   .price-grid { grid-template-columns: 1fr; max-width: 520px; }
 }
@@ -674,4 +671,4 @@ html[lang="ru"] .legal article[lang="ru"] { display: block; }
 
 /* ---------- Note under the price cards ---------- */
 .price-note { max-width: 62ch; margin-inline: auto; font-size: 16px; line-height: 1.6; color: var(--muted); }
-.price-note a { color: var(--navy); border-bottom: 1px solid var(--orange); }
+.price-note a { display: inline-block; color: var(--navy); border-bottom: 1px solid var(--orange); }

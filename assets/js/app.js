@@ -12,9 +12,8 @@
     courts: 6,
     openHour: 7,        // first slot starts 07:00
     closeHour: 24,      // last slot ends at midnight
-    peakFrom: 17,       // floodlit / evening price from 17:00
-    priceDay: 600,      // ₺ per court-hour
-    pricePeak: 1100,
+    litFrom: 17,        // floodlights from 17:00 (moon icon only, the price is the same)
+    courtPrice: 600,    // ₺ per court-hour, any time of day
     // Only the court price is shown to visitors. The add-ons go to the booking system for the staff.
     rackets: 250,       // racket rental (per booking)
     balls: 200,         // new ball tube (per booking)
@@ -104,7 +103,6 @@
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
   function hh(h) { return pad(h % 24) + ":00"; }
   function money(n) { return CONFIG.currency + n.toLocaleString(locale()); }
-  function priceFor(h) { return h >= CONFIG.peakFrom ? CONFIG.pricePeak : CONFIG.priceDay; }
   function fmtDay(d, opts) { return d.toLocaleDateString(locale(), opts); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
 
@@ -508,7 +506,7 @@
     var bookType = TYPES.indexOf(params.get("type")) > -1 ? params.get("type") : "court";
     var bookingSection = $(".booking"), typeTabs = $("#typeTabs");
     // only court hire shows a price; the club gives lesson prices on request
-    function slotLabel(h) { return bookType === "trial" ? t("freeLabel") : bookType === "lesson" ? t("slotOpen") : money(priceFor(h)); }
+    function slotLabel(h) { return bookType === "trial" ? t("freeLabel") : bookType === "lesson" ? t("slotOpen") : money(CONFIG.courtPrice); }
     function totalLabel(items) { return bookType === "trial" ? t("freeLabel") : bookType === "lesson" ? "" : money(courtTotal(items)); }
     function itemTitle(s) {
       var head = bookType === "lesson" ? t("lessonShort") + " · " : bookType === "trial" ? t("trialShort") + " · " : "";
@@ -553,7 +551,7 @@
       for (var c = 1; c <= CONFIG.courts; c++) html += '<div class="gh">' + t("court") + "<b>" + c + "</b></div>";
       var freeCount = 0, total = 0;
       for (var h = CONFIG.openHour; h < CONFIG.closeHour; h++) {
-        html += '<div class="gt">' + (h >= CONFIG.peakFrom ? moon : "") + hh(h) + "</div>";
+        html += '<div class="gt">' + (h >= CONFIG.litFrom ? moon : "") + hh(h) + "</div>";
         for (var c2 = 1; c2 <= CONFIG.courts; c2++) {
           var st = status(dk, c2, h), key = dk + "|" + c2 + "|" + h;
           var isSel = !!selected[key];
@@ -604,7 +602,7 @@
         var st = status(dk, listCourt, h2), isSel = !!selected[dk + "|" + listCourt + "|" + h2];
         html += '<button class="slot ' + st + (isSel ? " sel" : "") + '" data-c="' + listCourt + '" data-h="' + h2 + '"' +
           (st !== "free" ? " disabled" : "") + ' aria-pressed="' + isSel + '">' +
-          "<b>" + (h2 >= CONFIG.peakFrom ? moon : "") + hh(h2) + "</b>" +
+          "<b>" + (h2 >= CONFIG.litFrom ? moon : "") + hh(h2) + "</b>" +
           '<span class="p">' + (st === "free" ? (isSel ? "✓ " : "") + slotLabel(h2) : st === "mine" ? t("yours") : t("taken")) + "</span></button>";
       }
       slotList.innerHTML = html;
@@ -618,7 +616,7 @@
       }
       courtTabs.innerHTML = hours.map(function (h) {
         return '<button class="court-tab' + (h === listHour ? " on" : "") + '" data-hour="' + h + '" aria-pressed="' + (h === listHour) + '">' +
-          (h >= CONFIG.peakFrom ? moon : "") + hh(h) + "<small>" + t("freeN", freeCourtsAt(dk, h)) + "</small></button>";
+          (h >= CONFIG.litFrom ? moon : "") + hh(h) + "<small>" + t("freeN", freeCourtsAt(dk, h)) + "</small></button>";
       }).join("");
       var on = $(".court-tab.on", courtTabs);
       if (on) courtTabs.scrollLeft = on.offsetLeft - courtTabs.offsetLeft - 18;
@@ -715,14 +713,14 @@
       });
     }
     function courtTotal(items) {
-      return items.reduce(function (sum, s) { return sum + priceFor(s.hour); }, 0);
+      return items.length * CONFIG.courtPrice;
     }
     function renderSummary() {
       var items = selArray();
       selEmpty.style.display = items.length ? "none" : "block";
       selList.innerHTML = items.map(function (s) {
         return "<li><div><b>" + itemTitle(s) + "</b><small>" +
-          fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + (s.hour >= CONFIG.peakFrom ? " · " + t("floodlit") : "") +
+          fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + (s.hour >= CONFIG.litFrom ? " · " + t("floodlit") : "") +
           "</small></div><span>" + (bookType === "lesson" ? "" : slotLabel(s.hour)) + '</span><button class="rm" data-k="' + s.date + "|" + s.court + "|" + s.hour +
           '" aria-label="' + t("remove") + '">×</button></li>';
       }).join("");
@@ -799,7 +797,7 @@
         if (refs) lines.push(t("ref") + ": " + refs, "");
         items.forEach(function (s) {
           lines.push("• " + fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + " · " +
-            hh(s.hour) + "–" + hh(s.hour + 1) + " · " + t("court") + " " + s.court + (bookType === "court" ? " · " + money(priceFor(s.hour)) : ""));
+            hh(s.hour) + "–" + hh(s.hour + 1) + " · " + t("court") + " " + s.court + (bookType === "court" ? " · " + money(CONFIG.courtPrice) : ""));
         });
         lines.push("");
         details.forEach(function (l) { lines.push(l); });

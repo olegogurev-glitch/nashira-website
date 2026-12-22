@@ -9,9 +9,7 @@
     courts: 6,
     open: 7 * 60,        // minutes from midnight
     close: 24 * 60,
-    peakFrom: 17 * 60,   // evening price from 17:00
-    priceDay: 600,       // ₺ per court-hour
-    pricePeak: 1100,
+    courtPrice: 600,     // ₺ per court-hour, any time of day
     coachPerHour: 1400,
     tz: "Europe/Istanbul",
     offsetMin: 180       // Turkey is UTC+3 all year
@@ -781,7 +779,7 @@
   function stdPrice(kind, start, dur) {
     if (kind === "trial") return 0;
     var sum = 0;
-    for (var m = start; m < start + dur; m += 30) sum += (m >= CLUB.peakFrom ? CLUB.pricePeak : CLUB.priceDay) / 2;
+    sum += CLUB.courtPrice * dur / 60;
     if (kind === "lesson") sum += CLUB.coachPerHour * dur / 60;
     return Math.round(sum);
   }
@@ -1349,7 +1347,7 @@
   function suggestedPrice() {
     var kind = kindNow(), start = +$("#fStart").value, dur = +$("#fDur").value, sum = 0;
     if (kind === "trial") return 0;
-    for (var m = start; m < start + dur; m += 30) sum += (m >= CLUB.peakFrom ? CLUB.pricePeak : CLUB.priceDay) / 2;
+    sum += CLUB.courtPrice * dur / 60;
     if (kind === "lesson") sum += CLUB.coachPerHour * dur / 60;
     return Math.round(sum);
   }

@@ -50,12 +50,11 @@ window.NASHIRA_I18N = {
     "about.p1": "Nashira, Konyaaltı plajına ve şehir merkezine yakın bir tenis akademisi ve kulübüdür. Altı kırmızı toprak kortumuz oyunun en yavaş ve eklemlere en dost zeminidir — sabrın, ayak hareketlerinin ve vuruş tekniğinin doğru öğrenildiği yer.",
     "about.p2": "Bugün farklı yaş ve seviyelerden 100'den fazla öğrencimiz bizimle çalışıyor. İster tenise yeni başlıyor, ister oyununu geliştirmek isteyen deneyimli bir oyuncu olun — size uygun bir programımız var.",
     "statement": "Toprakta her <em>sayı</em> emekle kazanılır.",
-    "statement.sub": "Milli takım antrenörü eşliğinde",
+    "statement.sub": "Milli takım deneyimli baş antrenörümüzün liderliğinde",
     "stat.students": "Öğrenci",
-    "stat.h": "sa",
-    "stat.hours": "Her gün açık",
-    "stat.langs": "Eğitim dili",
-    "stat.age": "Yaşından itibaren çocuklar",
+    "stat.courts": "Kırmızı toprak kort",
+    "stat.coaches": "Antrenör",
+    "stat.age": "Çocuklar için başlangıç yaşı",
 
     "programs.eyebrow": "Programlar",
     "programs.title": "Oyunun her <em class='serif-i'>aşaması</em> için eğitim.",
@@ -154,7 +153,6 @@ window.NASHIRA_I18N = {
     "rev.eyebrow": "Yorumlar",
     "rev.title": "Oyuncular ve <em class='serif-i'>veliler</em> ne diyor?",
     "rev.based": "24 Google yorumuna göre",
-    "rev.all": "Tüm yorumları Google'da okuyun",
 
     "pricing.eyebrow": "Fiyatlar",
     "pricing.title": "Kendi tarzınızda oynayın.",
@@ -329,7 +327,7 @@ window.NASHIRA_I18N = {
     "nav.book": "Бронирование",
 
     "hero.eyebrow": "Теннисная академия · Анталья",
-    "hero.title": "Ваш лучший теннис — на <em>красном грунте</em>.",
+    "hero.title": "Ваш лучший теннис&nbsp;— на&nbsp;<em>красном грунте</em>.",
     "hero.lead": "Шесть кортов с красным грунтом между горами Тавр и морем. Тренировки и аренда кортов для любого уровня — от первого розыгрыша до турниров.",
     "hero.trial": "Бесплатный пробный урок",
     "ask.price": "Узнать цену",
@@ -351,12 +349,11 @@ window.NASHIRA_I18N = {
     "about.p1": "Nashira — теннисная академия и клуб рядом с пляжем Коньяалты и центром города. Шесть наших кортов с красным грунтом — самое медленное и щадящее покрытие в теннисе, на котором по-настоящему учатся терпению, работе ног и технике ударов.",
     "about.p2": "Сегодня у нас занимаются более 100 учеников разного возраста и уровня. Начинаете с нуля или уже уверенно играете и хотите расти дальше — у нас есть подходящая программа.",
     "statement": "На грунте каждое <em>очко</em> нужно заработать.",
-    "statement.sub": "Под руководством тренера сборной Турции",
+    "statement.sub": "Под руководством главного тренера с опытом работы в сборных Турции",
     "stat.students": "Учеников",
-    "stat.h": "ч",
-    "stat.hours": "Открыто каждый день",
-    "stat.langs": "Языка обучения",
-    "stat.age": "Лет — возраст детей от",
+    "stat.courts": "Кортов с красным грунтом",
+    "stat.coaches": "Тренеров",
+    "stat.age": "Возраст, с которого берём детей",
 
     "programs.eyebrow": "Программы",
     "programs.title": "Тренировки для каждого <em class='serif-i'>этапа</em> игры.",
@@ -413,7 +410,7 @@ window.NASHIRA_I18N = {
 
     "team.eyebrow": "Наша команда",
     "team.title": "Тренеры, которые <em class='serif-i'>живут</em> теннисом.",
-    "team.lead": "Команду возглавляет бывший тренер юношеских сборных Турции — родители и игроки ценят нас за терпение, дисциплину и реальный прогресс.",
+    "team.lead": "Команду возглавляет тренер, работавший с юношескими сборными Турции U12 и U14, — родители и игроки ценят нас за терпение, дисциплину и реальный прогресс.",
     "team.photo": "Фото",
     "cf.cert": "Квалификация",
     "cf.edu": "Образование",
@@ -422,7 +419,7 @@ window.NASHIRA_I18N = {
     "c1.role": "Главный тренер",
     "c1.bio": "Многие воспитанники Орхана пробились в национальную сборную. Как главный тренер Nashira, руководит технической, тактической и физической подготовкой всех игроков клуба и делится с ними своим опытом.",
     "c1.f1": "Старший тренер по теннису 3-й категории, Федерация тенниса Турции",
-    "c1.f2": "Тренер юношеских сборных Турции U12 и U14",
+    "c1.f2": "Работал с юношескими сборными Турции U12 и U14",
     "c1.f3": "Университет Муглы, тренерское образование (2009)",
     "c2.role": "Тренер",
     "c2.bio": "Строит тренировки на научных и современных методиках, развивая технику, физическую форму и игровые результаты игроков.",
@@ -455,7 +452,6 @@ window.NASHIRA_I18N = {
     "rev.eyebrow": "Отзывы",
     "rev.title": "Что говорят игроки и <em class='serif-i'>родители</em>.",
     "rev.based": "На основе 24 отзывов в Google",
-    "rev.all": "Все отзывы в Google",
 
     "pricing.eyebrow": "Цены",
     "pricing.title": "Играйте по-своему.",
@@ -620,10 +616,9 @@ window.NASHIRA_I18N = {
       openToday: "Open slots today",
       openTomorrow: "Open slots tomorrow",
       court: "Court",
-      courtCaps: "COURT",
       fullyBooked: "Fully booked",
       mapBook: "Book →",
-      clubhouse: "CLUBHOUSE · TERRACE · PRO SHOP",
+      clubhouse: "Clubhouse · Terrace · Pro shop",
       time: "Time",
       yours: "Requested",
       floodlit: "Floodlit",
@@ -676,10 +671,9 @@ window.NASHIRA_I18N = {
       openToday: "Bugün müsait saatler",
       openTomorrow: "Yarın müsait saatler",
       court: "Kort",
-      courtCaps: "KORT",
       fullyBooked: "Tamamen dolu",
       mapBook: "Ayırt →",
-      clubhouse: "KULÜP BİNASI · TERAS · PRO SHOP",
+      clubhouse: "Kulüp binası · Teras · Pro shop",
       time: "Saat",
       yours: "Talep edildi",
       floodlit: "Işıklı",
@@ -732,10 +726,9 @@ window.NASHIRA_I18N = {
       openToday: "Свободно сегодня",
       openTomorrow: "Свободно завтра",
       court: "Корт",
-      courtCaps: "КОРТ",
       fullyBooked: "Всё занято",
       mapBook: "Бронь →",
-      clubhouse: "КЛУБНЫЙ ДОМ · ТЕРРАСА · МАГАЗИН",
+      clubhouse: "Клубный дом · Терраса · Магазин",
       time: "Время",
       yours: "Заявка",
       floodlit: "С освещением",
@@ -806,27 +799,11 @@ window.NASHIRA_REVIEWS = [
     }
   },
   {
-    name: "Funda A.", rating: 5, lang: "tr",
-    text: {
-      tr: "Yeni başladım derslere. Arda hocamızla derslerimiz gayet keyifli geçiyor kısa zamanda uzun bir yol kat ettik. Genel olarak güleryüzlü samimi bir işletme.",
-      en: "I’ve just started lessons. Our sessions with coach Arda are really enjoyable — we’ve come a long way in a short time. A friendly, welcoming place overall.",
-      ru: "Я только начала заниматься. Уроки с тренером Ардой проходят очень приятно — за короткое время мы сильно продвинулись. В целом дружелюбное и душевное место."
-    }
-  },
-  {
     name: "YavoBaBa", rating: 5, lang: "tr",
     text: {
       tr: "Merkeze yakın yerde bu kadar çok kort bulmak harika. Çok memnun kaldık hocalar çok iyiydi.",
       en: "It’s great to find so many courts so close to the centre. We were very pleased — the coaches were excellent.",
       ru: "Здорово найти столько кортов так близко к центру. Мы очень довольны, тренеры были отличные."
-    }
-  },
-  {
-    name: "Kubilay O.", rating: 5, lang: "tr",
-    text: {
-      tr: "Mükemmel işletme 6 adet toprak kort iyi aydınlatma teşekkürler 👍",
-      en: "Excellent club — 6 clay courts, good lighting. Thank you 👍",
-      ru: "Отличное место — 6 грунтовых кортов, хорошее освещение. Спасибо 👍"
     }
   }
 ];

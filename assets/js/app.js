@@ -294,24 +294,6 @@
     }
   }
 
-  /* ---------- Gentle hero parallax (text drifts, court lags behind its frame) ---------- */
-  var heroText = $(".hero-text"), courtWrap = $(".hero-art .court-wrap"), courtFrame = $(".hero-art .frame");
-  if (heroText && courtWrap && !calm && window.matchMedia("(min-width: 961px)").matches) {
-    var ticking = false;
-    var parallax = function () {
-      ticking = false;
-      var y = Math.min(window.scrollY, window.innerHeight);
-      heroText.style.transform = "translate3d(0," + (y * 0.16).toFixed(1) + "px,0)";
-      heroText.style.opacity = Math.max(0, 1 - y / (window.innerHeight * 0.85)).toFixed(3);
-      courtWrap.style.transform = "translate3d(0," + (y * 0.1).toFixed(1) + "px,0)";
-      courtFrame.style.transform = "translate3d(18px," + (18 + y * 0.04).toFixed(1) + "px,0)";
-    };
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
-    }, { passive: true });
-    parallax();
-  }
-
   /* ---------- Sticky "Book a court" bar on phones ---------- */
   var mobileCta = $("#mobileCta");
   if (mobileCta) {
@@ -342,18 +324,18 @@
           L(x + 73.8, y + 60, x + 176.2, y + 60) +
           L(x + 30, y + 60, x + 35, y + 60) + L(x + 215, y + 60, x + 220, y + 60) +
           "</g>" +
-          '<line x1="' + (x + 125) + '" y1="' + (y + 8) + '" x2="' + (x + 125) + '" y2="' + (y + 112) + '" stroke="#0e2442" stroke-width="2.4"/>' +
+          '<line x1="' + (x + 125) + '" y1="' + (y + 8) + '" x2="' + (x + 125) + '" y2="' + (y + 112) + '" stroke="#0c2340" stroke-width="2.4"/>' +
           '<circle cx="' + (x + 7) + '" cy="' + (y + 7) + '" r="2.4" fill="#b3925a"/>' +
           '<circle cx="' + (x + 243) + '" cy="' + (y + 7) + '" r="2.4" fill="#b3925a"/>' +
           '<circle cx="' + (x + 7) + '" cy="' + (y + 113) + '" r="2.4" fill="#b3925a"/>' +
           '<circle cx="' + (x + 243) + '" cy="' + (y + 113) + '" r="2.4" fill="#b3925a"/>' +
-          '<text x="' + x + '" y="' + (y + 142) + '" fill="#142b4f" font-family="Jost, sans-serif" font-size="11" letter-spacing="3.2">' + t("courtCaps") + " 0" + (i + 1) + "</text>" +
-          '<text x="' + (x + 250) + '" y="' + (y + 142) + '" text-anchor="end" fill="#b3925a" font-family="Oswald, sans-serif" font-weight="500" font-size="13" letter-spacing="0.6">' + t("mapBook") + "</text>" +
+          '<text x="' + x + '" y="' + (y + 142) + '" fill="#0c2340" font-family="Jost, sans-serif" font-size="14">' + t("court") + " " + (i + 1) + "</text>" +
+          '<text x="' + (x + 250) + '" y="' + (y + 142) + '" text-anchor="end" fill="#80622c" font-family="Jost, sans-serif" font-weight="500" font-size="14">' + t("mapBook") + "</text>" +
           "</a>";
       }
       svg += '<rect x="40" y="515" width="520" height="56" fill="none" stroke="#b3925a" stroke-width="1"/>' +
         '<rect x="46" y="521" width="508" height="44" fill="rgba(255,255,255,.55)"/>' +
-        '<text x="300" y="548" text-anchor="middle" fill="#142b4f" font-family="Jost, sans-serif" font-size="11.5" letter-spacing="4">' + t("clubhouse") + "</text>";
+        '<text x="300" y="548" text-anchor="middle" fill="#0c2340" font-family="Jost, sans-serif" font-size="14">' + t("clubhouse") + "</text>";
       map.innerHTML = svg;
     });
   }

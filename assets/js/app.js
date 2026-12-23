@@ -78,6 +78,7 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
     rerenders.forEach(function (fn) { fn(); });
+    document.documentElement.classList.remove("lang-wait");
   }
 
   function setLang(l) {
@@ -109,6 +110,11 @@
   function loadMine() {
     try { return JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch (e) { return []; }
   }
+  function freeCourtsAt(dk, h) {
+    var n = 0;
+    for (var c = 1; c <= CONFIG.courts; c++) if (status(dk, c, h) === "free") n++;
+    return n;
+  }
   function saveMine(list) {
     try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
   }
@@ -122,6 +128,8 @@
      Times are club time (Turkey, UTC+3 all year). */
   var taken = {};                 // "YYYY-MM-DD|court|hour" -> true
   var availability = "idle";      // idle | loading | ok | failed
+  /* the time at the club right now, whatever the visitor's own time zone is */
+  function clubNow() { return new Date(Date.now() + (180 + new Date().getTimezoneOffset()) * 60000); }
   function clubTime(ts) {
     var d = new Date(new Date(ts).getTime() + 3 * 3600e3);
     return { k: d.toISOString().slice(0, 10), m: d.getUTCHours() * 60 + d.getUTCMinutes() };
@@ -138,10 +146,16 @@
       });
     });
   }
+  /* the first time free hours are fetched they stay pale, so nobody picks one that is about to turn "booked" */
+  function setLoading(on) {
+    document.documentElement.classList.toggle("times-loading", on);
+    if (on) setTimeout(function () { setLoading(false); }, 5000);
+  }
   function loadAvailability() {
     if (!CONFIG.supabaseUrl) return Promise.resolve();
+    if (availability === "idle") setLoading(true);
     availability = "loading";
-    return rpc("court_availability", { p_from: dateKey(new Date()), p_days: CONFIG.daysAhead + 1 }).then(function (rows) {
+    return rpc("court_availability", { p_from: dateKey(clubNow()), p_days: CONFIG.daysAhead + 1 }).then(function (rows) {
       var next = {};
       (rows || []).forEach(function (b) {
         var s = clubTime(b.starts_at), e = clubTime(b.ends_at), end = e.k !== s.k ? 1440 : e.m;
@@ -149,15 +163,17 @@
       });
       taken = next;
       availability = "ok";
+      setLoading(false);
       rerenders.forEach(function (fn) { fn(); });
     }, function () {
+      setLoading(false);
       availability = "failed";   // requests are still checked by the club's system when sent
       rerenders.forEach(function (fn) { fn(); });
     });
   }
   function isTaken(dk, court, hour) { return !!taken[dk + "|" + court + "|" + hour]; }
   function isPast(dk, hour) {
-    var now = new Date();
+    var now = clubNow();
     return dk === dateKey(now) && hour <= now.getHours();
   }
   function status(dk, court, hour) {
@@ -187,6 +203,37 @@
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3200);
+  }
+
+  /* ---------- What to correct, written right under the field ---------- */
+  function checkField(input, ok, key) {
+    var box = input.closest(".field, .consent"), id = input.id + "Msg", msg = $("#" + id);
+    box.classList.toggle("err", !ok);
+    if (ok) {
+      if (msg) msg.remove();
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+      return true;
+    }
+    if (!msg) {
+      msg = document.createElement("small");
+      msg.id = id;
+      msg.className = "err-msg";
+      box.appendChild(msg);
+      // the note goes away as soon as the visitor starts correcting the field
+      input.addEventListener("input", function () { checkField(input, true); }, { once: true });
+    }
+    msg.textContent = t(key);
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", id);
+    return false;
+  }
+  function goodPhone(v) { return /^\+?[0-9 ()-]{7,20}$/.test(v.trim()) && v.replace(/\D/g, "").length >= 7; }
+  /* checks are [field, is it fine, message]; true when all are fine, otherwise the first wrong field gets the cursor */
+  function checkForm(checks) {
+    var bad = checks.filter(function (c) { return !checkField(c[0], c[1], c[2]); });
+    if (bad.length) bad[0][0].focus();
+    return !bad.length;
   }
 
   /* ---------- Header & menu ---------- */
@@ -226,32 +273,14 @@
 
   $$(".year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  /* ---------- Stats count up when they come into view ---------- */
-  var counters = $$("[data-count]");
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (counters.length && "IntersectionObserver" in window && !calm) {
-    var countIO = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        countIO.unobserve(e.target);
-        var el = e.target, end = +el.getAttribute("data-count"), t0 = null, dur = 1400;
-        el.textContent = "0";
-        requestAnimationFrame(function step(ts) {
-          if (t0 === null) t0 = ts;
-          var k = Math.min((ts - t0) / dur, 1);
-          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3)));
-          if (k < 1) requestAnimationFrame(step);
-        });
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (el) { countIO.observe(el); });
-  }
 
   /* ---------- Header video (loads only when it can play; poster otherwise) ---------- */
   var heroVideo = $(".hero-video"), videoToggle = $("#videoToggle");
   if (heroVideo) {
-    var saveData = navigator.connection && navigator.connection.saveData;
-    if (calm || saveData) {
+    var net = navigator.connection || {};
+    // data saver or a slow connection: the still picture is shown instead of a 4-5 MB video
+    if (calm || net.saveData || /2g|3g/.test(net.effectiveType || "")) {
       heroVideo.removeAttribute("autoplay");
     } else {
       // Upright screens (phones, iPad portrait) get a full-resolution upright crop;
@@ -307,60 +336,24 @@
     toggleCta();
   }
 
-  /* ---------- Court plan (facilities) ---------- */
-  var map = $("#courtMap");
-  if (map) {
-    rerenders.push(function drawMap() {
-      var svg = "";
-      var L = function (x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'; };
-      for (var i = 0; i < CONFIG.courts; i++) {
-        var x = 40 + (i % 2) * 270, y = 20 + Math.floor(i / 2) * 165;
-        svg += '<a href="booking.html?court=' + (i + 1) + '" class="map-court" aria-label="' + t("court") + " " + (i + 1) + '">' +
-          '<rect class="surface" x="' + x + '" y="' + y + '" width="250" height="120" fill="#b85a35"/>' +
-          '<g stroke="#fbf6ee" stroke-width="1.6" fill="none" opacity=".92">' +
-          '<rect x="' + (x + 30) + '" y="' + (y + 16) + '" width="190" height="88"/>' +
-          L(x + 30, y + 27, x + 220, y + 27) + L(x + 30, y + 93, x + 220, y + 93) +
-          L(x + 73.8, y + 27, x + 73.8, y + 93) + L(x + 176.2, y + 27, x + 176.2, y + 93) +
-          L(x + 73.8, y + 60, x + 176.2, y + 60) +
-          L(x + 30, y + 60, x + 35, y + 60) + L(x + 215, y + 60, x + 220, y + 60) +
-          "</g>" +
-          '<line x1="' + (x + 125) + '" y1="' + (y + 8) + '" x2="' + (x + 125) + '" y2="' + (y + 112) + '" stroke="#0c2340" stroke-width="2.4"/>' +
-          '<circle cx="' + (x + 7) + '" cy="' + (y + 7) + '" r="2.4" fill="#b3925a"/>' +
-          '<circle cx="' + (x + 243) + '" cy="' + (y + 7) + '" r="2.4" fill="#b3925a"/>' +
-          '<circle cx="' + (x + 7) + '" cy="' + (y + 113) + '" r="2.4" fill="#b3925a"/>' +
-          '<circle cx="' + (x + 243) + '" cy="' + (y + 113) + '" r="2.4" fill="#b3925a"/>' +
-          '<text x="' + x + '" y="' + (y + 142) + '" fill="#0c2340" font-family="Jost, sans-serif" font-size="14">' + t("court") + " " + (i + 1) + "</text>" +
-          '<text x="' + (x + 250) + '" y="' + (y + 142) + '" text-anchor="end" fill="#80622c" font-family="Jost, sans-serif" font-weight="500" font-size="14">' + t("mapBook") + "</text>" +
-          "</a>";
-      }
-      svg += '<rect x="40" y="515" width="520" height="56" fill="none" stroke="#b3925a" stroke-width="1"/>' +
-        '<rect x="46" y="521" width="508" height="44" fill="rgba(255,255,255,.55)"/>' +
-        '<text x="300" y="548" text-anchor="middle" fill="#0c2340" font-family="Jost, sans-serif" font-size="14">' + t("clubhouse") + "</text>";
-      map.innerHTML = svg;
-    });
-  }
-
   /* ---------- "Open slots today" teaser ---------- */
   var todayRows = $("#todayRows");
   if (todayRows) {
     rerenders.push(function drawToday() {
-      var now = new Date();
+      var now = clubNow();
       var isTmrw = now.getHours() >= CONFIG.closeHour - 1;
       var day = isTmrw ? addDays(now, 1) : now;
       var dk = dateKey(day);
       $("#todayTitle").textContent = isTmrw ? t("openTomorrow") : t("openToday");
       $("#todayLabel").textContent = (isTmrw ? t("tomorrow") : t("today")) + " · " + fmtDay(day, { weekday: "short", day: "numeric", month: "short" });
-      var html = "";
-      for (var c = 1; c <= CONFIG.courts; c++) {
-        var free = [];
-        for (var h = CONFIG.openHour; h < CONFIG.closeHour && free.length < 4; h++) {
-          if (status(dk, c, h) === "free") free.push(h);
-        }
-        html += '<div class="today-row"><b>' + t("court") + " " + c + '</b><div class="today-slots">' +
-          (free.length ? free.map(function (h) {
-            return '<a href="booking.html?date=' + dk + "&court=" + c + "&hour=" + h + '">' + hh(h) + "</a>";
-          }).join("") : "<em>" + t("fullyBooked") + "</em>") +
-          "</div></div>";
+      // the next hours of the day, each with the number of courts still free
+      var html = "", shown = 0;
+      for (var h = CONFIG.openHour; h < CONFIG.closeHour && shown < 12; h++) {
+        if (isPast(dk, h)) continue;
+        var n = freeCourtsAt(dk, h);
+        shown++;
+        html += n ? '<a href="booking.html?date=' + dk + "&hour=" + h + '"><b>' + hh(h) + "</b><small>" + t("courtsFree", n) + "</small></a>"
+          : '<span class="full"><b>' + hh(h) + "</b><small>" + t("taken") + "</small></span>";
       }
       todayRows.innerHTML = html;
     });
@@ -386,18 +379,72 @@
     });
   }
 
+  /* ---------- "Request the price": opens WhatsApp with the programme's name already written ---------- */
+  var asks = $$("[data-ask]");
+  if (asks.length) {
+    rerenders.push(function () {
+      asks.forEach(function (a) {
+        var title = $('[data-i18n="' + a.getAttribute("data-ask") + '"]').textContent.trim();
+        a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t("askPrice", title));
+        a.setAttribute("aria-label", $("span", a).textContent.trim() + ": " + title);
+      });
+    });
+  }
+
+  /* while a window is open the page behind it can't be reached with the keyboard */
+  function holdPage(win, on) {
+    [].forEach.call(document.body.children, function (el) {
+      if (el !== win && el.id !== "toast" && el.tagName !== "SCRIPT") el.inert = on;
+    });
+  }
+
+  /* ---------- Coach details open when a portrait is tapped ---------- */
+  var coachModal = $("#coachModal");
+  if (coachModal) {
+    var coachFocus = null;
+    var closeCoach = function () {
+      if (!coachModal.classList.contains("open")) return;
+      coachModal.classList.remove("open");
+      holdPage(coachModal, false);
+      document.body.style.overflow = "";
+      if (coachFocus) coachFocus.focus();
+    };
+    $$(".coach-open").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var tile = b.closest(".coach-tile"), img = $("img", tile).cloneNode();
+        img.sizes = "(max-width: 620px) 92vw, 320px";
+        $("#coachPhoto").innerHTML = "";
+        $("#coachPhoto").appendChild(img);
+        $("#coachRole").textContent = $(".role", tile).textContent;
+        $("#coachName").textContent = b.textContent;
+        $("#coachMore").innerHTML = $(".coach-more", tile).innerHTML;
+        var book = $("#coachBook"), link = tile.getAttribute("data-book");
+        book.hidden = !link;   // the fitness coach is not in the lesson form
+        if (link) book.href = link;
+        coachFocus = b;
+        coachModal.classList.add("open");
+        holdPage(coachModal, true);
+        $(".coach-card").scrollTop = 0;
+        document.body.style.overflow = "hidden";
+        $("#coachClose").focus();
+      });
+    });
+    $("#coachClose").addEventListener("click", closeCoach);
+    coachModal.addEventListener("click", function (e) { if (e.target === coachModal) closeCoach(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCoach(); });
+  }
+
   /* ---------- Enquiry form → WhatsApp ---------- */
   var enq = $("#enquiry");
   if (enq) {
     var WA_NUMBER = CONFIG.whatsapp;
-    var enqForm = $("#enqForm"), enqDone = $("#enqDone"), enqLastFocus = null, enqPrice = false;
+    var enqForm = $("#enqForm"), enqDone = $("#enqDone"), enqLastFocus = null;
     var ageField = $("#eAgeField");
     var syncAge = function () {
       var c = $('input[name="eFor"]:checked');
       ageField.hidden = !c || c.value !== "child";
     };
-    var openEnq = function (interest, askPrice) {
-      enqPrice = !!askPrice;   // opened from "Request the price": the message asks for it
+    var openEnq = function (interest) {
       enqLastFocus = document.activeElement;
       enqForm.hidden = false; enqDone.hidden = true;
       $(".enquiry-card").scrollTop = 0;
@@ -405,16 +452,18 @@
       if (interest === "junior") $('input[name="eFor"][value="child"]').checked = true;
       syncAge();
       enq.classList.add("open");
+      holdPage(enq, true);
       document.body.style.overflow = "hidden";
       setTimeout(function () { $("#eInterest").focus(); }, 60);
     };
     var closeEnq = function () {
       enq.classList.remove("open");
+      holdPage(enq, false);
       document.body.style.overflow = "";
       if (enqLastFocus && enqLastFocus.focus) enqLastFocus.focus();
     };
     $$("[data-enquire]").forEach(function (b) {
-      b.addEventListener("click", function (e) { e.preventDefault(); openEnq(b.getAttribute("data-enquire"), b.hasAttribute("data-ask-price")); });
+      b.addEventListener("click", function (e) { e.preventDefault(); openEnq(b.getAttribute("data-enquire")); });
     });
     $("#enqClose").addEventListener("click", closeEnq);
     $("#enqDoneClose").addEventListener("click", closeEnq);
@@ -436,22 +485,18 @@
     enqForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = $("#eName"), phone = $("#ePhone"), consent = $("#eConsent");
-      var ok = true;
-      [name, phone].forEach(function (f) { f.parentNode.classList.remove("err"); });
-      $("#eConsentWrap").classList.remove("err");
-      if (name.value.trim().length < 2) { name.parentNode.classList.add("err"); ok = false; }
-      if (phone.value.replace(/\D/g, "").length < 7) { phone.parentNode.classList.add("err"); ok = false; }
-      if (!consent.checked) { $("#eConsentWrap").classList.add("err"); ok = false; }
-      if (!ok) { toast(t("checkFields")); return; }
+      if (!checkForm([
+        [name, name.value.trim().length > 1, "errName"],
+        [phone, goodPhone(phone.value), "errPhone"],
+        [consent, consent.checked, "errConsent"]
+      ])) return;
 
       var sel = $("#eInterest");
       var who = $('input[name="eFor"]:checked'), level = $('input[name="eLevel"]:checked');
-      var times = $$('input[name="eWhen"]:checked').map(chipText);
-      var lines = [t(enqPrice ? "enqPriceHello" : "enqHello"), ""];
+      var lines = [t("enqHello"), ""];
       lines.push(labelOf("eInterest") + ": " + sel.options[sel.selectedIndex].text.trim());
       lines.push(legendOf("eFor") + ": " + chipText(who) + (who.value === "child" && $("#eAge").value ? " (" + labelOf("eAge") + ": " + $("#eAge").value + ")" : ""));
       lines.push(legendOf("eLevel") + ": " + chipText(level));
-      if (times.length) lines.push(legendOf("eWhen") + ": " + times.join(", "));
       lines.push(labelOf("eName") + ": " + name.value.trim());
       lines.push(labelOf("ePhone") + ": " + phone.value.trim());
       if ($("#eMsg").value.trim()) lines.push("", $("#eMsg").value.trim());
@@ -473,12 +518,12 @@
   if (grid) initBooking();
 
   function initBooking() {
-    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var today = clubNow(); today.setHours(0, 0, 0, 0);
     var days = [];
     for (var di = 0; di < CONFIG.daysAhead; di++) days.push(addDays(today, di));
     // after the last slot has started, open on tomorrow
-    var dayIdx = new Date().getHours() >= CONFIG.closeHour - 1 ? 1 : 0;
-    var selected = {}; // "date|court|hour" -> {date, court, hour}
+    var dayIdx = clubNow().getHours() >= CONFIG.closeHour - 1 ? 1 : 0;
+    var selected = {}; // "date|court|hour" -> {date, court, hour, auto}; auto = the court was chosen for the visitor
 
     var params = new URLSearchParams(location.search);
     var pDate = params.get("date"), pCourt = +params.get("court"), pHour = +params.get("hour");
@@ -492,9 +537,33 @@
     function slotLabel(h) { return bookType === "trial" ? t("freeLabel") : bookType === "lesson" ? t("slotOpen") : money(CONFIG.courtPrice); }
     function totalLabel(items) { return bookType === "trial" ? t("freeLabel") : bookType === "lesson" ? "" : money(courtTotal(items)); }
     function itemTitle(s) {
-      var head = bookType === "lesson" ? t("lessonShort") + " · " : bookType === "trial" ? t("trialShort") + " · " : "";
-      return head + t("court") + " " + s.court + " · " + hh(s.hour) + "–" + hh(s.hour + 1);
+      var head = bookType === "lesson" ? t("lessonShort") : bookType === "trial" ? t("trialShort") : t("court") + " " + s.court;
+      return head + " · " + hh(s.hour) + "–" + hh(s.hour + 1);
     }
+    function slotKey(s) { return s.date + "|" + s.court + "|" + s.hour; }
+    /* a free court at this hour, the neighbouring hour's court if possible */
+    function pickCourt(dk, h) {
+      var near = selArray().filter(function (s) { return s.date === dk && Math.abs(s.hour - h) === 1 && status(dk, s.court, h) === "free"; })[0];
+      if (near) return near.court;
+      for (var c = 1; c <= CONFIG.courts; c++) if (status(dk, c, h) === "free" && !selected[dk + "|" + c + "|" + h]) return c;
+      return 0;
+    }
+    function selectedAt(dk, h) { return selArray().filter(function (s) { return s.date === dk && s.hour === h; })[0]; }
+    /* someone else took a chosen time: move to another free court, or drop it if a specific court was chosen */
+    function checkSelected() {
+      if (confirmBtn.classList.contains("busy")) return;   // a request is being sent right now
+      var lost = false;
+      selArray().forEach(function (s) {
+        if (status(s.date, s.court, s.hour) === "free") return;
+        delete selected[slotKey(s)];
+        var c = s.auto ? pickCourt(s.date, s.hour) : 0;
+        if (c) { s.court = c; selected[slotKey(s)] = s; } else lost = true;
+      });
+      if (lost) toast(t("slotGone"));
+    }
+    /* links like booking.html?type=lesson&coach=Musa Yüce choose the coach in the form */
+    [].forEach.call($("#fCoach").options, function (o) { if (o.value === params.get("coach")) o.selected = true; });
+    $("#fCoach").addEventListener("change", renderType);
     function renderType() {
       if (bookingSection) bookingSection.setAttribute("data-type", bookType);
       if (typeTabs) $$("button", typeTabs).forEach(function (b) {
@@ -502,9 +571,11 @@
         b.classList.toggle("on", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      var note = $("#typeNote");
-      if (note) note.textContent = bookType === "lesson" ? t("typeNoteLesson")
-        : bookType === "trial" ? t("typeNoteTrial") : t("typeNoteCourt");
+      var page = t("page")[bookType];
+      $("#bkCrumb").textContent = $("#bkTitle").textContent = page.title;
+      var coach = $("#fCoach");
+      $("#bkLead").textContent = (bookType === "lesson" && coach.selectedIndex > 0 ? t("withCoach", coach.value) + " " : "") + page.lead;
+      document.title = page.title + " — Nashira Spor Kulübü, " + t("city");
     }
 
     var strip = $("#dateStrip");
@@ -515,7 +586,10 @@
           "<small>" + label + "</small><strong>" + d.getDate() + "</strong><span>" + fmtDay(d, { month: "short" }) + "</span></button>";
       }).join("");
       var on = $(".date-chip.on", strip);
-      if (on) strip.scrollLeft = on.offsetLeft - strip.offsetLeft - 40;
+      if (!on) return;
+      // move the row only when the chosen day is out of sight, and never stop half-way through a day
+      var left = on.offsetLeft - strip.offsetLeft - 2, view = strip.clientWidth;
+      if (left < strip.scrollLeft - 4 || left + on.offsetWidth > strip.scrollLeft + view) strip.scrollLeft = left;
     }
     strip.addEventListener("click", function (e) {
       var b = e.target.closest(".date-chip");
@@ -523,8 +597,8 @@
       dayIdx = +b.getAttribute("data-i");
       renderDates(); renderGrid();
     });
-    $("#datePrev").addEventListener("click", function () { strip.scrollLeft -= 240; });
-    $("#dateNext").addEventListener("click", function () { strip.scrollLeft += 240; });
+    $("#datePrev").addEventListener("click", function () { strip.scrollLeft -= strip.clientWidth; });
+    $("#dateNext").addEventListener("click", function () { strip.scrollLeft += strip.clientWidth; });
 
     var moon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
 
@@ -532,38 +606,59 @@
       var dk = dateKey(days[dayIdx]);
       var html = '<div class="gh">' + t("time") + "</div>";
       for (var c = 1; c <= CONFIG.courts; c++) html += '<div class="gh">' + t("court") + "<b>" + c + "</b></div>";
-      var freeCount = 0, total = 0;
       for (var h = CONFIG.openHour; h < CONFIG.closeHour; h++) {
         html += '<div class="gt">' + (h >= CONFIG.litFrom ? moon : "") + hh(h) + "</div>";
         for (var c2 = 1; c2 <= CONFIG.courts; c2++) {
           var st = status(dk, c2, h), key = dk + "|" + c2 + "|" + h;
           var isSel = !!selected[key];
-          total++;
-          if (st === "free") freeCount++;
           var label = t("court") + " " + c2 + ", " + hh(h) + " – " +
             (st === "free" ? t("available") + (bookType === "lesson" ? "" : ", " + slotLabel(h)) : st === "mine" ? t("yourBooking") : t("unavailable"));
           html += '<button class="slot ' + st + (isSel ? " sel" : "") + '" data-c="' + c2 + '" data-h="' + h + '"' +
             (st !== "free" ? " disabled" : "") + ' aria-pressed="' + isSel + '" aria-label="' + label + '">' +
-            (st === "free" ? '<span class="p">' + (isSel ? "✓ " : "") + slotLabel(h) + "</span>" : st === "mine" ? t("yours") : "") +
+            (st === "free" ? '<span class="p" aria-hidden="true">' + (isSel ? "✓" : "+") + "</span>" : st === "mine" ? t("yours") : "") +   // one price for every hour: it is written under the table
             "</button>";
         }
       }
       grid.innerHTML = html;
       $("#dayTitle").textContent = fmtDay(days[dayIdx], { weekday: "long", day: "numeric", month: "long" });
-      $("#freeCount").textContent = t("freeCount", freeCount, total);
       renderList(dk);
+      renderHours(dk);
     }
+
+    /* lessons and trials: the day's hours in three groups */
+    var hourGrid = $("#hourGrid");
+    var PARTS = [["morning", 0, 12], ["afternoon", 12, 17], ["evening", 17, 24]];
+    function renderHours(dk) {
+      hourGrid.innerHTML = PARTS.map(function (p) {
+        var html = "";
+        for (var h = Math.max(p[1], CONFIG.openHour); h < Math.min(p[2], CONFIG.closeHour); h++) {
+          if (isPast(dk, h)) continue;
+          var asked = mine.some(function (b) { return b.date === dk && b.hour === h; });
+          var st = asked ? "mine" : freeCourtsAt(dk, h) ? "free" : "booked", isSel = !!selectedAt(dk, h);
+          html += '<button type="button" class="hour ' + st + (isSel ? " sel" : "") + '" data-h="' + h + '"' + (st !== "free" ? " disabled" : "") +
+            ' aria-pressed="' + isSel + '">' + hh(h) + (st === "free" ? "" : "<small>" + t(asked ? "yours" : "taken") + "</small>") + "</button>";
+        }
+        return html ? "<h4>" + t(p[0]) + '</h4><div class="hours">' + html + "</div>" : "";
+      }).join("");
+    }
+    hourGrid.addEventListener("click", function (e) {
+      var b = e.target.closest(".hour.free");
+      if (!b) return;
+      var h = +b.getAttribute("data-h"), dk = dateKey(days[dayIdx]), was = selectedAt(dk, h);
+      if (was) delete selected[slotKey(was)];
+      else {
+        if (bookType === "trial") selected = {};
+        var s = { date: dk, court: pickCourt(dk, h), hour: h, auto: true };
+        if (s.court) selected[slotKey(s)] = s;
+      }
+      renderGrid(); renderSummary();
+    });
 
     /* phones: "by time" (pick an hour, see free courts) or "by court" (pick a court, see its hours) */
     var courtTabs = $("#courtTabs"), slotList = $("#slotList"), viewToggle = $("#viewToggle");
     var listCourt = pCourt >= 1 && pCourt <= CONFIG.courts ? pCourt : 1;
     var listMode = pCourt ? "court" : "time";
     var listHour = pHour >= CONFIG.openHour && pHour < CONFIG.closeHour ? pHour : null;
-    function freeCourtsAt(dk, h) {
-      var n = 0;
-      for (var c = 1; c <= CONFIG.courts; c++) if (status(dk, c, h) === "free") n++;
-      return n;
-    }
     function renderList(dk) {
       if (!slotList) return;
       if (viewToggle) $$("button", viewToggle).forEach(function (b) {
@@ -586,7 +681,7 @@
         html += '<button class="slot ' + st + (isSel ? " sel" : "") + '" data-c="' + listCourt + '" data-h="' + h2 + '"' +
           (st !== "free" ? " disabled" : "") + ' aria-pressed="' + isSel + '">' +
           "<b>" + (h2 >= CONFIG.litFrom ? moon : "") + hh(h2) + "</b>" +
-          '<span class="p">' + (st === "free" ? (isSel ? "✓ " : "") + slotLabel(h2) : st === "mine" ? t("yours") : t("taken")) + "</span></button>";
+          (st === "free" ? (isSel ? '<span class="p">✓</span>' : "") : '<span class="p">' + t(st === "mine" ? "yours" : "taken") + "</span>") + "</button>";
       }
       slotList.innerHTML = html;
     }
@@ -610,7 +705,7 @@
         html += '<button class="slot ' + st + (isSel ? " sel" : "") + '" data-c="' + c + '" data-h="' + listHour + '"' +
           (st !== "free" ? " disabled" : "") + ' aria-pressed="' + isSel + '">' +
           "<b>" + t("court") + " " + c + "</b>" +
-          '<span class="p">' + (st === "free" ? (isSel ? "✓ " : "") + slotLabel(listHour) : st === "mine" ? t("yours") : t("taken")) + "</span></button>";
+          (st === "free" ? (isSel ? '<span class="p">✓</span>' : "") : '<span class="p">' + t(st === "mine" ? "yours" : "taken") + "</span>") + "</button>";
       }
       slotList.innerHTML = html;
     }
@@ -652,12 +747,17 @@
         var b = e.target.closest("[data-type]");
         if (!b || b.getAttribute("data-type") === bookType) return;
         bookType = b.getAttribute("data-type");
-        if (bookType === "trial") {
-          var keep = selArray()[0];
+        // lessons and trials need one court per hour, a trial is a single hour
+        if (bookType !== "court") {
+          var had = selArray();
           selected = {};
-          if (keep) selected[keep.date + "|" + keep.court + "|" + keep.hour] = keep;
-          $$("#extras input").forEach(function (i) { i.checked = false; });
+          had.forEach(function (s) {
+            if (selectedAt(s.date, s.hour) || (bookType === "trial" && selArray().length)) return;
+            s.auto = true;
+            selected[slotKey(s)] = s;
+          });
         }
+        if (bookType === "trial") $$("#extras input").forEach(function (i) { i.checked = false; });
         if (history.replaceState) {
           var u = new URL(location.href);
           if (bookType === "court") u.searchParams.delete("type"); else u.searchParams.set("type", bookType);
@@ -668,10 +768,14 @@
     }
 
     /* summary */
-    var selList = $("#selList"), selEmpty = $("#selEmpty"), totalEl = $("#total"), confirmBtn = $("#confirmBtn");
+    var selList = $("#selList"), totalEl = $("#total"), confirmBtn = $("#confirmBtn");
 
     /* sticky "n hours · ₺total · Continue" bar while the summary is off screen (phones/tablets) */
     var bookBar = $("#bookBar"), summaryEl = $(".summary"), summaryInView = false;
+    function isSummaryInView() {
+      var r = summaryEl.getBoundingClientRect();
+      return r.height > 0 && r.top < window.innerHeight * 0.6 && r.bottom > 140;
+    }
     function updateBar() {
       var show = !!Object.keys(selected).length && !summaryInView;
       bookBar.classList.toggle("show", show);
@@ -679,8 +783,7 @@
     }
     if (bookBar && summaryEl) {
       var checkSummary = function () {
-        var r = summaryEl.getBoundingClientRect();
-        var inView = r.top < window.innerHeight * 0.6 && r.bottom > 140;
+        var inView = isSummaryInView();
         if (inView !== summaryInView) { summaryInView = inView; updateBar(); }
       };
       window.addEventListener("scroll", checkSummary, { passive: true });
@@ -700,22 +803,22 @@
     }
     function renderSummary() {
       var items = selArray();
-      selEmpty.style.display = items.length ? "none" : "block";
+      bookingSection.classList.toggle("has-sel", !!items.length);   // the form appears once a time is picked
       selList.innerHTML = items.map(function (s) {
         return "<li><div><b>" + itemTitle(s) + "</b><small>" +
           fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + (s.hour >= CONFIG.litFrom ? " · " + t("floodlit") : "") +
-          "</small></div><span>" + (bookType === "lesson" ? "" : slotLabel(s.hour)) + '</span><button class="rm" data-k="' + s.date + "|" + s.court + "|" + s.hour +
+          "</small></div><span>" + (bookType === "lesson" ? "" : slotLabel(s.hour)) + '</span><button class="rm" data-k="' + slotKey(s) +
           '" aria-label="' + t("remove") + '">×</button></li>';
       }).join("");
       totalEl.textContent = totalLabel(items);
       if (bookBar) {
         $("#bbCount").textContent = bookType === "trial" ? t("trialShort") : t("barCount", items.length);
         $("#bbTotal").textContent = totalLabel(items);
+        summaryInView = isSummaryInView();
         updateBar();
       }
       confirmBtn.disabled = !items.length;
-      confirmBtn.textContent = !items.length ? t("selectSlot")
-        : bookType === "lesson" ? t("lessonN", items.length)
+      confirmBtn.textContent = bookType === "lesson" ? t("lessonN", items.length)
         : bookType === "trial" ? t("trialBtn") : t("confirmN", items.length);
     }
     selList.addEventListener("click", function (e) {
@@ -727,17 +830,18 @@
     $$("#extras input").forEach(function (i) { i.addEventListener("change", renderSummary); });
 
     /* submit */
+    var resent = false;   // true while a request is on its second and last automatic try
     $("#bookForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var items = selArray();
       if (!items.length) return;
       var name = $("#fName"), phone = $("#fPhone"), email = $("#fEmail");
-      var ok = true;
-      [name, phone, email].forEach(function (f) { f.parentNode.classList.remove("err"); });
-      if (name.value.trim().length < 2) { name.parentNode.classList.add("err"); ok = false; }
-      if (phone.value.replace(/\D/g, "").length < 7) { phone.parentNode.classList.add("err"); ok = false; }
-      if (email.value.trim() && !/^\S+@\S+\.\S+$/.test(email.value.trim())) { email.parentNode.classList.add("err"); ok = false; }
-      if (!ok) { toast(t("checkFields")); return; }
+      var mail = bookType === "trial" ? "" : email.value.trim();   // the trial form has no email field
+      if (!checkForm([
+        [name, name.value.trim().length > 1, "errName"],
+        [phone, goodPhone(phone.value), "errPhone"],
+        [email, !mail || /^\S+@\S+\.\S+$/.test(mail), "errEmail"]
+      ])) return;
 
       var totalSum = courtTotal(items);
       var form = this, submitBtn = $('button[type="submit"]', form);
@@ -760,7 +864,7 @@
         details.push(labelText("fPlayers") + ": " + optText("fPlayers"));
       }
       if (extras.length && bookType !== "trial") details.push(t("extras") + ": " + extras.join(", "));
-      if (email.value.trim()) details.push(labelText("fEmail") + ": " + email.value.trim());
+      if (mail) details.push(labelText("fEmail") + ": " + mail);
       var extraSum = bookType === "trial" ? 0 : ($("#xRackets").checked ? CONFIG.rackets : 0) + ($("#xBalls").checked ? CONFIG.balls : 0);
 
       // neighbouring hours on the same court become one booking (17:00 + 18:00 = 17:00–19:00)
@@ -791,17 +895,18 @@
       }
 
       function showDone(refs, savedOk) {
-        var waUrl = whatsappText(refs);
-        $("#mRetry").href = waUrl;
+        $("#mRetry").href = whatsappText(refs);
         $("#mText").textContent = savedOk ? t("requestSaved") : t("requestNotSaved");
+        firstName = name.value.trim().split(" ")[0];
+        setSent(false);
         mine = mine.concat(items.map(function (s) { return { ref: refs || "", date: s.date, court: s.court, hour: s.hour }; }));
         saveMine(mine); // kept in memory for this visit even if storage is blocked
         $("#mRef").textContent = refs || "";
         $("#mRef").style.display = refs ? "" : "none";
-        $("#mTitle").textContent = t("mTitle", name.value.trim().split(" ")[0]);
+        $("#mTitle").textContent = t("mTitle", firstName);
         $("#mList").innerHTML = items.map(function (s) {
           return "<li><span>" + fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + " · " + hh(s.hour) +
-            "</span><span>" + (bookType === "lesson" ? t("lessonShort") + " · " : bookType === "trial" ? t("trialShort") + " · " : "") + t("court") + " " + s.court + "</span></li>";
+            "</span><span>" + (bookType === "lesson" ? t("lessonShort") : bookType === "trial" ? t("trialShort") : t("court") + " " + s.court) + "</span></li>";
         }).join("") + (bookType === "court" ? "<li><span><b>" + t("totalPay") + "</b></span><span><b>" + money(totalSum) + "</b></span></li>" : "");
         openModal();
         selected = {};
@@ -812,6 +917,7 @@
 
       /* 1. save the request in the club's system (the time is held at once)
          2. the visitor sends it on WhatsApp from the confirmation window; the club confirms there */
+      var again = false;
       submitBtn.disabled = true;
       submitBtn.classList.add("busy");
       rpc("request_booking", {
@@ -823,31 +929,51 @@
         loadAvailability();
       }, function (err) {
         var code = String((err && err.code) || "");
+        if (/no_overlap/.test(code) && !resent && items.every(function (s) { return s.auto; })) {
+          again = true;   // the court was our choice: take another free one and send once more
+          return loadAvailability();
+        }
         if (/no_overlap|past_booking/.test(code)) { toast(t("slotGone")); loadAvailability(); }
         else if (/too_many/.test(code)) toast(t("tooMany"));
-        else if (/bad_phone/.test(code)) { phone.parentNode.classList.add("err"); toast(t("checkFields")); }
-        else if (/bad_name/.test(code)) { name.parentNode.classList.add("err"); toast(t("checkFields")); }
+        else if (/bad_phone/.test(code)) checkForm([[phone, false, "errPhone"]]);
+        else if (/bad_name/.test(code)) checkForm([[name, false, "errName"]]);
         else showDone("", false);   // the system could not be reached: the WhatsApp message alone still works
       }).then(function () {
         submitBtn.classList.remove("busy");
+        resent = again;
+        if (again) checkSelected();
+        renderGrid();
         renderSummary();   // re-enables the button only if something is still selected
+        if (again && selArray().length === items.length) form.requestSubmit();
       });
     });
 
-    var modal = $("#modal");
-    function openModal() { modal.classList.add("open"); $("#mRetry").focus(); }
-    function closeModal() { modal.classList.remove("open"); }
+    var modal = $("#modal"), firstName = "";
+    /* before WhatsApp is opened the main button is "Send"; when the visitor comes back it is "Done" */
+    function setSent(sent) {
+      var wa = $("#mRetry"), done = $("#mClose");
+      wa.textContent = t(sent ? "waAgain" : "waSend");
+      wa.className = "btn " + (sent ? "btn-line" : "btn-gold");
+      done.textContent = t(sent ? "done" : "close");
+      done.className = "btn " + (sent ? "btn-navy" : "btn-line");
+      if (!sent) return;
+      $("#mTitle").textContent = t("mSent", firstName);
+      $("#mText").textContent = t("mSentText");
+    }
+    $("#mRetry").addEventListener("click", function () { setTimeout(function () { setSent(true); }, 700); });
+    function openModal() { modal.classList.add("open"); holdPage(modal, true); $("#mRetry").focus(); }
+    function closeModal() { modal.classList.remove("open"); holdPage(modal, false); }
     $("#mClose").addEventListener("click", closeModal);
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
-    /* preselect from links like booking.html?date=…&court=3&hour=18 */
-    if (pCourt && pHour && pDate) {
-      var dk0 = dateKey(days[dayIdx]);
-      if (status(dk0, pCourt, pHour) === "free") selected[dk0 + "|" + pCourt + "|" + pHour] = { date: dk0, court: pCourt, hour: pHour };
+    /* preselect from links like booking.html?date=…&hour=18 (any free court) or …&court=3&hour=18 */
+    if (pHour && pDate) {
+      var dk0 = dateKey(days[dayIdx]), c0 = pCourt || pickCourt(dk0, pHour);
+      if (c0 && status(dk0, c0, pHour) === "free") selected[dk0 + "|" + c0 + "|" + pHour] = { date: dk0, court: c0, hour: pHour, auto: !pCourt };
     }
 
-    rerenders.push(function () { renderType(); renderDates(); renderGrid(); renderSummary(); });
+    rerenders.push(function () { checkSelected(); renderType(); renderDates(); renderGrid(); renderSummary(); });
 
     if (pCourt) {
       setTimeout(function () {

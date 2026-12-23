@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Shown for any wrong address. It can appear in any folder, so links start from the site's own root. -->
+  <script>document.write('<base href="' + (location.pathname.indexOf("/nashira-website/") === 0 ? "/nashira-website/" : "/") + '">');</script>
+  <script>
+    document.documentElement.classList.add("js");
+    /* Turkish and Russian visitors: keep the English text hidden for the moment it takes to translate the page */
+    (function (d) {
+      var q = /[?&]lang=(en|tr|ru)\b/.exec(location.search), l = q && q[1];
+      try { l = l || localStorage.getItem("nashira-lang"); } catch (e) {}
+      l = l || (navigator.language || "en").slice(0, 2).toLowerCase();
+      if (l !== "tr" && l !== "ru") return;
+      d.classList.add("lang-wait");
+      setTimeout(function () { d.classList.remove("lang-wait"); }, 3000);
+    })(document.documentElement);
+  </script>
+  <title data-i18n="meta.lost">Page not found — Nashira Spor Kulübü</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c2340">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/sport.css?v=46">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+</head>
+<body class="lost-page">
+<main>
+  <img src="assets/img/icon.svg" alt="Nashira Spor Kulübü" width="84" height="84">
+  <h1 data-i18n="lost.title">That ball was out.</h1>
+  <p data-i18n="lost.lead">The page you were looking for isn't here. You can carry on from here instead.</p>
+  <div class="lost-actions">
+    <a href="./" class="btn btn-gold" data-i18n="lost.home">Back to the home page</a>
+    <a href="booking.html" class="btn btn-ghost" data-i18n="cta.book">Book a court</a>
+  </div>
+</main>
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-setlang="en" lang="en" aria-label="English">EN</button>
+  <button type="button" data-setlang="tr" lang="tr" aria-label="Türkçe">TR</button>
+  <button type="button" data-setlang="ru" lang="ru" aria-label="Русский">RU</button>
+</div>
+<script src="assets/js/i18n.js?v=23"></script>
+<script src="assets/js/app.js?v=16"></script>
+</body>
+</html>

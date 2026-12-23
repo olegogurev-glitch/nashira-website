@@ -3,7 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    document.documentElement.classList.add("js");
+    /* Turkish and Russian visitors: keep the English text hidden for the moment it takes to translate the page */
+    (function (d) {
+      var q = /[?&]lang=(en|tr|ru)\b/.exec(location.search), l = q && q[1];
+      try { l = l || localStorage.getItem("nashira-lang"); } catch (e) {}
+      l = l || (navigator.language || "en").slice(0, 2).toLowerCase();
+      if (l !== "tr" && l !== "ru") return;
+      d.classList.add("lang-wait");
+      setTimeout(function () { d.classList.remove("lang-wait"); }, 3000);
+    })(document.documentElement);
+  </script>
   <title data-i18n="meta.privacy">Privacy Notice — Nashira Spor Kulübü</title>
   <meta name="description" data-i18n-content="meta.privacyDesc" content="How Nashira Spor Kulübü processes the personal data you send through court bookings and enquiries (KVKK notice).">
   <meta name="robots" content="index, follow">
@@ -16,10 +27,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <link rel="stylesheet" href="assets/css/sport.css?v=33">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230e2442'/%3E%3Cpolygon fill='none' stroke='%23b3925a' stroke-width='6' points='50.0,11.0 61.4,22.4 77.6,22.4 77.6,38.6 89.0,50.0 77.6,61.4 77.6,77.6 61.4,77.6 50.0,89.0 38.6,77.6 22.4,77.6 22.4,61.4 11.0,50.0 22.4,38.6 22.4,22.4 38.6,22.4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/sport.css?v=46">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 </head>
 <body>
+<a href="#main" class="skip" data-i18n="skip">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="emblem" viewBox="0 0 100 100">
@@ -47,8 +61,7 @@
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="index.html#academy" data-i18n="nav.academy">Academy</a>
-      <a href="index.html#programs" data-i18n="nav.programs">Programmes</a>
-      <a href="index.html#pricing" data-i18n="nav.prices">Prices</a>
+      <a href="index.html#programs" data-i18n="nav.programs">Programmes &amp; prices</a>
       <a href="index.html#facilities" data-i18n="nav.facilities">Facilities</a>
       <a href="index.html#team" data-i18n="nav.team">Team</a>
       <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
@@ -57,6 +70,7 @@
         <button type="button" data-setlang="tr" lang="tr" aria-label="Türkçe">TR</button>
         <button type="button" data-setlang="ru" lang="ru" aria-label="Русский">RU</button>
       </div>
+      <a href="booking.html?type=trial" class="btn btn-gold nav-trial" data-i18n="hero.trial">Free trial lesson</a>
       <a href="booking.html" class="btn btn-gold" data-i18n="nav.book">Book a court</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
@@ -65,7 +79,7 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="page-hero legal-hero">
     <div class="hero-pattern" aria-hidden="true"></div>
     <div class="wrap">
@@ -83,7 +97,7 @@
         <p class="legal-lead">6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, web sitemiz üzerinden kort rezervasyonu, ders talebi veya başvuru gönderdiğinizde kişisel verilerinizin nasıl işlendiğini aşağıda açıklıyoruz.</p>
 
         <h2>1. Veri sorumlusu</h2>
-        <p>Nashira Spor Kulübü [tüzel kişi unvanı]<br>Meltem, 100. Yıl Blv. No: 12, 07030 Muratpaşa / Antalya<br>Telefon / WhatsApp: <a href="tel:+905072412021">+90 507 241 20 21</a><br>E-posta: [kulüp e-posta adresi]</p>
+        <p>Nashira Spor Kulübü [tüzel kişi unvanı]<br>Meltem, 100. Yıl Blv. No: 12, 07030 Muratpaşa / Antalya<br>Telefon / WhatsApp: <a href="tel:+905072412021" class="nowrap">+90 507 241 20 21</a><br>E-posta: [kulüp e-posta adresi]</p>
 
         <h2>2. İşlenen kişisel veriler</h2>
         <ul>
@@ -127,7 +141,7 @@
         <p class="legal-lead">Under Turkey's Personal Data Protection Law No. 6698 (“KVKK”), this notice explains how we process your personal data when you send a court booking, lesson request or enquiry through our website.</p>
 
         <h2>1. Data controller</h2>
-        <p>Nashira Spor Kulübü [legal entity name]<br>Meltem, 100. Yıl Blv. No: 12, 07030 Muratpaşa / Antalya, Türkiye<br>Phone / WhatsApp: <a href="tel:+905072412021">+90 507 241 20 21</a><br>Email: [club email address]</p>
+        <p>Nashira Spor Kulübü [legal entity name]<br>Meltem, 100. Yıl Blv. No: 12, 07030 Muratpaşa / Antalya, Türkiye<br>Phone / WhatsApp: <a href="tel:+905072412021" class="nowrap">+90 507 241 20 21</a><br>Email: [club email address]</p>
 
         <h2>2. Personal data we process</h2>
         <ul>
@@ -171,7 +185,7 @@
         <p class="legal-lead">В соответствии с Законом Турции № 6698 о защите персональных данных («KVKK») мы объясняем, как обрабатываем ваши персональные данные, когда вы отправляете через сайт заявку на бронирование корта, занятие или вопрос.</p>
 
         <h2>1. Оператор данных</h2>
-        <p>Nashira Spor Kulübü [наименование юридического лица]<br>Meltem, 100. Yıl Blv. No: 12, 07030 Muratpaşa / Antalya, Турция<br>Телефон / WhatsApp: <a href="tel:+905072412021">+90 507 241 20 21</a><br>Эл. почта: [адрес эл. почты клуба]</p>
+        <p>Nashira Spor Kulübü [наименование юридического лица]<br>Meltem, 100. Yıl Blv. No: 12, 07030 Muratpaşa / Antalya, Турция<br>Телефон / WhatsApp: <a href="tel:+905072412021" class="nowrap">+90 507 241 20 21</a><br>Эл. почта: [адрес эл. почты клуба]</p>
 
         <h2>2. Какие данные мы обрабатываем</h2>
         <ul>
@@ -224,7 +238,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=15"></script>
-<script src="assets/js/app.js?v=10"></script>
+<script src="assets/js/i18n.js?v=23"></script>
+<script src="assets/js/app.js?v=16"></script>
 </body>
 </html>

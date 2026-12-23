@@ -47,7 +47,7 @@ h3 { font-size: clamp(26px, 2.1vw, 30px); font-weight: 600; line-height: 1.12; }
 h4 { font-weight: 600; line-height: 1.15; }
 
 /* Words marked <em> in headings read like the rest of the line */
-h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em, .page-hero h1 em, .enquiry-card h3 em {
+h1 em, h2 em, h3 em, .serif-i, .about-quote em, .hero h1 em, .page-hero h1 em, .enquiry-card h3 em {
   font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; color: inherit;
 }
 
@@ -72,8 +72,8 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
 .btn-gold:hover { background: var(--orange-2); }
 .btn-navy { background: var(--navy); }
 .btn-navy:hover { background: var(--navy-2); }
-.btn-line, .hero .btn-ghost, .price .btn-ghost { background: transparent; border: 1px solid var(--navy); color: var(--navy); }
-.btn-line:hover, .hero .btn-ghost:hover, .price .btn-ghost:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.btn-line, .hero .btn-ghost { background: transparent; border: 1px solid var(--navy); color: var(--navy); }
+.btn-line:hover, .hero .btn-ghost:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
 .btn:focus-visible, .link-arrow:focus-visible, .nav a:focus-visible, .lang button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
 .link-arrow {
   font-family: var(--ui); font-weight: 500; font-size: 16px; letter-spacing: 0.01em; text-transform: none;
@@ -92,6 +92,12 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
 }
 .nav a:not(.btn)::after { height: 1px; background: currentColor; bottom: 0; }
 .nav .btn { padding: 12px 22px; font-size: 15.5px; transition: background 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease); }
+/* clay is kept for the main action on the page, so the menu button is outlined */
+@media (min-width: 1241px) {
+  .nav .nav-trial { display: none; }
+  .nav .btn { background: transparent; border: 1px solid var(--navy); color: var(--navy); }
+  .nav .btn:hover, .nav .btn:focus-visible { background: var(--navy); border-color: var(--navy); color: #fff; }
+}
 .lang button { font-size: 13.5px; letter-spacing: 0.06em; opacity: 0.7; }
 .lang button.on { color: inherit; opacity: 1; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 @media (max-width: 1240px) {
@@ -105,8 +111,8 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
   background: transparent; box-shadow: none; color: #fff; padding: 22px 0;
 }
 .js .site-header:not(.solid):not(.scrolled) .brand-sub { color: #e6cf9f; }
-.js .site-header:not(.solid):not(.scrolled) .nav .btn { background: transparent; border-color: rgba(255, 255, 255, 0.7); color: #fff; }
-.js .site-header:not(.solid):not(.scrolled) .nav .btn:hover { background: #fff; border-color: #fff; color: var(--navy); }
+.js .site-header:not(.solid):not(.scrolled) .nav .btn:not(.nav-trial) { background: transparent; border-color: rgba(255, 255, 255, 0.7); color: #fff; }
+.js .site-header:not(.solid):not(.scrolled) .nav .btn:not(.nav-trial):hover { background: #fff; border-color: #fff; color: var(--navy); }
 .js .site-header .lang button { opacity: 0.8; }
 .js .site-header .lang button.on { opacity: 1; }
 
@@ -121,8 +127,6 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
   font-family: var(--display); font-weight: 500; text-transform: none; letter-spacing: -0.01em;
   font-size: clamp(30px, 2.8vw, 40px); line-height: 1.14; color: var(--navy);
 }
-.signature div { font-size: 13px; letter-spacing: 0.16em; }
-.signature div span { color: var(--gold-ink); }
 .stats { border-top: 1px solid var(--line); gap: 0; margin-top: clamp(32px, 3.2vw, 48px); }
 .stat { border: 0; border-right: 1px solid var(--line); padding: 20px 24px 0; background: none; border-radius: 0; }
 .stat:first-child { padding-left: 0; }
@@ -137,53 +141,84 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
   .stat:nth-last-child(-n+2) { border-bottom: 0; }
 }
 
-/* ---------- Programmes ---------- */
+/* ---------- Programmes & prices: a list on the left, court hire and the free trial on the right ---------- */
 .programs { background: var(--cream); }
-.program-grid { background: none; border: 0; gap: 16px; }
-.program {
-  background: #fff; border-radius: var(--r); border: 1px solid transparent; padding: clamp(22px, 1.9vw, 28px);
-  transition: border-color 0.35s var(--ease);
+.offer-grid { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: clamp(32px, 4vw, 56px); align-items: start; }
+.programs .section-head .lead { max-width: 760px; }
+.prog-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(12, 35, 64, 0.28); }
+.prog {
+  display: grid; grid-template-columns: minmax(0, 1fr) 116px auto; column-gap: 28px; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid var(--line);
 }
-.program:hover { background: #fff; border-color: rgba(12, 35, 64, 0.28); box-shadow: none; }
-.program-num {
-  font-family: var(--ui); font-style: normal; font-weight: 500; font-size: 14px; letter-spacing: 0.08em;
-  color: var(--gold-ink); margin-bottom: 8px;
+.prog h3 { color: var(--navy); font-size: 26px; margin: 0 0 2px; }
+.prog p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
+.prog-meta { font-size: 15px; line-height: 1.45; color: var(--navy); }
+.prog-meta span { display: block; }
+.prog-meta span + span { color: var(--muted); }
+.ask {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; white-space: nowrap;
+  font-weight: 500; font-size: 16px; color: var(--navy); transition: color 0.2s;
 }
-.program:hover .program-num { color: var(--gold-ink); }
-.program h3 { color: var(--navy); font-size: clamp(27px, 2.1vw, 30px); margin-bottom: 8px; }
-.program p { margin-bottom: 14px; font-size: 16.5px; line-height: 1.5; }
-.program-meta { border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; color: var(--muted); }
-.program:hover .program-meta { color: var(--muted); }
-.program-meta b { color: inherit; font-weight: 400; }
+.ask svg { width: 18px; height: 18px; flex: none; }
+.ask span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.ask:hover, .ask:focus-visible { color: var(--orange); }
 
-/* ---------- Statement: full-width photo of the courts ---------- */
-.statement {
-  position: relative; isolation: isolate; color: #fff;
-  background: #0b1524 url("../img/photos/gallery-courts.jpg") 50% 55% / cover no-repeat;
-  padding: clamp(84px, 8.6vw, 132px) 0;
+.offer-side { display: grid; grid-template-rows: 1fr auto; align-self: stretch; gap: 16px; }
+.rate-card, .trial-card { border-radius: var(--r); padding: 20px 26px 24px; scroll-margin-top: 92px; }
+.rate-card { background: #fff; display: flex; flex-direction: column; }
+.rate-card h3 { color: var(--navy); font-size: 28px; }
+.rate { font-family: var(--display); font-weight: 500; font-size: 58px; line-height: 1.1; letter-spacing: -0.02em; color: var(--navy); }
+.rate small { font-family: var(--ui); font-weight: 400; font-size: 16px; letter-spacing: 0; color: var(--muted); }
+.rate-card ul { list-style: none; margin: 8px 0 14px; padding: 0; }
+.rate-card .btn { margin-top: auto; }
+.rate-card li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; }
+.trial-card { background: var(--navy); color: #fff; }
+.trial-card h3 { color: #fff; font-size: 28px; font-weight: 500; line-height: 1.12; margin-bottom: 16px; }
+@media (max-width: 1080px) {
+  .offer-grid { grid-template-columns: 1fr; }
+  .offer-side { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .trial-card { display: flex; flex-direction: column; justify-content: center; }
 }
-.statement::before {
-  content: ""; display: block; position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform: none; z-index: -1;
-  background: linear-gradient(180deg, rgba(8, 18, 33, 0.5) 0%, rgba(8, 18, 33, 0.68) 100%);
+@media (max-width: 760px) {
+  .offer-side { grid-template-columns: 1fr; }
+  .prog { grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; padding: 16px 0 8px; }
+  .prog-text { grid-column: 1 / -1; }
+  .prog-meta { font-size: 15px; }
+  .prog-meta span { display: inline; }
+  .prog-meta span + span::before { content: "\00a0· "; }
+  .prog h3 { font-size: 25px; }
 }
+
+/* ---------- Facilities: the courts across the full width, then what the club offers ---------- */
+.fac-photo { position: relative; isolation: isolate; display: flex; align-items: flex-end; height: clamp(380px, 35vw, 560px); overflow: hidden; background: #0b1524; }
+.fac-photo img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }
+.fac-photo::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(20deg, rgba(8, 18, 33, 0.88) 0%, rgba(8, 18, 33, 0.52) 30%, rgba(8, 18, 33, 0) 58%);
+}
+.fac-photo .wrap { padding-bottom: clamp(26px, 3vw, 44px); }
+.fac-photo .eyebrow { color: var(--yellow); }
+.fac-photo h2 { color: #fff; margin: 0; max-width: 13em; }
+.feature-list {
+  list-style: none; margin: 0; padding: clamp(20px, 2.4vw, 34px) 0 clamp(20px, 2.4vw, 36px);
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 60px);
+}
+.feature-list li, .feature-list li:first-child { display: block; padding: 16px 0 18px; border: 0; }
+.feature-list li:nth-child(n + 4) { border-top: 1px solid var(--line); }
+.feature-list h3 { font-size: 25px; margin: 0 0 4px; color: var(--navy); }
+.feature-list p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
 @media (max-width: 960px) {
-  .statement { background-image: url("../img/photos/gallery-courts-900.jpg"); }
+  .feature-list { grid-template-columns: 1fr 1fr; }
+  .feature-list li:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
-.statement-line { font-family: var(--display); font-weight: 500; letter-spacing: -0.02em; line-height: 1.04; font-size: clamp(38px, 4.6vw, 68px); max-width: 16ch; color: #fff; }
-.statement-sub { color: rgba(255, 255, 255, 0.88); font-family: var(--ui); font-size: 17px; letter-spacing: 0.01em; text-transform: none; margin-top: 18px; }
-.statement-sub::before, .statement-sub::after { display: none; }
-
-/* ---------- Facilities ---------- */
-.court-map { background: var(--cream); border-radius: var(--r); padding: clamp(18px, 2vw, 28px); }
-#courtMap { display: block; max-width: 460px; margin: 0 auto; }
-.court-map::before { display: none; }
-#courtMap text { font-size: 17px; }
-@media (max-width: 620px) { #courtMap text { font-size: 25px; } .court-map { padding: 18px; } }
-.court-map figcaption { font-size: 15px; letter-spacing: 0; text-transform: none; }
-.feature-list .ico { border: 1px solid var(--line); background: none; color: var(--gold-ink); }
-.feature-list li { padding: 12px 0; }
-.feature-list h4 { font-size: 24px; margin-bottom: 0; color: var(--navy); }
-.feature-list p { font-size: 16px; line-height: 1.45; }
+@media (max-width: 620px) {
+  .fac-photo { height: 400px; }
+  .fac-photo img { object-position: 46% 50%; }
+  .fac-photo::after { background: linear-gradient(0deg, rgba(8, 18, 33, 0.9) 0%, rgba(8, 18, 33, 0.6) 34%, rgba(8, 18, 33, 0) 66%); }
+  .feature-list { grid-template-columns: 1fr; padding: 8px 0 12px; }
+  .feature-list li, .feature-list li:first-child { padding: 13px 0; }
+  .feature-list li:nth-child(n + 2) { border-top: 1px solid var(--line); }
+}
 
 /* ---------- Booking band: navy ---------- */
 .book-band { background: var(--navy); color: #fff; }
@@ -196,20 +231,23 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
 .today-card { border-radius: var(--r); border-top: 0; box-shadow: none; padding: clamp(18px, 1.8vw, 26px); }
 .today-card header h3 { font-size: 30px; }
 .today-card header span { font-size: 15px; }
-.today-row { padding: 6px 0; }
-.today-row b { font-family: var(--ui); font-size: 16px; font-weight: 500; }
-.today-slots a { border-radius: var(--r); border-color: var(--line); font-size: 14.5px; font-weight: 500; }
-.today-slots a:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+#todayRows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+#todayRows > * { padding: 11px 4px 10px; text-align: center; border: 1px solid var(--line); border-radius: var(--r); color: var(--navy); transition: background 0.2s, border-color 0.2s, color 0.2s; }
+#todayRows b { display: block; font-weight: 500; font-size: 18px; line-height: 1.2; }
+#todayRows small { display: block; font-size: 14px; line-height: 1.3; color: var(--muted); }
+#todayRows a:hover, #todayRows a:focus-visible { background: var(--navy); border-color: var(--navy); color: #fff; }
+#todayRows a:hover small, #todayRows a:focus-visible small { color: rgba(255, 255, 255, 0.8); }
+#todayRows .full { background: var(--cream); color: var(--muted); }
+#todayLabel { white-space: nowrap; }
+@media (max-width: 620px) { #todayRows { grid-template-columns: repeat(3, 1fr); } #todayTitle { font-size: 25px; } #todayLabel { font-size: 14px; } }
 
 /* ---------- Coaches ---------- */
-.team-grid { grid-template-columns: repeat(3, 1fr); }
 .coach-photo { border-radius: var(--r); aspect-ratio: 1 / 1; margin-bottom: 14px; background: var(--cream); }
 .coach-photo img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 30%;
   transition: transform 0.6s var(--ease);
 }
-.coach:hover .coach-photo img { transform: scale(1.03); }
 .coach-photo::before { display: none; }
 .coach .role { font-family: var(--ui); letter-spacing: 0; text-transform: none; font-size: 15px; color: var(--gold-ink); }
 .coach h3 { font-size: 29px; margin-bottom: 4px; }
@@ -220,25 +258,47 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
 .coach-facts > div { padding: 7px 0; border-bottom: 1px solid var(--line); }
 .coach-facts dt { font-family: var(--ui); font-size: 13.5px; color: var(--muted); margin-bottom: 1px; }
 .coach-facts dd { margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--navy); }
-/* each card in the grid shares its row's tracks (photo, role + languages,
-   name, bio, then one track per fact), so every divider line sits at the
-   same height across a row */
-.team-grid > .coach {
-  display: grid; grid-row: span 6; grid-template-rows: subgrid;
-  row-gap: 0; align-content: start;
-}
-.team-grid > .coach .role { grid-row: 2; grid-column: 1; justify-self: start; align-self: center; margin-bottom: 0; }
-.team-grid > .coach .langs { grid-row: 2; grid-column: 1; justify-self: end; align-self: center; }
-.team-grid > .coach h3 { margin-top: 4px; }
-.team-grid > .coach .coach-facts { display: contents; }
-.team-grid > .coach .coach-facts > div:first-child { border-top: 1px solid var(--line); }
 .coach-lead .coach-facts { max-width: 56ch; }
 .coach-lead .coach-facts dd { font-size: 16.5px; }
+
+/* the other coaches: portrait and name; the rest opens in a window */
+.team-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+.coach-tile { position: relative; }
+.coach-tile .coach-photo { margin-bottom: 10px; }
+.coach-tile h3 { font-size: 21px; line-height: 1.12; margin: 0 0 2px; text-wrap: balance; }
+.coach-open { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-align: left; color: var(--navy); }
+.coach-open::before { content: ""; position: absolute; inset: 0; z-index: 1; }
+.coach-open:focus-visible { outline: 0; }
+.coach-tile:focus-within .coach-photo:has(~ h3 .coach-open:focus-visible) { outline: 2px solid var(--navy); outline-offset: 3px; }
+.coach-tile .coach-photo::after {
+  content: "+"; position: absolute; right: 8px; bottom: 8px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255, 255, 255, 0.94); color: var(--navy); font-size: 20px; line-height: 1; padding-bottom: 2px;
+}
+.coach-tile:hover .coach-photo img { transform: scale(1.03); }
+.coach-tile .role, .coach-card .role { font-family: var(--ui); font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--gold-ink); }
+.js .coach-tile .coach-more { display: none; }
+
+.modal-card.coach-card {
+  max-width: 760px; padding: 0; text-align: left; display: grid; grid-template-columns: 300px 1fr;
+  max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain;
+}
+.coach-card .coach-photo { margin: 0; height: 100%; min-height: 380px; aspect-ratio: auto; border-radius: 0; }
+.coach-card > div:last-child { padding: 40px 40px 34px; }
+.coach-card h3 { font-size: 36px; line-height: 1.05; margin: 2px 0 12px; }
+.coach-card p { margin: 0 0 14px; }
+.coach-card .langs { display: flex; gap: 10px; }
+.coach-card .langs span { font-size: 13px; letter-spacing: 0.06em; color: var(--muted); }
+@media (max-width: 620px) {
+  .modal-card.coach-card { grid-template-columns: 1fr; max-height: 92vh; max-height: 92dvh; }
+  .coach-card .coach-photo { height: auto; min-height: 0; aspect-ratio: 5 / 4; }
+  .coach-card > div:last-child { padding: 22px 22px 28px; }
+  .coach-card .modal-x { background: rgba(255, 255, 255, 0.92); border-radius: 50%; }
+}
 
 /* head coach: wide card above the grid */
 .coach-lead {
   display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  gap: clamp(24px, 4vw, 64px); align-items: center;
+  gap: clamp(24px, 4vw, 64px); align-items: start;
   margin-bottom: clamp(28px, 2.8vw, 40px);
 }
 .coach-lead .coach-photo { margin-bottom: 0; }
@@ -246,8 +306,8 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
 .coach-lead p { font-size: 17.5px; max-width: 60ch; margin-bottom: 14px; }
 .coach-lead .role { font-size: 16px; }
 
-@media (max-width: 1080px) {
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 960px) {
+  .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
 }
 @media (max-width: 760px) {
   .coach-lead { grid-template-columns: 1fr; }
@@ -274,32 +334,14 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
 .review-card b { font-size: 16px; }
 .review-card small { font-size: 14px; }
 
-/* ---------- Pricing ---------- */
-.pricing { background: var(--paper); }
-.pricing .lead { color: var(--muted); }
-.price { border-radius: var(--r); border: 1px solid var(--line); padding: clamp(22px, 2vw, 28px); }
-.price h3 { font-size: 30px; margin-bottom: 4px; }
-.price .sub { font-size: 16px; color: var(--muted); margin-bottom: 12px; }
-.price ul { margin: 14px 0 20px; }
-.price .amount { font-family: var(--display); font-weight: 500; font-size: 52px; letter-spacing: -0.02em; color: var(--navy); }
-.price .amount small { font-family: var(--ui); font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--muted); }
-.price li { border-top-color: var(--line); font-size: 16px; padding-top: 7px; padding-bottom: 7px; }
-.price li::before { background: var(--gold-ink); top: 19px; }
-.price.featured { background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: none; }
-.price.featured .sub { color: rgba(255, 255, 255, 0.78); }
-.price.featured li { border-top-color: rgba(255, 255, 255, 0.18); }
-.price.featured .amount { color: var(--yellow); }
-.price.featured .tag { background: var(--yellow); color: var(--navy); font-family: var(--ui); font-weight: 500; font-size: 13px; letter-spacing: 0; text-transform: none; padding: 3px 12px; border-radius: var(--r); }
-.price.featured .btn-navy { background: var(--orange); }
-.price.featured .btn-navy:hover { background: var(--orange-2); }
-.price.featured li::before { background: var(--yellow); }
-
 /* ---------- FAQ ---------- */
 .faq { background: var(--cream); }
 .faq summary { font-family: var(--display); font-weight: 600; letter-spacing: -0.005em; font-size: clamp(21px, 1.6vw, 24px); line-height: 1.2; padding: 14px 0; }
 .faq details p { padding-bottom: 14px; }
 .faq summary::after { color: var(--navy); font-weight: 300; }
 .faq details { border-color: var(--line); }
+.faq-photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-position: 50% 70%; object-fit: cover; border-radius: var(--r); margin-top: 22px; }
+@media (max-width: 960px) { .faq-photo { display: none; } }
 
 /* ---------- Contact ---------- */
 .contact { background: var(--paper); }
@@ -330,11 +372,21 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
 .date-chip span { font-size: 12.5px; }
 .date-chip.on small, .date-chip.on span { color: rgba(255, 255, 255, 0.85); }
 .date-nav { border-radius: var(--r); }
+/* whole days only: eight fit on a laptop; phones swipe, with the next day peeking in */
+.date-strip { --n: 8; scroll-snap-type: x mandatory; }
+.date-chip { width: auto; flex: 0 0 calc((100% - (var(--n) - 1) * 8px) / var(--n)); scroll-snap-align: start; scroll-margin-left: 2px; }
+@media (max-width: 760px) {
+  .date-strip { --n: 4.4; }
+  .date-nav { display: none; }
+}
 .slot-grid .gh { font-family: var(--ui); font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--muted); }
 .slot-grid .gh b { font-family: var(--ui); font-weight: 500; font-size: 18px; line-height: 1.2; color: var(--navy); }
 .slot-grid .gt { font-size: 14.5px; }
 .slot { font-size: 14px; }
-.slot .p { opacity: 0.62; }
+.slot-grid .slot .p { font-size: 17px; line-height: 1; opacity: 0.26; }
+.slot-grid .slot.free:hover .p { opacity: 0.9; }
+.slot-grid .slot.sel .p { opacity: 1; }
+.grid-foot b { font-weight: 500; color: var(--navy); }
 .slot.free:hover { background: var(--blush); }
 .slot.sel, .legend .l-sel { background: var(--navy); border-color: var(--navy); }
 .slot.mine, .legend .l-mine { background: var(--green); border-color: var(--green); }
@@ -371,54 +423,34 @@ h1 em, h2 em, h3 em, .serif-i, .statement-line em, .about-quote em, .hero h1 em,
 .modal-actions { margin-top: 24px; }
 @media (max-width: 620px) { .modal-actions .btn { width: 100%; } }
 .modal-ref { border: 1px solid var(--line); background: var(--cream); border-radius: var(--r); font-family: var(--ui); font-size: 16px; letter-spacing: 0.08em; }
+.modal-card.enquiry-card { padding-top: 26px; padding-bottom: 18px; }
+.enquiry-card .eyebrow { margin-bottom: 8px; }
+.enquiry-card h3 { font-size: clamp(32px, 3.2vw, 40px); margin-bottom: 4px; }
+.enq-lead { margin-bottom: 6px; }
+#enqForm { gap: 13px; }
+#enqForm .field, #enqForm .fine { margin: 0; }
+#enqForm h3 { margin-bottom: -8px; }
+#enqForm textarea { height: 52px; min-height: 0; }
 .chip span { border-radius: var(--r); font-size: 15px; border-color: rgba(12, 35, 64, 0.26); }
 .toast { border-left: 0; border-radius: var(--r); font-size: 15px; }
 
 /* ---------- Mobile tweaks ---------- */
 @media (max-width: 620px) {
   h1 { font-size: clamp(42px, 12vw, 58px); }
-  .program-grid { gap: 14px; }
 }
 
 /* ---------- Photos ---------- */
 img { max-width: 100%; }
 
-/* About: text left, photo collage right */
+/* About: text left, the coaching team right */
 .about-grid {
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 0.9fr 1.1fr; column-gap: clamp(36px, 5vw, 76px); row-gap: 18px; align-items: start;
   grid-template-areas: "q c" "b c";
-  row-gap: 20px; align-items: start;
 }
 .about-grid > div:first-child { grid-area: q; }
 .about-grid > .about-body { grid-area: b; }
-.about-photos { grid-area: c; position: relative; margin: 0 0 40px 30px; }
-.about-photos .ph-main {
-  position: relative; z-index: 1; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 45% 60%;
-  border-radius: var(--r);
-}
-.about-photos .ph-inset {
-  position: absolute; z-index: 2; left: -34px; bottom: -40px; width: 46%; aspect-ratio: 1; object-fit: cover; object-position: 70% 50%;
-  border-radius: var(--r); border: 8px solid #fff;
-}
-
-/* Gallery */
-.gallery { background: var(--paper); }
-.gallery-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; max-width: none; flex-wrap: wrap; }
-.gallery-grid { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(170px, 17vw, 250px); gap: clamp(12px, 1.4vw, 18px); }
-.g-tile { margin: 0; overflow: hidden; border-radius: var(--r); position: relative; background: var(--sand); }
-.g-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
-.g-tile:hover img { transform: scale(1.05); }
-.g-wide { grid-column: span 2; }
-.g-insta {
-  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; padding: 28px;
-  background: var(--navy);
-  color: #fff; transition: background-color 0.3s;
-}
-.g-insta:hover { background-color: var(--navy-2); }
-.g-insta svg { color: var(--yellow); }
-.g-insta svg { width: 34px; height: 34px; margin-bottom: 6px; flex-shrink: 0; }
-.g-insta b { font-family: var(--display); font-weight: 500; font-size: clamp(27px, 2.5vw, 36px); line-height: 1.05; max-width: 12ch; overflow-wrap: break-word; }
-.g-insta span { font-size: 16px; opacity: 0.9; }
+.about-photo { grid-area: c; margin: 0; }
+.about-photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r); }
 
 /* Booking page header photo */
 .page-hero.has-photo { overflow: hidden; }
@@ -434,20 +466,8 @@ img { max-width: 100%; }
 
 @media (max-width: 960px) {
   .about-grid { grid-template-columns: 1fr; grid-template-areas: "q" "b" "c"; }
-  .about-photos { margin: 20px 0 40px 24px; max-width: 520px; }
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-  .g-wide { grid-column: span 2; }
-}
-@media (max-width: 1080px) {
-  .g-insta { padding: 14px 28px; }
 }
 @media (max-width: 620px) {
-  .gallery-grid { grid-auto-rows: 160px; gap: 10px; }
-  .g-insta { padding: 18px; gap: 6px; }
-  .g-insta svg { width: 26px; height: 26px; margin-bottom: 2px; }
-  .g-insta b { font-size: 24px; }
-  .g-insta span { font-size: 14px; line-height: 1.4; }
-  .about-photos .ph-inset { left: -16px; bottom: -28px; }
   .page-hero.has-photo::before { background: linear-gradient(180deg, rgba(247, 244, 238, 0.94), rgba(247, 244, 238, 0.86)); }
 }
 .about-grid { grid-template-rows: auto 1fr; }
@@ -456,32 +476,18 @@ img { max-width: 100%; }
 .page-hero.has-photo::before { z-index: 1; }
 .page-hero.has-photo .wrap { position: relative; z-index: 2; }
 .page-hero.has-photo::after { z-index: 3; }
-.section, .statement { overflow-x: clip; }
+.section { overflow-x: clip; }
 
 /* ---------- Quick wins (Nov 2026) ---------- */
-/* Programme cards: enquiry link */
-.program-cta {
-  align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
-  margin-top: 14px; min-height: 44px; padding: 0;
-  font-family: var(--ui); font-weight: 500; font-size: 16px;
-  color: var(--navy); transition: color 0.2s;
-}
-.program-cta svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease); }
-.program-cta span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
-.program-cta:hover, .program-cta:focus-visible { color: var(--orange); }
-.program-cta:hover svg { transform: translateX(4px); }
-
-/* Booking page: help line under the form */
-.fine.help-line a { color: var(--navy); border-bottom: 1px solid currentColor; }
+/* Booking page: contact links under the calendar */
+.help-line a { color: var(--navy); border-bottom: 1px solid currentColor; }
 
 /* Phones: bigger tap targets for contact links and language switch */
 @media (max-width: 960px) {
-  .contact-list li div > a:not(.link-arrow) {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; margin-top: 4px;
-    border: 1px solid var(--navy); border-radius: var(--r); color: var(--navy); font-weight: 500;
-  }
-  .contact-list li div > a[href^="https://wa.me"] { background: var(--navy); color: #fff; }
-  .contact-list .link-arrow { display: inline-flex; align-items: center; min-height: 44px; }
+  .contact-list li { grid-template-columns: 104px 1fr; gap: 12px; align-items: baseline; padding: 6px 0; }
+  .contact-list li div { padding: 6px 0; }
+  .contact-list li div > a:not(.link-arrow) { display: inline-flex; align-items: center; min-height: 44px; margin: -9px 0; font-weight: 500; border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+  .contact-list .link-arrow { display: inline-flex; align-items: center; min-height: 44px; margin: 0 !important; }
   .lang button { min-width: 44px; min-height: 44px; font-size: 14px; }
 }
 
@@ -546,16 +552,59 @@ img { max-width: 100%; }
 }
 .type-tabs button:hover { background: rgba(255, 255, 255, 0.7); }
 .type-tabs button.on { background: var(--navy); color: #fff; }
-.type-note { margin: 12px 26px 0; font-size: 16px; color: var(--muted); }
 @media (max-width: 620px) {
   .type-tabs { margin: 16px 18px 0; }
   .type-tabs button { font-size: 15px; }
-  .type-note { margin: 10px 18px 0; }
 }
 .booking[data-type="court"] .for-coached,
 .booking:not([data-type="lesson"]) .for-lesson,
 .booking:not([data-type="court"]) .for-court,
-.booking[data-type="trial"] .for-paid { display: none; }
+.booking[data-type="trial"] .for-paid,
+.booking[data-type="court"] .hour-grid,
+.booking:not([data-type="court"]) .court-pick,
+.booking.has-sel .sel-none,
+.booking:not(.has-sel) .sel-picked { display: none; }
+
+.booking[data-type="trial"] .form-row.for-coached { grid-template-columns: 1fr; }
+@media (min-width: 621px) { .booking-page .page-hero { padding: 112px 0 28px; } .booking-page .page-hero h1 { font-size: clamp(40px, 3.7vw, 52px); margin-bottom: 4px; } .booking-page .page-hero .lead { max-width: 640px; } }
+
+/* the form appears once a time is picked */
+.booking { padding: clamp(18px, 2.4vw, 36px) 0 clamp(56px, 6vw, 96px); }
+.sel-picked { animation: hero-in 0.35s var(--ease) both; }
+.sel-none .sel-empty { padding: 0; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .sel-picked { animation: none; } }
+
+/* lessons and trials: hours in three groups */
+.hour-grid { padding: 6px 26px 24px; }
+.hour-grid h4 { font-family: var(--ui); font-size: 15px; font-weight: 400; color: var(--muted); margin: 16px 0 8px; }
+.hours { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.hour {
+  min-height: 52px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; color: var(--navy);
+  font-family: var(--ui); font-weight: 500; font-size: 17px; line-height: 1.15; transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.hour small { display: block; font-weight: 400; font-size: 13px; }
+.hour.free:hover { border-color: var(--navy); }
+.hour.booked { background: var(--cream); color: var(--muted); cursor: not-allowed; }
+.hour.mine { background: var(--green); border-color: var(--green); color: #fff; cursor: default; }
+.hour.sel { background: var(--navy); border-color: var(--navy); color: #fff; }
+.hour:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+/* phones and tablets: the times come up sooner, and nothing covers the courts or the total */
+@media (max-width: 1080px) {
+  .booking:not(.has-sel) .summary { display: none; }
+  .booking-page .wa-float { display: none; }
+}
+@media (max-width: 620px) {
+  .booking-page .page-hero { padding: 92px 0 18px; }
+  .booking-page .crumbs, .booking-page .legend { display: none; }
+  .booking-page .page-hero h1 { font-size: 36px; margin-bottom: 4px; }
+  .booking-page .page-hero .lead { font-size: 16.5px; line-height: 1.4; }
+  .booking-page .panel-head { padding: 14px 18px; }
+  .booking-page .panel-head h3 { font-size: 24px; }
+  .booking-page .date-strip-wrap { padding: 12px 18px; }
+  .hour-grid { padding: 0 18px 18px; }
+  .hours { grid-template-columns: repeat(4, 1fr); }
+}
 
 
 /* ---------- Hero appears straight away (CSS only, no waiting for scripts) ---------- */
@@ -569,29 +618,30 @@ img { max-width: 100%; }
 }
 
 /* ---------- Phones: shorter home page ---------- */
-@media (max-width: 620px) {
-  /* coaches and reviews become swipeable rows */
-  .team-grid, .review-grid {
-    display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%;
+@media (max-width: 960px) {
+  /* reviews become a swipeable row */
+  .review-grid {
+    display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: min(78%, 300px);
     gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
     margin: 0 -16px; padding: 4px 16px 14px; scroll-padding-left: 16px;
   }
-  .team-grid::-webkit-scrollbar, .review-grid::-webkit-scrollbar { display: none; }
-  .team-grid > *, .review-grid > * { scroll-snap-align: start; }
+  .review-grid::-webkit-scrollbar { display: none; }
+  .review-grid > * { scroll-snap-align: start; }
+}
+@media (max-width: 620px) {
+  .coach-tile h3 { font-size: 19px; }
   .review-grid > .review-card blockquote { font-size: 17px; }
   /* footer link columns side by side */
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-  .footer-grid > div:first-child { grid-column: 1 / -1; }
-}
-
-/* Phones: tighter programme cards */
-@media (max-width: 620px) {
-  .program { flex-flow: row wrap; align-items: center; column-gap: 12px; }
-  .program > * { flex: 1 1 100%; }
-  .program-num { font-size: 14px; margin-bottom: 10px; }
-  .program p { margin-bottom: 0; }
-  .program-meta { order: 3; margin-top: 14px; padding-top: 14px; }
-  .program-cta { order: 5; flex: 0 0 auto; margin-top: 10px; }
+  .footer-grid > div:first-child, .footer-grid > div:last-child { grid-column: 1 / -1; }
+  .footer-grid > div:last-child ul { columns: 2 150px; column-gap: 20px; font-size: 15px; }
+  .footer-grid li { break-inside: avoid; }
+  .site-footer .footer-grid .brand { margin-bottom: 10px; }
+  .footer-bottom { margin-top: 24px; }
+  body:has(.mobile-cta) .site-footer { padding-bottom: 28px; }
+  /* sticky bar: the free trial first, then the court */
+  .mobile-cta { grid-template-columns: 1fr 1fr 50px; gap: 8px; }
+  .mobile-cta .btn { padding: 15px 8px; font-size: 15.5px; white-space: nowrap; }
 }
 
 
@@ -687,29 +737,51 @@ html[lang="ru"] .legal article[lang="ru"] { display: block; }
   .hero.has-video .hero-rating { margin-top: 22px; }
 }
 
-/* ---------- Pricing: three cards (court, private, group) ---------- */
-.price-grid { grid-template-columns: repeat(3, 1fr); max-width: 1180px; }
-.price .amount-ask { font-size: 32px; line-height: 1.2; min-height: 52px; letter-spacing: -0.01em; }
-.amount-ask a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; transition: color 0.2s; }
-.amount-ask a:hover, .amount-ask a:focus-visible { color: var(--orange); }
-.price.featured .amount-ask a:hover, .price.featured .amount-ask a:focus-visible { color: #fff; }
-@media (max-width: 1080px) {
-  .price-grid { grid-template-columns: 1fr; max-width: 520px; }
-}
 
-/* ---------- Free trial strip under the programmes ---------- */
-.trial-band {
-  display: flex; align-items: center; justify-content: space-between; gap: 24px 40px;
-  margin-top: 16px; padding: clamp(22px, 2vw, 30px) clamp(22px, 2vw, 30px);
-  background: var(--navy); color: #fff; border-radius: var(--r);
+/* ---------- Language, keyboard, missing page ---------- */
+.lang-wait [data-i18n] { visibility: hidden; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 200; padding: 14px 22px; background: var(--navy); color: #fff; border-radius: var(--r); }
+.skip:focus { top: 14px; outline: 2px solid var(--yellow); outline-offset: 2px; }
+main:focus { outline: 0; }
+.site-footer li { margin-bottom: 0; }
+.site-footer li a { display: inline-block; padding: 6px 0; }
+.site-footer li { padding: 1px 0; }
+.site-footer li:not(:has(a)) { padding: 7px 0; }
+.lost-page { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: var(--navy); color: #fff; }
+.lost-page main { flex: 1; display: grid; place-content: center; justify-items: center; text-align: center; padding: 48px 22px; }
+.lost-page img { width: 84px; height: 84px; margin-bottom: 26px; }
+.lost-page h1 { color: #fff; font-size: clamp(44px, 6vw, 76px); margin-bottom: 14px; }
+.lost-page p { color: rgba(255, 255, 255, 0.8); max-width: 32em; margin: 0 0 30px; }
+.lost-page .lost-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.lost-page .btn-ghost { border-color: rgba(255, 255, 255, 0.55); color: #fff; }
+.lost-page .lang { justify-content: center; padding: 0 0 26px; }
+.lost-page .lang button { color: rgba(255, 255, 255, 0.75); min-width: 44px; min-height: 44px; }
+.lost-page .lang button.on { color: #fff; }
+
+/* phone menu: free trial, then the court, languages last */
+@media (max-width: 1240px) {
+  .nav { gap: 22px; }
+  .nav .btn { min-width: 250px; justify-content: center; }
+  .nav .nav-trial { margin-top: 14px; }
+  .nav .btn:not(.nav-trial) { margin-top: -8px; background: transparent; border: 1px solid rgba(255, 255, 255, 0.55); color: #fff; }
+  .nav .lang { order: 2; margin-top: 4px; }
 }
-.trial-band h3 { color: #fff; font-size: clamp(27px, 2.3vw, 33px); font-weight: 500; line-height: 1.15; margin: 0 0 6px; }
-.trial-band p { margin: 0; color: rgba(255, 255, 255, 0.86); }
-.trial-band .btn { flex: 0 0 auto; }
+@media (max-width: 1240px) and (max-height: 700px) { .nav { gap: 13px; } .nav a:not(.btn) { font-size: 30px; } }
+
+/* ---------- Notes under fields, loading, coach booking ---------- */
+.err-msg { display: block; margin-top: 7px; font-size: 14.5px; line-height: 1.35; color: var(--orange); }
+.field.err input { border-color: var(--orange); box-shadow: none; }
+.check.consent.err span { color: inherit; }
+.check.consent.err input { border-color: var(--orange); }
+.check.consent .err-msg { grid-column: 2; margin-top: 0; }
+.field input, .consent input { scroll-margin: 130px 0 90px; }
+.slot-grid, #slotList, #hourGrid, #todayRows { transition: opacity 0.35s; }
+.times-loading .slot-grid, .times-loading #slotList, .times-loading #hourGrid, .times-loading #todayRows { opacity: 0.35; pointer-events: none; }
+.coach-card #coachBook { margin-top: 20px; }
+.coach-card #coachBook[hidden] { display: none; }
+.coach-lead .link-arrow { margin-top: 18px; }
+.nowrap { white-space: nowrap; }
 @media (max-width: 760px) {
-  .trial-band { flex-direction: column; align-items: stretch; }
+  .coach-card .coach-photo { aspect-ratio: 3 / 2; }
+  .coach-card #coachBook { width: 100%; position: sticky; bottom: 16px; box-shadow: 0 0 0 16px #fff; clip-path: inset(-14px -22px -16px); }
 }
-
-/* ---------- Note under the price cards ---------- */
-.price-note { max-width: 62ch; margin-inline: auto; font-size: 16px; line-height: 1.6; color: var(--muted); }
-.price-note a { display: inline-block; color: var(--navy); border-bottom: 1px solid currentColor; }

@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Disallow: /versions/
 
 Sitemap: https://olegogurev-glitch.github.io/nashira-website/sitemap.xml

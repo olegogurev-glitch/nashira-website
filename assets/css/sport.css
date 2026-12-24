@@ -377,25 +377,11 @@ h1 em, h2 em, h3 em, .serif-i, .about-quote em, .hero h1 em, .page-hero h1 em, .
   .date-strip { --n: 4.4; }
   .date-nav { display: none; }
 }
-.slot-grid .gh { font-family: var(--ui); font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--muted); }
-.slot-grid .gh b { font-family: var(--ui); font-weight: 500; font-size: 18px; line-height: 1.2; color: var(--navy); }
-.slot-grid .gt { font-size: 14.5px; }
-.slot { font-size: 14px; }
-.slot-grid .slot .p { font-size: 17px; line-height: 1; opacity: 0.26; }
-.slot-grid .slot.free:hover .p { opacity: 0.9; }
-.slot-grid .slot.sel .p { opacity: 1; }
 .grid-foot b { font-weight: 500; color: var(--navy); }
-.slot.free:hover { background: var(--blush); }
-.slot.sel, .legend .l-sel { background: var(--navy); border-color: var(--navy); }
-.slot.mine, .legend .l-mine { background: var(--green); border-color: var(--green); }
-.slot.mine { font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+.legend .l-sel { background: var(--navy); border-color: var(--navy); }
+.legend .l-mine { background: var(--green); border-color: var(--green); }
 .legend, .grid-foot { font-size: 14px; }
 .legend .l-free { border-color: rgba(12, 35, 64, 0.3); }
-.court-tab { border-radius: var(--r); font-family: var(--ui); font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; }
-.slot-list .slot { border-radius: var(--r); }
-.slot-list .slot.free { border-color: rgba(12, 35, 64, 0.24); }
-.slot-list .slot b { font-family: var(--ui); font-weight: 500; font-size: 16px; }
-.slot-list .slot .p { font-size: 13.5px; opacity: 0.75; }
 .total span { font-size: 16px; letter-spacing: 0; text-transform: none; }
 .total strong { font-family: var(--display); font-weight: 600; font-size: 44px; }
 .check { border-radius: var(--r); font-size: 15.5px; }
@@ -497,22 +483,6 @@ img { max-width: 100%; }
   .booking-layout > div:first-child, .booking-layout > .summary, .booking-layout > .info-cards { grid-column: auto; grid-row: auto; }
 }
 
-/* "By time / By court" switch — phones only */
-.view-toggle { display: none; }
-@media (max-width: 620px) {
-  .view-toggle {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 14px 18px 0; padding: 4px;
-    background: var(--cream); border: 1px solid var(--line); border-radius: var(--r);
-  }
-  .view-toggle button {
-    min-height: 42px; border: 0; border-radius: var(--r); background: transparent; color: var(--navy);
-    font-family: var(--ui); font-weight: 500; font-size: 15.5px;
-  }
-  .view-toggle button.on { background: var(--navy); color: #fff; }
-  .court-tabs { border-top: 0; }
-  .court-tab svg { display: inline-block; width: 10px; height: 10px; margin-right: 3px; vertical-align: -1px; color: var(--yellow); }
-}
-
 /* Sticky selection bar */
 .book-bar { display: none; }
 @media (max-width: 1080px) {
@@ -555,8 +525,8 @@ img { max-width: 100%; }
 .booking:not([data-type="lesson"]) .for-lesson,
 .booking:not([data-type="court"]) .for-court,
 .booking[data-type="trial"] .for-paid,
-.booking[data-type="court"] .hour-grid,
-.booking:not([data-type="court"]) .court-pick,
+.booking[data-type="trial"] .for-hours,
+.booking:not([data-type="trial"]) .for-trial,
 .booking.has-sel .sel-none,
 .booking:not(.has-sel) .sel-picked { display: none; }
 
@@ -569,10 +539,10 @@ img { max-width: 100%; }
 .sel-none .sel-empty { padding: 0; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .sel-picked { animation: none; } }
 
-/* lessons and trials: hours in three groups */
+/* courts and lessons: hours in three groups */
 .hour-grid { padding: 6px 26px 24px; }
 .hour-grid h4 { font-family: var(--ui); font-size: 15px; font-weight: 400; color: var(--muted); margin: 16px 0 8px; }
-.hours { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.hours { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
 .hour {
   min-height: 52px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; color: var(--navy);
   font-family: var(--ui); font-weight: 500; font-size: 17px; line-height: 1.15; transition: background 0.2s, border-color 0.2s, color 0.2s;
@@ -582,8 +552,15 @@ img { max-width: 100%; }
 .hour.mine { background: var(--green); border-color: var(--green); color: #fff; cursor: default; }
 .hour.sel { background: var(--navy); border-color: var(--navy); color: #fff; }
 .hour:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+/* free trial: the parts of the day that suit the visitor */
+.part-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 20px 26px 24px; }
+.part { min-height: 68px; }
+#mList li > :first-child { flex: none; }
+#mList li > :last-child { text-align: right; }
+.part small { margin-top: 3px; font-size: 14.5px; }
+.part:disabled, .date-chip:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
 
-/* phones and tablets: the times come up sooner, and nothing covers the courts or the total */
+/* phones and tablets: the times come up sooner, and nothing covers the hours or the total */
 @media (max-width: 1080px) {
   .booking:not(.has-sel) .summary { display: none; }
   .booking-page .wa-float { display: none; }
@@ -597,6 +574,9 @@ img { max-width: 100%; }
   .booking-page .panel-head h3 { font-size: 24px; }
   .booking-page .date-strip-wrap { padding: 12px 18px; }
   .hour-grid { padding: 0 18px 18px; }
+  .part-grid { grid-template-columns: 1fr; padding: 14px 18px 18px; }
+  .part { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 4px 16px; }
+  .part small { margin: 0; font-size: 15.5px; }
   .hours { grid-template-columns: repeat(4, 1fr); }
 }
 
@@ -769,8 +749,8 @@ main:focus { outline: 0; }
 .check.consent.err input { border-color: var(--orange); }
 .check.consent .err-msg { grid-column: 2; margin-top: 0; }
 .field input, .consent input { scroll-margin: 130px 0 90px; }
-.slot-grid, #slotList, #hourGrid, #todayRows { transition: opacity 0.35s; }
-.times-loading .slot-grid, .times-loading #slotList, .times-loading #hourGrid, .times-loading #todayRows { opacity: 0.35; pointer-events: none; }
+#hourGrid, #partGrid, #todayRows { transition: opacity 0.35s; }
+.times-loading #hourGrid, .times-loading #partGrid, .times-loading #todayRows { opacity: 0.35; pointer-events: none; }
 .coach-card #coachBook { margin-top: 20px; }
 .coach-card #coachBook[hidden] { display: none; }
 .coach-lead .link-arrow { margin-top: 18px; }

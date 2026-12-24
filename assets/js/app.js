@@ -12,7 +12,6 @@
      openHour, closeHour and courtPrice are changed by the owner on the admin/ page. The values here are only
      what the site shows if the club's settings can't be read and this visitor has never seen them. */
   var CONFIG = {
-    courts: 6,
     openHour: 7,        // first slot starts 07:00
     closeHour: 24,      // last slot ends at midnight
     courtPrice: 600,    // ₺ per court-hour, any time of day
@@ -46,17 +45,27 @@
   }
   var lang = pickLang();
 
-  function t(key) {
+  function say(l, key) {
     var ui = I18N.ui || {};
-    var v = ui[lang] && ui[lang][key] != null ? ui[lang][key] : ui.tr && ui.tr[key];
-    if (typeof v === "function") return v.apply(null, Array.prototype.slice.call(arguments, 1));
+    var v = ui[l] && ui[l][key] != null ? ui[l][key] : ui.tr && ui.tr[key];
+    if (typeof v === "function") return v.apply(null, Array.prototype.slice.call(arguments, 2));
     return v != null ? v : key;
   }
-  function locale() { return t("locale"); }
+  function t(key) { return say.apply(null, [lang].concat(Array.prototype.slice.call(arguments))); }
+  /* everything the club receives on WhatsApp is in Turkish, whatever language the visitor reads the site in */
+  function tr(key) { return say.apply(null, ["tr"].concat(Array.prototype.slice.call(arguments))); }
 
   var originals = new Map(); // element -> Turkish HTML written in the page
   var ATTRS = { content: new Map(), alt: new Map(), "aria-label": new Map(), title: new Map() }; // the same for data-i18n-alt etc.
   var rerenders = [];        // dynamic sections re-drawn on language change
+
+  /* the Turkish text of a label or an option, for WhatsApp messages */
+  function turkish(el) {
+    var box = document.createElement("div");
+    box.innerHTML = originals.has(el) ? originals.get(el) : el.innerHTML;
+    return box.textContent.trim();
+  }
+  function turkishChoice(id) { var sel = $("#" + id); return turkish(sel.options[sel.selectedIndex]); }
 
   function applyLang() {
     document.documentElement.lang = lang;
@@ -106,8 +115,8 @@
   function parseKey(k) { var p = k.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
   function hh(h) { return pad(h % 24) + ":00"; }
-  function money(n) { return CONFIG.currency + n.toLocaleString(locale()); }
-  function fmtDay(d, opts) { return d.toLocaleDateString(locale(), opts); }
+  function money(n, l) { return CONFIG.currency + n.toLocaleString(say(l || lang, "locale")); }
+  function fmtDay(d, opts, l) { return d.toLocaleDateString(say(l || lang, "locale"), opts); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
 
   function loadMine() {
@@ -118,8 +127,8 @@
   }
   var mine = loadMine();
 
-  function isMine(dk, court, hour) {
-    return mine.some(function (b) { return b.date === dk && b.court === court && b.hour === hour; });
+  function isMine(dk, hour) {
+    return mine.some(function (b) { return b.date === dk && b.hour === hour; });
   }
 
   /* the time at the club right now (Turkey, UTC+3 all year), whatever the visitor's own time zone is */
@@ -128,9 +137,9 @@
     var now = clubNow();
     return dk === dateKey(now) && hour <= now.getHours();
   }
-  /* the site doesn't know which courts are taken: every open hour can be requested, the club answers on WhatsApp */
-  function status(dk, court, hour) {
-    if (isMine(dk, court, hour)) return "mine";
+  /* the site doesn't know which hours are taken: every open hour can be requested, the club picks the court and answers on WhatsApp */
+  function status(dk, hour) {
+    if (isMine(dk, hour)) return "mine";
     return isPast(dk, hour) || hour < CONFIG.openHour || hour >= CONFIG.closeHour ? "past" : "free";
   }
 
@@ -370,9 +379,9 @@
   if (asks.length) {
     rerenders.push(function () {
       asks.forEach(function (a) {
-        var title = $('[data-i18n="' + a.getAttribute("data-ask") + '"]').textContent.trim();
-        a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(t("askPrice", title));
-        a.setAttribute("aria-label", $("span", a).textContent.trim() + ": " + title);
+        var title = $('[data-i18n="' + a.getAttribute("data-ask") + '"]');
+        a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(tr("askPrice", turkish(title)) + "\n\n" + tr("siteLang", lang));
+        a.setAttribute("aria-label", $("span", a).textContent.trim() + ": " + title.textContent.trim());
       });
     });
   }
@@ -460,13 +469,13 @@
       if (this.value === "junior") { $('input[name="eFor"][value="child"]').checked = true; syncAge(); }
     });
 
-    var labelOf = function (id) { var l = $('label[for="' + id + '"]'); return l ? l.textContent.trim() : ""; };
+    var labelOf = function (id) { var l = $('label[for="' + id + '"]'); return l ? turkish(l) : ""; };
     var legendOf = function (name) {
       var i = $('input[name="' + name + '"]');
       var lg = i && i.closest("fieldset") && $("legend", i.closest("fieldset"));
-      return lg ? lg.textContent.trim() : "";
+      return lg ? turkish(lg).replace(/\?$/, "") : "";
     };
-    var chipText = function (input) { return input.nextElementSibling.textContent.trim(); };
+    var chipText = function (input) { return turkish(input.nextElementSibling); };
 
     enqForm.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -477,14 +486,14 @@
         [consent, consent.checked, "errConsent"]
       ])) return;
 
-      var sel = $("#eInterest");
       var who = $('input[name="eFor"]:checked'), level = $('input[name="eLevel"]:checked');
-      var lines = [t("enqHello"), ""];
-      lines.push(labelOf("eInterest") + ": " + sel.options[sel.selectedIndex].text.trim());
+      var lines = [tr("enqHello"), ""];
+      lines.push(labelOf("eInterest") + ": " + turkishChoice("eInterest"));
       lines.push(legendOf("eFor") + ": " + chipText(who) + (who.value === "child" && $("#eAge").value ? " (" + labelOf("eAge") + ": " + $("#eAge").value + ")" : ""));
       lines.push(legendOf("eLevel") + ": " + chipText(level));
       lines.push(labelOf("eName") + ": " + name.value.trim());
       lines.push(labelOf("ePhone") + ": " + phone.value.trim());
+      lines.push(tr("siteLang", lang));
       if ($("#eMsg").value.trim()) lines.push("", $("#eMsg").value.trim());
 
       var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
@@ -500,8 +509,8 @@
   }
 
   /* ---------- Booking calendar ---------- */
-  var grid = $("#slotGrid");
-  if (grid) initBooking();
+  var hourGrid = $("#hourGrid");
+  if (hourGrid) initBooking();
 
   function initBooking() {
     var today = clubNow(); today.setHours(0, 0, 0, 0);
@@ -509,35 +518,56 @@
     for (var di = 0; di < CONFIG.daysAhead; di++) days.push(addDays(today, di));
     // after the last slot has started, open on tomorrow
     var dayIdx = clubNow().getHours() >= CONFIG.closeHour - 1 ? 1 : 0;
-    var selected = {}; // "date|court|hour" -> {date, court, hour}
+    var selected = {}; // court and lesson: "date|hour" -> {date, hour}
+    var trialDays = {}, trialParts = {}; // trial: the days ("2026-12-28") and parts of the day ("morning") that suit the visitor
 
     var params = new URLSearchParams(location.search);
-    var pDate = params.get("date"), pCourt = +params.get("court"), pHour = +params.get("hour");
+    var pDate = params.get("date"), pHour = +params.get("hour");
     if (pDate) days.forEach(function (d, i) { if (dateKey(d) === pDate) dayIdx = i; });
 
-    /* booking type: court hire, private lesson (court + coach) or free trial lesson (one slot, no charge) */
+    /* booking type: court hire or private lesson (the visitor picks hours), or a free trial (only days and parts of the day; the club offers the time) */
     var TYPES = ["court", "lesson", "trial"];
     var bookType = TYPES.indexOf(params.get("type")) > -1 ? params.get("type") : "court";
     var bookingSection = $(".booking"), typeTabs = $("#typeTabs");
-    // only court hire shows a price; the club gives lesson prices on request
-    function slotLabel() { return bookType === "trial" ? t("freeLabel") : money(CONFIG.courtPrice); }
-    function totalLabel(items) { return bookType === "trial" ? t("freeLabel") : bookType === "lesson" ? "" : money(courtTotal(items)); }
+    var DAY = { weekday: "short", day: "numeric", month: "short" };
     function itemTitle(s) {
-      var head = bookType === "lesson" ? t("lessonShort") : bookType === "trial" ? t("trialShort") : t("court") + " " + s.court;
-      return head + " · " + hh(s.hour) + "–" + hh(s.hour + 1);
+      return t(bookType === "lesson" ? "lessonShort" : "court") + " · " + hh(s.hour) + "–" + hh(s.hour + 1);
     }
-    function slotKey(s) { return s.date + "|" + s.court + "|" + s.hour; }
-    /* the first court this visitor has not asked for yet at this hour */
-    function pickCourt(dk, h) {
-      for (var c = 1; c <= CONFIG.courts; c++) if (status(dk, c, h) === "free" && !selected[dk + "|" + c + "|" + h]) return c;
-      return 0;
+    function slotKey(s) { return s.date + "|" + s.hour; }
+
+    /* parts of the day, cut to the opening hours */
+    var PARTS = [["morning", 0, 12], ["afternoon", 12, 17], ["evening", 17, 24]];
+    function dayParts() {
+      return PARTS.map(function (p) {
+        return { key: p[0], from: Math.max(p[1], CONFIG.openHour), to: Math.min(p[2], CONFIG.closeHour) };
+      }).filter(function (p) { return p.from < p.to; });
     }
-    function selectedAt(dk, h) { return selArray().filter(function (s) { return s.date === dk && s.hour === h; })[0]; }
+    /* trial: today and its parts can be chosen until their last hour has started */
+    function partOpen(p, d) { return !isPast(dateKey(d), p.to - 1); }
+    function trialDayOpen(d) { return dayParts().some(function (p) { return partOpen(p, d); }); }
+    function chosenDays() { return days.filter(function (d) { return trialDays[dateKey(d)] && trialDayOpen(d); }); }
+    function trialPartOpen(p) {
+      var ds = chosenDays();
+      return !ds.length || ds.some(function (d) { return partOpen(p, d); });
+    }
+    function chosenParts() { return dayParts().filter(function (p) { return trialParts[p.key] && trialPartOpen(p); }); }
+    /* the visitor's days and times as [label, list], in language l */
+    function trialRows(l) {
+      return [
+        [say(l, "goodDays"), chosenDays().map(function (d) { return fmtDay(d, DAY, l); })],
+        [say(l, "goodTimes"), chosenParts().map(function (p) { return say(l, p.key) + " " + hh(p.from) + "–" + hh(p.to); })]
+      ];
+    }
+    /* on the page a date or a time range never breaks in the middle */
+    function rowHtml(list) { return list.map(function (x) { return '<span class="nowrap">' + x + "</span>"; }).join(", "); }
+    function hasChoice() {
+      return bookType === "trial" ? !!(chosenDays().length && chosenParts().length) : !!Object.keys(selected).length;
+    }
     /* a chosen time has passed, or the opening hours changed, while the page was open */
     function checkSelected() {
       var lost = false;
       selArray().forEach(function (s) {
-        if (status(s.date, s.court, s.hour) === "free") return;
+        if (status(s.date, s.hour) === "free") return;
         delete selected[slotKey(s)];
         lost = true;
       });
@@ -560,15 +590,26 @@
       document.title = page.title + " — Nashira Spor Kulübü, " + t("city");
     }
 
+    /* redraws a group of buttons and keeps the keyboard on the one that was just pressed */
+    function draw(box, html) {
+      var i = $$("button", box).indexOf(document.activeElement);
+      box.innerHTML = html;
+      var b = i > -1 && $$("button", box)[i];
+      if (b) b.focus({ preventScroll: true });
+    }
+
     var strip = $("#dateStrip");
     function renderDates() {
-      strip.innerHTML = days.map(function (d, i) {
+      var trial = bookType === "trial";   // several days can be on at once
+      draw(strip, days.map(function (d, i) {
+        var isOn = trial ? !!trialDays[dateKey(d)] && trialDayOpen(d) : i === dayIdx;
         var label = i === 0 ? t("todayShort") : i === 1 ? t("tomorrowShort") : fmtDay(d, { weekday: "short" });
-        return '<button class="date-chip' + (i === dayIdx ? " on" : "") + '" data-i="' + i + '" aria-pressed="' + (i === dayIdx) + '">' +
+        return '<button type="button" class="date-chip' + (isOn ? " on" : "") + '" data-i="' + i + '" aria-pressed="' + isOn + '"' +
+          (trial && !trialDayOpen(d) ? " disabled" : "") + ">" +
           "<small>" + label + "</small><strong>" + d.getDate() + "</strong><span>" + fmtDay(d, { month: "short" }) + "</span></button>";
-      }).join("");
+      }).join(""));
       var on = $(".date-chip.on", strip);
-      if (!on) return;
+      if (!on || trial) return;
       // move the row only when the chosen day is out of sight, and never stop half-way through a day
       var left = on.offsetLeft - strip.offsetLeft - 2, view = strip.clientWidth;
       if (left < strip.scrollLeft - 4 || left + on.offsetWidth > strip.scrollLeft + view) strip.scrollLeft = left;
@@ -576,173 +617,68 @@
     strip.addEventListener("click", function (e) {
       var b = e.target.closest(".date-chip");
       if (!b) return;
-      dayIdx = +b.getAttribute("data-i");
-      renderDates(); renderGrid();
+      var i = +b.getAttribute("data-i");
+      if (bookType === "trial") {
+        var dk = dateKey(days[i]);
+        trialDays[dk] = !trialDays[dk];
+      } else dayIdx = i;
+      renderDates(); renderTimes(); renderSummary();
     });
     $("#datePrev").addEventListener("click", function () { strip.scrollLeft -= strip.clientWidth; });
     $("#dateNext").addEventListener("click", function () { strip.scrollLeft += strip.clientWidth; });
 
-    var moon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-
-    function renderGrid() {
-      var dk = dateKey(days[dayIdx]);
-      var html = '<div class="gh">' + t("time") + "</div>";
-      for (var c = 1; c <= CONFIG.courts; c++) html += '<div class="gh">' + t("court") + "<b>" + c + "</b></div>";
-      for (var h = CONFIG.openHour; h < CONFIG.closeHour; h++) {
-        html += '<div class="gt">' + (h >= CONFIG.litFrom ? moon : "") + hh(h) + "</div>";
-        for (var c2 = 1; c2 <= CONFIG.courts; c2++) {
-          var st = status(dk, c2, h), key = dk + "|" + c2 + "|" + h;
-          var isSel = !!selected[key];
-          var label = t("court") + " " + c2 + ", " + hh(h) + " – " +
-            (st === "free" ? t("available") + (bookType === "lesson" ? "" : ", " + slotLabel()) : st === "mine" ? t("yourBooking") : t("unavailable"));
-          html += '<button class="slot ' + st + (isSel ? " sel" : "") + '" data-c="' + c2 + '" data-h="' + h + '"' +
-            (st !== "free" ? " disabled" : "") + ' aria-pressed="' + isSel + '" aria-label="' + label + '">' +
-            (st === "free" ? '<span class="p" aria-hidden="true">' + (isSel ? "✓" : "+") + "</span>" : st === "mine" ? t("yours") : "") +   // one price for every hour: it is written under the table
-            "</button>";
-        }
+    /* step 2: the day's hours in three groups, or for a trial the parts of the day themselves */
+    var partGrid = $("#partGrid");
+    function renderTimes() {
+      if (bookType === "trial") {
+        $("#dayTitle").textContent = t("trialDays");
+        draw(partGrid, dayParts().map(function (p) {
+          var open = trialPartOpen(p), isSel = open && !!trialParts[p.key];
+          return '<button type="button" class="hour part free' + (isSel ? " sel" : "") + '" data-part="' + p.key + '"' + (open ? "" : " disabled") +
+            ' aria-pressed="' + isSel + '">' + t(p.key) + "<small>" + hh(p.from) + " – " + hh(p.to) + "</small></button>";
+        }).join(""));
+        return;
       }
-      grid.innerHTML = html;
+      var dk = dateKey(days[dayIdx]);
       $("#dayTitle").textContent = fmtDay(days[dayIdx], { weekday: "long", day: "numeric", month: "long" });
-      renderList(dk);
-      renderHours(dk);
-    }
-
-    /* lessons and trials: the day's hours in three groups */
-    var hourGrid = $("#hourGrid");
-    var PARTS = [["morning", 0, 12], ["afternoon", 12, 17], ["evening", 17, 24]];
-    function renderHours(dk) {
-      hourGrid.innerHTML = PARTS.map(function (p) {
+      draw(hourGrid, dayParts().map(function (p) {
         var html = "";
-        for (var h = Math.max(p[1], CONFIG.openHour); h < Math.min(p[2], CONFIG.closeHour); h++) {
-          if (isPast(dk, h)) continue;
-          var asked = mine.some(function (b) { return b.date === dk && b.hour === h; });
-          var st = asked ? "mine" : "free", isSel = !!selectedAt(dk, h);
-          html += '<button type="button" class="hour ' + st + (isSel ? " sel" : "") + '" data-h="' + h + '"' + (asked ? " disabled" : "") +
-            ' aria-pressed="' + isSel + '">' + hh(h) + (asked ? "<small>" + t("yours") + "</small>" : "") + "</button>";
+        for (var h = p.from; h < p.to; h++) {
+          var st = status(dk, h), isSel = !!selected[dk + "|" + h];
+          if (st === "past") continue;
+          html += '<button type="button" class="hour ' + st + (isSel ? " sel" : "") + '" data-h="' + h + '"' + (st === "mine" ? " disabled" : "") +
+            ' aria-pressed="' + isSel + '">' + hh(h) + (st === "mine" ? "<small>" + t("yours") + "</small>" : "") + "</button>";
         }
-        return html ? "<h4>" + t(p[0]) + '</h4><div class="hours">' + html + "</div>" : "";
-      }).join("");
+        return html ? "<h4>" + t(p.key) + '</h4><div class="hours">' + html + "</div>" : "";
+      }).join(""));
     }
     hourGrid.addEventListener("click", function (e) {
       var b = e.target.closest(".hour.free");
       if (!b) return;
-      var h = +b.getAttribute("data-h"), dk = dateKey(days[dayIdx]), was = selectedAt(dk, h);
-      if (was) delete selected[slotKey(was)];
-      else {
-        if (bookType === "trial") selected = {};
-        var s = { date: dk, court: pickCourt(dk, h), hour: h };
-        if (s.court) selected[slotKey(s)] = s;
-      }
-      renderGrid(); renderSummary();
+      var s = { date: dateKey(days[dayIdx]), hour: +b.getAttribute("data-h") }, key = slotKey(s);
+      if (selected[key]) delete selected[key]; else selected[key] = s;
+      renderTimes(); renderSummary();
     });
-
-    /* phones: "by time" (pick an hour, then a court) or "by court" (pick a court, then its hours) */
-    var courtTabs = $("#courtTabs"), slotList = $("#slotList"), viewToggle = $("#viewToggle");
-    var listCourt = pCourt >= 1 && pCourt <= CONFIG.courts ? pCourt : 1;
-    var listMode = pCourt ? "court" : "time";
-    var listHour = pHour >= CONFIG.openHour && pHour < CONFIG.closeHour ? pHour : null;
-    function renderList(dk) {
-      if (!slotList) return;
-      if (viewToggle) $$("button", viewToggle).forEach(function (b) {
-        var on = b.getAttribute("data-view") === listMode;
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-      if (listMode === "time") return renderByTime(dk);
-      var tabs = "";
-      for (var c = 1; c <= CONFIG.courts; c++) {
-        tabs += '<button class="court-tab' + (c === listCourt ? " on" : "") + '" data-court="' + c + '" aria-pressed="' + (c === listCourt) + '">' +
-          t("court") + " " + c + "</button>";
-      }
-      courtTabs.innerHTML = tabs;
-      var html = "";
-      for (var h2 = CONFIG.openHour; h2 < CONFIG.closeHour; h2++) {
-        var st = status(dk, listCourt, h2), isSel = !!selected[dk + "|" + listCourt + "|" + h2];
-        if (st === "past") continue;
-        html += '<button class="slot ' + st + (isSel ? " sel" : "") + '" data-c="' + listCourt + '" data-h="' + h2 + '"' +
-          (st !== "free" ? " disabled" : "") + ' aria-pressed="' + isSel + '">' +
-          "<b>" + (h2 >= CONFIG.litFrom ? moon : "") + hh(h2) + "</b>" +
-          (st === "free" ? (isSel ? '<span class="p">✓</span>' : "") : '<span class="p">' + t("yours") + "</span>") + "</button>";
-      }
-      slotList.innerHTML = html;
-    }
-    function renderByTime(dk) {
-      var hours = [];
-      for (var h = CONFIG.openHour; h < CONFIG.closeHour; h++) if (!isPast(dk, h)) hours.push(h);
-      if (listHour === null || hours.indexOf(listHour) < 0) {
-        listHour = hours[0];
-      }
-      courtTabs.innerHTML = hours.map(function (h) {
-        return '<button class="court-tab' + (h === listHour ? " on" : "") + '" data-hour="' + h + '" aria-pressed="' + (h === listHour) + '">' +
-          (h >= CONFIG.litFrom ? moon : "") + hh(h) + "</button>";
-      }).join("");
-      var on = $(".court-tab.on", courtTabs);
-      if (on) courtTabs.scrollLeft = on.offsetLeft - courtTabs.offsetLeft - 18;
-      if (listHour == null) { slotList.innerHTML = ""; return; }
-      var html = "";
-      for (var c = 1; c <= CONFIG.courts; c++) {
-        var st = status(dk, c, listHour), isSel = !!selected[dk + "|" + c + "|" + listHour];
-        html += '<button class="slot ' + st + (isSel ? " sel" : "") + '" data-c="' + c + '" data-h="' + listHour + '"' +
-          (st !== "free" ? " disabled" : "") + ' aria-pressed="' + isSel + '">' +
-          "<b>" + t("court") + " " + c + "</b>" +
-          (st === "free" ? (isSel ? '<span class="p">✓</span>' : "") : '<span class="p">' + t("yours") + "</span>") + "</button>";
-      }
-      slotList.innerHTML = html;
-    }
-    if (courtTabs) {
-      courtTabs.addEventListener("click", function (e) {
-        var b = e.target.closest(".court-tab");
-        if (!b) return;
-        if (b.hasAttribute("data-hour")) listHour = +b.getAttribute("data-hour");
-        else listCourt = +b.getAttribute("data-court");
-        renderList(dateKey(days[dayIdx]));
-      });
-    }
-    if (viewToggle) {
-      viewToggle.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-view]");
-        if (!b || b.getAttribute("data-view") === listMode) return;
-        listMode = b.getAttribute("data-view");
-        renderList(dateKey(days[dayIdx]));
-      });
-    }
-
-    function onSlot(e) {
-      var b = e.target.closest(".slot.free");
+    partGrid.addEventListener("click", function (e) {
+      var b = e.target.closest(".part");
       if (!b) return;
-      var c = +b.getAttribute("data-c"), h = +b.getAttribute("data-h");
-      var dk = dateKey(days[dayIdx]), key = dk + "|" + c + "|" + h;
-      if (selected[key]) delete selected[key];
-      else {
-        if (bookType === "trial") selected = {};
-        selected[key] = { date: dk, court: c, hour: h };
-      }
-      renderGrid(); renderSummary();
-    }
-    grid.addEventListener("click", onSlot);
-    if (slotList) slotList.addEventListener("click", onSlot);
+      var key = b.getAttribute("data-part");
+      trialParts[key] = !trialParts[key];
+      renderTimes(); renderSummary();
+    });
 
     if (typeTabs) {
       typeTabs.addEventListener("click", function (e) {
         var b = e.target.closest("[data-type]");
         if (!b || b.getAttribute("data-type") === bookType) return;
         bookType = b.getAttribute("data-type");
-        // lessons and trials need one court per hour, a trial is a single hour
-        if (bookType !== "court") {
-          var had = selArray();
-          selected = {};
-          had.forEach(function (s) {
-            if (selectedAt(s.date, s.hour) || (bookType === "trial" && selArray().length)) return;
-            selected[slotKey(s)] = s;
-          });
-        }
         if (bookType === "trial") $$("#extras input").forEach(function (i) { i.checked = false; });
         if (history.replaceState) {
           var u = new URL(location.href);
           if (bookType === "court") u.searchParams.delete("type"); else u.searchParams.set("type", bookType);
           history.replaceState(null, "", u);
         }
-        renderType(); renderGrid(); renderSummary();
+        renderType(); renderDates(); renderTimes(); renderSummary();
       });
     }
 
@@ -756,7 +692,7 @@
       return r.height > 0 && r.top < window.innerHeight * 0.6 && r.bottom > 140;
     }
     function updateBar() {
-      var show = !!Object.keys(selected).length && !summaryInView;
+      var show = hasChoice() && !summaryInView;
       bookBar.classList.toggle("show", show);
       document.body.classList.toggle("bar-on", show);
     }
@@ -774,98 +710,85 @@
     }
     function selArray() {
       return Object.keys(selected).map(function (k) { return selected[k]; }).sort(function (a, b) {
-        return a.date < b.date ? -1 : a.date > b.date ? 1 : a.hour - b.hour || a.court - b.court;
+        return a.date < b.date ? -1 : a.date > b.date ? 1 : a.hour - b.hour;
       });
     }
     function courtTotal(items) {
       return items.length * CONFIG.courtPrice;
     }
     function renderSummary() {
-      var items = selArray();
-      bookingSection.classList.toggle("has-sel", !!items.length);   // the form appears once a time is picked
-      selList.innerHTML = items.map(function (s) {
-        return "<li><div><b>" + itemTitle(s) + "</b><small>" +
-          fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + (s.hour >= CONFIG.litFrom ? " · " + t("floodlit") : "") +
-          "</small></div><span>" + (bookType === "lesson" ? "" : slotLabel()) + '</span><button class="rm" data-k="' + slotKey(s) +
+      var trial = bookType === "trial", items = selArray(), total = bookType === "court" ? money(courtTotal(items)) : "";
+      bookingSection.classList.toggle("has-sel", hasChoice());   // the form appears once a time is picked
+      selList.innerHTML = trial ? trialRows(lang).map(function (r) {
+        return "<li><div><small>" + r[0] + "</small><b>" + rowHtml(r[1]) + "</b></div></li>";
+      }).join("") : items.map(function (s) {
+        return "<li><div><b>" + itemTitle(s) + "</b><small>" + fmtDay(parseKey(s.date), DAY) + (s.hour >= CONFIG.litFrom ? " · " + t("floodlit") : "") +
+          "</small></div><span>" + (bookType === "court" ? money(CONFIG.courtPrice) : "") + '</span><button type="button" class="rm" data-k="' + slotKey(s) +
           '" aria-label="' + t("remove") + '">×</button></li>';
       }).join("");
-      totalEl.textContent = totalLabel(items);
+      totalEl.textContent = total;
       if (bookBar) {
-        $("#bbCount").textContent = bookType === "trial" ? t("trialShort") : t("barCount", items.length);
-        $("#bbTotal").textContent = totalLabel(items);
+        $("#bbCount").textContent = trial ? t("trialShort") : t("barCount", items.length);
+        $("#bbTotal").textContent = trial ? t("dayCount", chosenDays().length) + " · " + chosenParts().map(function (p) { return t(p.key); }).join(", ") : total;
         summaryInView = isSummaryInView();
         updateBar();
       }
-      confirmBtn.disabled = !items.length;
-      confirmBtn.textContent = bookType === "lesson" ? t("lessonN", items.length)
-        : bookType === "trial" ? t("trialBtn") : t("confirmN", items.length);
+      confirmBtn.disabled = !hasChoice();
+      confirmBtn.textContent = trial ? t("trialBtn") : t(bookType === "lesson" ? "lessonN" : "confirmN", items.length);
     }
     selList.addEventListener("click", function (e) {
       var b = e.target.closest(".rm");
       if (!b) return;
       delete selected[b.getAttribute("data-k")];
-      renderGrid(); renderSummary();
+      renderTimes(); renderSummary();
     });
     $$("#extras input").forEach(function (i) { i.addEventListener("change", renderSummary); });
 
     /* submit */
-    var pending = null;   // the hours in the confirmation window, until the visitor opens WhatsApp
+    var pending = null;   // the hours in the confirmation window (none for a trial), until the visitor opens WhatsApp
     $("#bookForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      var items = selArray();
-      if (!items.length) return;
+      if (!hasChoice()) return;
+      var trial = bookType === "trial", items = trial ? [] : selArray();
       var name = $("#fName"), phone = $("#fPhone"), email = $("#fEmail");
-      var mail = bookType === "trial" ? "" : email.value.trim();   // the trial form has no email field
+      var mail = trial ? "" : email.value.trim();   // the trial form has no email field
       if (!checkForm([
         [name, name.value.trim().length > 1, "errName"],
         [phone, goodPhone(phone.value), "errPhone"],
         [email, !mail || /^\S+@\S+\.\S+$/.test(mail), "errEmail"]
       ])) return;
 
-      var totalSum = courtTotal(items);
+      /* The request goes to the club on WhatsApp, in Turkish; the club confirms it there. */
+      var labelText = function (id) { return turkish($('label[for="' + id + '"]')).replace(/\s*\(.*\)$/, "").replace(/\?$/, ""); };
+      var choice = function (id) { return labelText(id) + ": " + turkishChoice(id); };
+      var extras = trial ? [] : $$("#extras input:checked").map(function (i) { return turkish($("span > span", i.parentNode)); });
 
-      /* The request goes to the club on WhatsApp; the club confirms it there. */
-      var labelText = function (id) { return $('label[for="' + id + '"]').textContent.trim().replace(/\s*\(.*\)$/, "").replace(/\?$/, ""); };
-      var extras = $$("#extras input:checked").map(function (i) {
-        return $("span > span", i.parentNode).textContent.trim();
-      });
-      var optText = function (id) { var sel = $("#" + id); return sel.options[sel.selectedIndex].text.trim(); };
-      var hello = bookType === "lesson" ? t("lessonHello") : bookType === "trial" ? t("trialHello") : t("bookHello");
-
-      // what the visitor chose
-      var details = [];
-      if (bookType === "lesson") details.push(labelText("fCoach") + ": " + optText("fCoach"));
-      if (bookType !== "court") {
-        details.push(labelText("fFor") + ": " + optText("fFor"));
-        details.push(labelText("fLevel") + ": " + optText("fLevel"));
-      } else {
-        details.push(labelText("fPlayers") + ": " + optText("fPlayers"));
-      }
-      if (extras.length && bookType !== "trial") details.push(t("extras") + ": " + extras.join(", "));
-      if (mail) details.push(labelText("fEmail") + ": " + mail);
-
-      var lines = [hello, ""];
+      var lines = [tr(bookType + "Hello"), ""];
+      if (trial) trialRows("tr").forEach(function (r) { lines.push(r[0] + ": " + r[1].join(", ")); });
       items.forEach(function (s) {
-        lines.push("• " + fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + " · " +
-          hh(s.hour) + "–" + hh(s.hour + 1) + (bookType === "court" ? " · " + t("court") + " " + s.court + " · " + money(CONFIG.courtPrice) : ""));
+        lines.push("• " + fmtDay(parseKey(s.date), DAY, "tr") + " · " + hh(s.hour) + "–" + hh(s.hour + 1) +
+          (bookType === "court" ? " · " + money(CONFIG.courtPrice, "tr") : ""));
       });
       lines.push("");
-      details.forEach(function (l) { lines.push(l); });
-      if (bookType === "court") lines.push(t("totalPay") + ": " + money(totalSum));
-      if (bookType === "lesson") lines.push("", t("lessonAskPrice"));
-      lines.push("", labelText("fName") + ": " + name.value.trim(), labelText("fPhone") + ": " + phone.value.trim());
+      if (bookType === "court") lines.push(choice("fPlayers"));
+      if (bookType === "lesson") lines.push(choice("fCoach"));
+      if (bookType !== "court") lines.push(choice("fFor"), choice("fLevel"));
+      if (extras.length) lines.push(tr("extras") + ": " + extras.join(", "));
+      if (mail) lines.push(labelText("fEmail") + ": " + mail);
+      if (bookType === "court") lines.push(tr("totalPay") + ": " + money(courtTotal(items), "tr"));
+      if (bookType === "lesson") lines.push("", tr("lessonAskPrice"));
+      lines.push("", labelText("fName") + ": " + name.value.trim(), labelText("fPhone") + ": " + phone.value.trim(), tr("siteLang", lang));
 
       $("#mRetry").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
       firstName = name.value.trim().split(" ")[0];
       setSent(false);
       $("#mTitle").textContent = t("mTitle", firstName);
-      $("#mText").textContent = t("requestReady");
-      $("#mList").innerHTML = items.map(function (s) {
-        return "<li><span>" + fmtDay(parseKey(s.date), { weekday: "short", day: "numeric", month: "short" }) + " · " + hh(s.hour) +
-          "</span><span>" + (bookType === "lesson" ? t("lessonShort") : bookType === "trial" ? t("trialShort") : t("court") + " " + s.court) + "</span></li>";
-      }).join("") + (bookType === "court" ? "<li><span><b>" + t("totalPay") + "</b></span><span><b>" + money(totalSum) + "</b></span></li>" : "");
-      // a lesson or trial has no court yet: the club chooses it
-      pending = items.map(function (s) { return { date: s.date, court: bookType === "court" ? s.court : 0, hour: s.hour }; });
+      $("#mText").textContent = t(trial ? "trialReady" : "requestReady");
+      var row = function (a, b) { return "<li><span>" + a + "</span><span>" + b + "</span></li>"; };
+      $("#mList").innerHTML = trial ? trialRows(lang).map(function (r) { return row(r[0], rowHtml(r[1])); }).join("") : items.map(function (s) {
+        return row(fmtDay(parseKey(s.date), DAY) + " · " + hh(s.hour), bookType === "lesson" ? t("lessonShort") : money(CONFIG.courtPrice));
+      }).join("") + (bookType === "court" ? row("<b>" + t("totalPay") + "</b>", "<b>" + money(courtTotal(items)) + "</b>") : "");
+      pending = items;
       openModal();
     });
 
@@ -879,16 +802,16 @@
       done.className = "btn " + (sent ? "btn-navy" : "btn-line");
       if (!sent) return;
       $("#mTitle").textContent = t("mSent", firstName);
-      $("#mText").textContent = t("mSentText");
+      $("#mText").textContent = t(bookType === "trial" ? "trialSentText" : "mSentText");
       if (!pending) return;
       // only now are the hours marked "Requested"; closing the window without sending keeps the choice and the form
       mine = mine.concat(pending);
       saveMine(mine);   // kept in memory for this visit even if storage is blocked
       pending = null;
-      selected = {};
+      if (bookType === "trial") { trialDays = {}; trialParts = {}; } else selected = {};
       $("#bookForm").reset();
       $$("#extras input").forEach(function (i) { i.checked = false; });
-      renderGrid(); renderSummary();
+      renderType(); renderDates(); renderTimes(); renderSummary();
     }
     $("#mRetry").addEventListener("click", function () { setTimeout(function () { setSent(true); }, 700); });
     function openModal() { modal.classList.add("open"); holdPage(modal, true); $("#mRetry").focus(); }
@@ -897,29 +820,21 @@
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
 
-    /* preselect from links like booking.html?date=…&hour=18 (any free court) or …&court=3&hour=18 */
+    /* preselect from links like booking.html?date=…&hour=18 */
     if (pHour && pDate) {
-      var dk0 = dateKey(days[dayIdx]), c0 = pCourt || pickCourt(dk0, pHour);
-      if (c0 && status(dk0, c0, pHour) === "free") selected[dk0 + "|" + c0 + "|" + pHour] = { date: dk0, court: c0, hour: pHour };
+      var s0 = { date: dateKey(days[dayIdx]), hour: pHour };
+      if (status(s0.date, s0.hour) === "free") selected[slotKey(s0)] = s0;
     }
 
     rerenders.push(function () {
       if (dayIdx === 0 && clubNow().getHours() >= CONFIG.closeHour - 1) dayIdx = 1;
-      checkSelected(); renderType(); renderDates(); renderGrid(); renderSummary();
+      checkSelected(); renderType(); renderDates(); renderTimes(); renderSummary();
     });
-
-    if (pCourt) {
-      setTimeout(function () {
-        var target = $('.slot[data-c="' + pCourt + '"]' + (pHour ? '[data-h="' + pHour + '"]' : ""), grid);
-        var sc = $(".slot-scroller");
-        if (target && sc) sc.scrollLeft = Math.max(0, target.offsetLeft - 120);
-      }, 50);
-    }
   }
 
   /* ---------- Go ---------- */
   applyLang();
-  if (grid || todayRows) {
+  if (hourGrid || todayRows) {
     // hours that have passed go away while the page stays open
     var refresh = function () { if (!document.hidden) rerenders.forEach(function (fn) { fn(); }); };
     setInterval(refresh, 60000);

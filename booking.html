@@ -15,12 +15,12 @@
     })(document.documentElement);
   </script>
   <title>Kort rezervasyonu — Nashira Spor Kulübü, Antalya</title>
-  <meta name="description" data-i18n-content="meta.bookingDesc" content="Nashira'da kırmızı toprak kort, özel ders ya da ücretsiz deneme dersi ayırtın — saat seçin, talebinizi WhatsApp'tan gönderin.">
+  <meta name="description" data-i18n-content="meta.bookingDesc" content="Nashira'da kırmızı toprak kort, özel ders ya da ücretsiz deneme dersi ayırtın — size uygun zamanı seçin, talebinizi WhatsApp'tan gönderin.">
   <!-- Link previews (WhatsApp, Instagram, Facebook, Telegram). These must be full addresses. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nashira Spor Kulübü">
   <meta property="og:title" content="Kort rezervasyonu — Nashira Spor Kulübü, Antalya">
-  <meta property="og:description" content="Kort, özel ders veya ücretsiz deneme dersi için saat seçin, talebinizi WhatsApp'tan gönderin.">
+  <meta property="og:description" content="Kort, özel ders veya ücretsiz deneme dersi için size uygun zamanı seçin, talebinizi WhatsApp'tan gönderin.">
   <meta property="og:url" content="https://nashiratennis.com.tr/booking">
   <meta property="og:image" content="https://nashiratennis.com.tr/assets/img/og-photo.jpg">
   <meta property="og:image:width" content="1200">
@@ -37,8 +37,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
-  <link rel="stylesheet" href="assets/css/sport.css?v=51">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/sport.css?v=52">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
@@ -115,7 +115,7 @@
               <button type="button" data-type="trial" data-i18n="bt.trial">Ücretsiz deneme</button>
             </div>
             <div class="panel-head">
-              <div><span class="step" data-i18n="bk.step1">Adım 1 · Gün seçin</span><h3 id="dayTitle"></h3></div>
+              <div><span class="step for-hours" data-i18n="bk.step1">Adım 1 · Gün seçin</span><span class="step for-trial" data-i18n="bk.step1t">Adım 1 · Gün seçin</span><h3 id="dayTitle"></h3></div>
             </div>
             <div class="date-strip-wrap">
               <button class="date-nav" id="datePrev" aria-label="‹"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -123,27 +123,17 @@
               <button class="date-nav" id="dateNext" aria-label="›"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
             <div class="panel-head" style="border-bottom:1px solid var(--line)">
-              <div><span class="step" data-i18n="bk.step2">Adım 2 · Saat seçin</span></div>
-              <div class="legend">
+              <div><span class="step for-hours" data-i18n="bk.step2">Adım 2 · Saat seçin</span><span class="step for-trial" data-i18n="bk.step2t">Adım 2 · Bir veya birkaç saat aralığı seçin</span></div>
+              <div class="legend for-hours">
                 <span><i class="l-free"></i><span data-i18n="lg.free">Açık</span></span>
                 <span><i class="l-sel"></i><span data-i18n="lg.sel">Seçili</span></span>
                 <span><i class="l-mine"></i><span data-i18n="lg.mine">Talep edildi</span></span>
               </div>
             </div>
-            <!-- lessons and trials: only a time to pick, the club chooses the court -->
-            <div class="hour-grid" id="hourGrid"></div>
-            <!-- court hire: pick the court as well -->
-            <div class="court-pick">
-            <div class="view-toggle" id="viewToggle" role="group" data-i18n-aria-label="a.view" aria-label="Görünüm">
-              <button type="button" data-view="time" data-i18n="bk.byTime">Saate göre</button>
-              <button type="button" data-view="court" data-i18n="bk.byCourt">Korta göre</button>
-            </div>
-            <div class="court-tabs" id="courtTabs"></div>
-            <div class="slot-list" id="slotList"></div>
-            <div class="slot-scroller">
-              <div class="slot-grid" id="slotGrid"></div>
-            </div>
-            </div>
+            <!-- courts and lessons: the visitor picks hours, the club chooses the court -->
+            <div class="hour-grid for-hours" id="hourGrid"></div>
+            <!-- free trial: only parts of the day, the club offers the exact time -->
+            <div class="part-grid for-trial" id="partGrid"></div>
             <div class="grid-foot">
               <span><span class="for-court"><b data-price>₺600</b> <span data-i18n="bk.priceNote">kort başına, saatlik ·</span></span> <span data-i18n="bk.litNote">☾ 17:00'den itibaren ışıklı</span></span>
             </div>
@@ -158,8 +148,9 @@
           </div>
           <div class="summary-body">
             <div class="sel-none">
-              <p class="sel-empty" data-i18n="bk.empty">Takvimden bir saat seçin, burada görünecek.</p>
-              <p class="fine"><span data-i18n="bk.fine">Rezervasyonunuz, WhatsApp'tan onayladığımızda kesinleşir.</span> <span class="for-paid" data-i18n="bk.pay">Ödeme kulüp resepsiyonunda yapılır.</span></p>
+              <p class="sel-empty for-hours" data-i18n="bk.empty">Takvimden bir saat seçin, burada görünecek.</p>
+              <p class="sel-empty for-trial" data-i18n="bk.emptyt">Size uygun günleri ve saat aralığını seçin, burada görünecek.</p>
+              <p class="fine"><span class="for-hours" data-i18n="bk.fine">Rezervasyonunuz, WhatsApp'tan onayladığımızda kesinleşir.</span><span class="for-trial" data-i18n="bk.finet">Dersin kesin saatini size WhatsApp'tan önereceğiz.</span> <span class="for-paid" data-i18n="bk.pay">Ödeme kulüp resepsiyonunda yapılır.</span></p>
               <img class="sel-photo" src="assets/img/photos/hero-player-700.jpg" data-i18n-alt="alt.forehand" alt="Toprak kortta forehand vuran bir Nashira antrenörü" loading="lazy" decoding="async">
             </div>
             <!-- shown once a time is picked -->
@@ -207,7 +198,7 @@
               </div>
               <div class="field for-paid"><label for="fEmail" data-i18n="f.email">E-posta (isteğe bağlı)</label><input id="fEmail" type="email" autocomplete="email"></div>
               <button class="btn btn-gold btn-block" id="confirmBtn" type="submit" disabled>Talep gönder</button>
-              <p class="fine"><span data-i18n="bk.fine">Rezervasyonunuz, WhatsApp'tan onayladığımızda kesinleşir.</span> <span class="for-paid" data-i18n="bk.pay">Ödeme kulüp resepsiyonunda yapılır.</span></p>
+              <p class="fine"><span class="for-hours" data-i18n="bk.fine">Rezervasyonunuz, WhatsApp'tan onayladığımızda kesinleşir.</span><span class="for-trial" data-i18n="bk.finet">Dersin kesin saatini size WhatsApp'tan önereceğiz.</span> <span class="for-paid" data-i18n="bk.pay">Ödeme kulüp resepsiyonunda yapılır.</span></p>
               <p class="fine privacy-line"><span data-i18n="f.privacyNote">Verilerinizin nasıl kullanıldığı:</span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="f.privacyLink">Aydınlatma metni</a></p>
             </form>
             </div>
@@ -261,7 +252,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=27"></script>
-<script src="assets/js/app.js?v=18"></script>
+<script src="assets/js/i18n.js?v=28"></script>
+<script src="assets/js/app.js?v=19"></script>
 </body>
 </html>

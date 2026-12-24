@@ -5,18 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     document.documentElement.classList.add("js");
-    /* Turkish and Russian visitors: keep the English text hidden for the moment it takes to translate the page */
+    /* The page is written in Turkish. For English and Russian the text stays hidden for the moment it takes to translate it */
     (function (d) {
       var q = /[?&]lang=(en|tr|ru)\b/.exec(location.search), l = q && q[1];
       try { l = l || localStorage.getItem("nashira-lang"); } catch (e) {}
-      l = l || (navigator.language || "en").slice(0, 2).toLowerCase();
-      if (l !== "tr" && l !== "ru") return;
+      if (l !== "en" && l !== "ru") return;
       d.classList.add("lang-wait");
       setTimeout(function () { d.classList.remove("lang-wait"); }, 3000);
     })(document.documentElement);
   </script>
-  <title data-i18n="meta.privacy">Privacy Notice — Nashira Spor Kulübü</title>
-  <meta name="description" data-i18n-content="meta.privacyDesc" content="How Nashira Spor Kulübü processes the personal data you send through court bookings and enquiries (KVKK notice).">
+  <title data-i18n="meta.privacy">Aydınlatma Metni — Nashira Spor Kulübü</title>
+  <meta name="description" data-i18n-content="meta.privacyDesc" content="Nashira Spor Kulübü'nün kort rezervasyonları ve başvurular aracılığıyla gönderdiğiniz kişisel verileri nasıl işlediği (KVKK aydınlatma metni).">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#ffffff">
   <link rel="alternate" hreflang="tr" href="https://olegogurev-glitch.github.io/nashira-website/privacy.html?lang=tr">
@@ -26,14 +25,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <link rel="stylesheet" href="assets/css/sport.css?v=49">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/sport.css?v=50">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 </head>
 <body>
-<a href="#main" class="skip" data-i18n="skip">Skip to content</a>
+<a href="#main" class="skip" data-i18n="skip">İçeriğe geç</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="emblem" viewBox="0 0 100 100">
@@ -52,28 +51,28 @@
 
 <header class="site-header solid" id="header">
   <div class="wrap header-inner">
-    <a href="index.html" class="brand" aria-label="Nashira Spor Kulübü — home">
+    <a href="index.html" class="brand" data-i18n-aria-label="a.home" aria-label="Nashira Spor Kulübü — ana sayfa">
       <svg class="brand-mark"><use href="#emblem"/></svg>
       <span class="brand-text">
         <span class="brand-name">NASHIRA</span>
         <span class="brand-sub">Spor Kulübü · Antalya</span>
       </span>
     </a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="index.html#academy" data-i18n="nav.academy">Academy</a>
-      <a href="index.html#programs" data-i18n="nav.programs">Programmes &amp; prices</a>
-      <a href="index.html#facilities" data-i18n="nav.facilities">Facilities</a>
-      <a href="index.html#team" data-i18n="nav.team">Team</a>
-      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-setlang="en" lang="en" aria-label="English">EN</button>
+    <nav class="nav" id="nav" data-i18n-aria-label="a.main" aria-label="Ana menü">
+      <a href="index.html#academy" data-i18n="nav.academy">Akademi</a>
+      <a href="index.html#programs" data-i18n="nav.programs">Programlar ve fiyatlar</a>
+      <a href="index.html#facilities" data-i18n="nav.facilities">Tesisler</a>
+      <a href="index.html#team" data-i18n="nav.team">Antrenörler</a>
+      <a href="index.html#contact" data-i18n="nav.contact">İletişim</a>
+      <div class="lang" role="group" data-i18n-aria-label="a.lang" aria-label="Dil">
         <button type="button" data-setlang="tr" lang="tr" aria-label="Türkçe">TR</button>
+        <button type="button" data-setlang="en" lang="en" aria-label="English">EN</button>
         <button type="button" data-setlang="ru" lang="ru" aria-label="Русский">RU</button>
       </div>
-      <a href="booking.html?type=trial" class="btn btn-gold nav-trial" data-i18n="hero.trial">Free trial lesson</a>
-      <a href="booking.html" class="btn btn-gold" data-i18n="nav.book">Book a court</a>
+      <a href="booking.html?type=trial" class="btn btn-gold nav-trial" data-i18n="hero.trial">Ücretsiz deneme dersi</a>
+      <a href="booking.html" class="btn btn-gold" data-i18n="nav.book">Kort ayırt</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+    <button class="burger" id="burger" data-i18n-aria-label="a.menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -83,8 +82,8 @@
   <section class="page-hero legal-hero">
     <div class="hero-pattern" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="crumbs"><a href="index.html" data-i18n="footer.home">Home</a> &nbsp;/&nbsp; <span data-i18n="pv.crumb">Privacy</span></div>
-      <h1 data-i18n="pv.title">Privacy <em>notice</em></h1>
+      <div class="crumbs"><a href="index.html" data-i18n="footer.home">Ana Sayfa</a> &nbsp;/&nbsp; <span data-i18n="pv.crumb">Aydınlatma metni</span></div>
+      <h1 data-i18n="pv.title">Aydınlatma <em>metni</em></h1>
     </div>
   </section>
 
@@ -104,7 +103,7 @@
           <li><b>Kimlik:</b> ad ve soyad.</li>
           <li><b>İletişim:</b> telefon / WhatsApp numarası, e-posta adresi (isteğe bağlı).</li>
           <li><b>Talep bilgileri:</b> seçtiğiniz tarih, saat ve kort; ders türü, tercih edilen antrenör, seviye, dersin kimin için olduğu, çocuğun yaşı, uygun zamanlar ve eklediğiniz mesaj.</li>
-          <li><b>Cihazınızda saklanan bilgiler:</b> dil tercihiniz ve talep ettiğiniz saatlerin rezervasyon numaraları tarayıcınızda (localStorage) tutulur; bu bilgiler bize gönderilmez.</li>
+          <li><b>Cihazınızda saklanan bilgiler:</b> dil tercihiniz ve talep ettiğiniz saatler tarayıcınızda (localStorage) tutulur; bu bilgiler bize gönderilmez.</li>
         </ul>
 
         <h2>3. İşleme amaçları</h2>
@@ -148,7 +147,7 @@
           <li><b>Identity:</b> your full name.</li>
           <li><b>Contact:</b> phone / WhatsApp number, email address (optional).</li>
           <li><b>Request details:</b> the date, time and court you choose; lesson type, preferred coach, level, who the lesson is for, a child's age, your preferred times and any message you add.</li>
-          <li><b>Stored on your device:</b> your language choice and the booking references of the hours you requested are kept in your browser (localStorage) and are not sent to us.</li>
+          <li><b>Stored on your device:</b> your language choice and the hours you requested are kept in your browser (localStorage) and are not sent to us.</li>
         </ul>
 
         <h2>3. Why we process it</h2>
@@ -192,7 +191,7 @@
           <li><b>Идентификационные:</b> имя и фамилия.</li>
           <li><b>Контактные:</b> номер телефона / WhatsApp, адрес эл. почты (по желанию).</li>
           <li><b>Данные заявки:</b> выбранные дата, время и корт; тип занятия, желаемый тренер, уровень, для кого занятие, возраст ребёнка, удобное время и ваш комментарий.</li>
-          <li><b>Хранится на вашем устройстве:</b> выбранный язык и номера броней запрошенных часов хранятся в вашем браузере (localStorage) и нам не передаются.</li>
+          <li><b>Хранится на вашем устройстве:</b> выбранный язык и запрошенные часы хранятся в вашем браузере (localStorage) и нам не передаются.</li>
         </ul>
 
         <h2>3. Цели обработки</h2>
@@ -231,14 +230,14 @@
   <div class="wrap">
     <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
       <span>© <span class="year"></span> Nashira Spor Kulübü · <span>Antalya</span></span>
-      <span><a href="index.html" data-i18n="footer.home">Home</a> &nbsp;·&nbsp; <a href="index.html#contact" data-i18n="nav.contact">Contact</a></span>
+      <span><a href="index.html" data-i18n="footer.home">Ana Sayfa</a> &nbsp;·&nbsp; <a href="index.html#contact" data-i18n="nav.contact">İletişim</a></span>
     </div>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=23"></script>
-<script src="assets/js/app.js?v=16"></script>
+<script src="assets/js/i18n.js?v=25"></script>
+<script src="assets/js/app.js?v=18"></script>
 </body>
 </html>

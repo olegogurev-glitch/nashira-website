@@ -1,22 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     document.documentElement.classList.add("js");
-    /* Turkish and Russian visitors: keep the English text hidden for the moment it takes to translate the page */
+    /* The page is written in Turkish. For English and Russian the text stays hidden for the moment it takes to translate it */
     (function (d) {
       var q = /[?&]lang=(en|tr|ru)\b/.exec(location.search), l = q && q[1];
       try { l = l || localStorage.getItem("nashira-lang"); } catch (e) {}
-      l = l || (navigator.language || "en").slice(0, 2).toLowerCase();
-      if (l !== "tr" && l !== "ru") return;
+      if (l !== "en" && l !== "ru") return;
       d.classList.add("lang-wait");
       setTimeout(function () { d.classList.remove("lang-wait"); }, 3000);
     })(document.documentElement);
   </script>
-  <title>Book a Court — Nashira Spor Kulübü, Antalya</title>
-  <meta name="description" data-i18n-content="meta.bookingDesc" content="Book a red clay court, a private lesson or a free trial lesson at Nashira, Antalya — pick a time and send your request on WhatsApp.">
+  <title>Kort rezervasyonu — Nashira Spor Kulübü, Antalya</title>
+  <meta name="description" data-i18n-content="meta.bookingDesc" content="Nashira'da kırmızı toprak kort, özel ders ya da ücretsiz deneme dersi ayırtın — saat seçin, talebinizi WhatsApp'tan gönderin.">
   <!-- Link previews (WhatsApp, Instagram, Facebook, Telegram). These must be full addresses.
        When the site moves to its own domain, replace https://olegogurev-glitch.github.io/nashira-website with it. -->
   <meta property="og:type" content="website">
@@ -39,14 +38,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <link rel="stylesheet" href="assets/css/sport.css?v=49">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/sport.css?v=50">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 </head>
 <body class="booking-page">
-<a href="#main" class="skip" data-i18n="skip">Skip to content</a>
+<a href="#main" class="skip" data-i18n="skip">İçeriğe geç</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="emblem" viewBox="0 0 100 100">
@@ -65,28 +64,28 @@
 
 <header class="site-header solid" id="header">
   <div class="wrap header-inner">
-    <a href="index.html" class="brand" aria-label="Nashira Spor Kulübü — home">
+    <a href="index.html" class="brand" data-i18n-aria-label="a.home" aria-label="Nashira Spor Kulübü — ana sayfa">
       <svg class="brand-mark"><use href="#emblem"/></svg>
       <span class="brand-text">
         <span class="brand-name">NASHIRA</span>
         <span class="brand-sub">Spor Kulübü · Antalya</span>
       </span>
     </a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="index.html#academy" data-i18n="nav.academy">Academy</a>
-      <a href="index.html#programs" data-i18n="nav.programs">Programmes &amp; prices</a>
-      <a href="index.html#facilities" data-i18n="nav.facilities">Facilities</a>
-      <a href="index.html#team" data-i18n="nav.team">Team</a>
-      <a href="index.html#contact" data-i18n="nav.contact">Contact</a>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-setlang="en" lang="en" aria-label="English">EN</button>
+    <nav class="nav" id="nav" data-i18n-aria-label="a.main" aria-label="Ana menü">
+      <a href="index.html#academy" data-i18n="nav.academy">Akademi</a>
+      <a href="index.html#programs" data-i18n="nav.programs">Programlar ve fiyatlar</a>
+      <a href="index.html#facilities" data-i18n="nav.facilities">Tesisler</a>
+      <a href="index.html#team" data-i18n="nav.team">Antrenörler</a>
+      <a href="index.html#contact" data-i18n="nav.contact">İletişim</a>
+      <div class="lang" role="group" data-i18n-aria-label="a.lang" aria-label="Dil">
         <button type="button" data-setlang="tr" lang="tr" aria-label="Türkçe">TR</button>
+        <button type="button" data-setlang="en" lang="en" aria-label="English">EN</button>
         <button type="button" data-setlang="ru" lang="ru" aria-label="Русский">RU</button>
       </div>
-      <a href="booking.html?type=trial" class="btn btn-gold nav-trial" data-i18n="hero.trial">Free trial lesson</a>
-      <a href="booking.html" class="btn btn-gold" data-i18n="nav.book">Book a court</a>
+      <a href="booking.html?type=trial" class="btn btn-gold nav-trial" data-i18n="hero.trial">Ücretsiz deneme dersi</a>
+      <a href="booking.html" class="btn btn-gold" data-i18n="nav.book">Kort ayırt</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+    <button class="burger" id="burger" data-i18n-aria-label="a.menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -98,9 +97,9 @@
     <div class="hero-pattern" aria-hidden="true"></div>
     <div class="wrap">
       <!-- title and text follow the chosen tab: see "page" in i18n.js -->
-      <div class="crumbs"><a href="index.html" data-i18n="footer.home">Home</a> &nbsp;/&nbsp; <span id="bkCrumb">Court booking</span></div>
-      <h1 id="bkTitle">Book a court</h1>
-      <p class="lead" id="bkLead">₺600 an hour, at any time of day. Pick a time and we'll confirm it on WhatsApp.</p>
+      <div class="crumbs"><a href="index.html" data-i18n="footer.home">Ana Sayfa</a> &nbsp;/&nbsp; <span id="bkCrumb">Kort rezervasyonu</span></div>
+      <h1 id="bkTitle">Kort rezervasyonu</h1>
+      <p class="lead" id="bkLead">Günün her saati ₺600. Bir saat seçin, WhatsApp'tan onaylayalım.</p>
     </div>
   </section>
 
@@ -111,13 +110,13 @@
         <!-- Calendar -->
         <div>
           <div class="panel">
-            <div class="type-tabs" id="typeTabs" role="group" aria-label="Booking type">
-              <button type="button" data-type="court" data-i18n="bt.court">Court hire</button>
-              <button type="button" data-type="lesson" data-i18n="bt.lesson">Private lesson</button>
-              <button type="button" data-type="trial" data-i18n="bt.trial">Free trial</button>
+            <div class="type-tabs" id="typeTabs" role="group" data-i18n-aria-label="a.type" aria-label="Rezervasyon türü">
+              <button type="button" data-type="court" data-i18n="bt.court">Kort kiralama</button>
+              <button type="button" data-type="lesson" data-i18n="bt.lesson">Özel ders</button>
+              <button type="button" data-type="trial" data-i18n="bt.trial">Ücretsiz deneme</button>
             </div>
             <div class="panel-head">
-              <div><span class="step" data-i18n="bk.step1">Step 1 · Choose a day</span><h3 id="dayTitle"></h3></div>
+              <div><span class="step" data-i18n="bk.step1">Adım 1 · Gün seçin</span><h3 id="dayTitle"></h3></div>
             </div>
             <div class="date-strip-wrap">
               <button class="date-nav" id="datePrev" aria-label="‹"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -125,21 +124,20 @@
               <button class="date-nav" id="dateNext" aria-label="›"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
             </div>
             <div class="panel-head" style="border-bottom:1px solid var(--line)">
-              <div><span class="step" data-i18n="bk.step2">Step 2 · Pick your time</span></div>
+              <div><span class="step" data-i18n="bk.step2">Adım 2 · Saat seçin</span></div>
               <div class="legend">
-                <span><i class="l-free"></i><span data-i18n="lg.free">Available</span></span>
-                <span><i class="l-sel"></i><span data-i18n="lg.sel">Selected</span></span>
-                <span><i class="l-booked"></i><span data-i18n="lg.booked">Booked</span></span>
-                <span><i class="l-mine"></i><span data-i18n="lg.mine">Requested</span></span>
+                <span><i class="l-free"></i><span data-i18n="lg.free">Açık</span></span>
+                <span><i class="l-sel"></i><span data-i18n="lg.sel">Seçili</span></span>
+                <span><i class="l-mine"></i><span data-i18n="lg.mine">Talep edildi</span></span>
               </div>
             </div>
-            <!-- lessons and trials: only a time to pick, the court is found automatically -->
+            <!-- lessons and trials: only a time to pick, the club chooses the court -->
             <div class="hour-grid" id="hourGrid"></div>
             <!-- court hire: pick the court as well -->
             <div class="court-pick">
-            <div class="view-toggle" id="viewToggle" role="group" aria-label="View">
-              <button type="button" data-view="time" data-i18n="bk.byTime">By time</button>
-              <button type="button" data-view="court" data-i18n="bk.byCourt">By court</button>
+            <div class="view-toggle" id="viewToggle" role="group" data-i18n-aria-label="a.view" aria-label="Görünüm">
+              <button type="button" data-view="time" data-i18n="bk.byTime">Saate göre</button>
+              <button type="button" data-view="court" data-i18n="bk.byCourt">Korta göre</button>
             </div>
             <div class="court-tabs" id="courtTabs"></div>
             <div class="slot-list" id="slotList"></div>
@@ -148,7 +146,7 @@
             </div>
             </div>
             <div class="grid-foot">
-              <span><span class="for-court"><b data-amount="600">₺600</b> <span data-i18n="bk.priceNote">per court, per hour ·</span></span> <span data-i18n="bk.litNote">☾ floodlit from 17:00</span></span>
+              <span><span class="for-court"><b data-price>₺600</b> <span data-i18n="bk.priceNote">kort başına, saatlik ·</span></span> <span data-i18n="bk.litNote">☾ 17:00'den itibaren ışıklı</span></span>
             </div>
           </div>
         </div>
@@ -156,41 +154,41 @@
         <!-- Summary -->
         <aside class="panel summary" aria-labelledby="sumTitle">
           <div class="panel-head">
-            <span class="step" data-i18n="bk.step3">Step 3 · Send request</span>
-            <h3 id="sumTitle" data-i18n="bk.your">Your booking</h3>
+            <span class="step" data-i18n="bk.step3">Adım 3 · Talep gönderin</span>
+            <h3 id="sumTitle" data-i18n="bk.your">Rezervasyonunuz</h3>
           </div>
           <div class="summary-body">
             <div class="sel-none">
-              <p class="sel-empty" data-i18n="bk.empty">Choose a time in the calendar and it will appear here.</p>
-              <p class="fine"><span data-i18n="bk.fine">We hold the time for you as soon as you send the request, then confirm it on WhatsApp.</span> <span class="for-paid" data-i18n="bk.pay">You pay at the club reception.</span></p>
-              <img class="sel-photo" src="assets/img/photos/hero-player-700.jpg" alt="A Nashira coach playing a forehand on a clay court" loading="lazy" decoding="async">
+              <p class="sel-empty" data-i18n="bk.empty">Takvimden bir saat seçin, burada görünecek.</p>
+              <p class="fine"><span data-i18n="bk.fine">Rezervasyonunuz, WhatsApp'tan onayladığımızda kesinleşir.</span> <span class="for-paid" data-i18n="bk.pay">Ödeme kulüp resepsiyonunda yapılır.</span></p>
+              <img class="sel-photo" src="assets/img/photos/hero-player-700.jpg" data-i18n-alt="alt.forehand" alt="Toprak kortta forehand vuran bir Nashira antrenörü" loading="lazy" decoding="async">
             </div>
             <!-- shown once a time is picked -->
             <div class="sel-picked">
             <ul class="sel-list" id="selList"></ul>
 
             <div class="extras for-paid" id="extras">
-              <label class="check"><input type="checkbox" id="xRackets"><span><span data-i18n="x.rackets">Racket rental</span><small data-i18n="x.racketsSub">Two premium rackets</small></span><em data-i18n="x.ask">On request</em></label>
-              <label class="check"><input type="checkbox" id="xBalls"><span><span data-i18n="x.balls">New balls</span><small data-i18n="x.ballsSub">Tube of four</small></span><em data-i18n="x.ask">On request</em></label>
+              <label class="check"><input type="checkbox" id="xRackets"><span><span data-i18n="x.rackets">Raket kiralama</span><small data-i18n="x.racketsSub">İki premium raket</small></span><em data-i18n="x.ask">Fiyat için sorun</em></label>
+              <label class="check"><input type="checkbox" id="xBalls"><span><span data-i18n="x.balls">Yeni toplar</span><small data-i18n="x.ballsSub">4'lü kutu</small></span><em data-i18n="x.ask">Fiyat için sorun</em></label>
             </div>
 
-            <div class="total for-court"><span data-i18n="pr1.title">Court hire</span><strong id="total">₺0</strong></div>
+            <div class="total for-court"><span data-i18n="bt.court">Kort kiralama</span><strong id="total">₺0</strong></div>
 
             <form class="form" id="bookForm" novalidate>
-              <div class="field"><label for="fName" data-i18n="f.name">Full name</label><input id="fName" autocomplete="name" required></div>
+              <div class="field"><label for="fName" data-i18n="f.name">Ad soyad</label><input id="fName" autocomplete="name" required></div>
               <div class="form-row">
-                <div class="field"><label for="fPhone" data-i18n="f.phone">Phone / WhatsApp</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+90" required></div>
-                <div class="field for-court"><label for="fPlayers" data-i18n="f.players">Players</label>
-                  <select id="fPlayers"><option data-i18n="f.singles">Singles · 2</option><option data-i18n="f.doubles">Doubles · 4</option></select>
+                <div class="field"><label for="fPhone" data-i18n="f.phone">Telefon / WhatsApp</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+90" required></div>
+                <div class="field for-court"><label for="fPlayers" data-i18n="f.players">Oyuncu</label>
+                  <select id="fPlayers"><option data-i18n="f.singles">Tekler · 2</option><option data-i18n="f.doubles">Çiftler · 4</option></select>
                 </div>
-                <div class="field for-coached"><label for="fFor" data-i18n="enq.for">Who is it for?</label>
-                  <select id="fFor"><option value="adult" data-i18n="enq.adult">Myself</option><option value="child" data-i18n="enq.child">My child</option></select>
+                <div class="field for-coached"><label for="fFor" data-i18n="enq.for">Kimin için?</label>
+                  <select id="fFor"><option value="adult" data-i18n="enq.adult">Kendim</option><option value="child" data-i18n="enq.child">Çocuğum</option></select>
                 </div>
               </div>
               <div class="form-row for-coached">
-                <div class="field for-lesson"><label for="fCoach" data-i18n="f.coach">Coach</label>
+                <div class="field for-lesson"><label for="fCoach" data-i18n="f.coach">Antrenör</label>
                   <select id="fCoach">
-                    <option value="any" data-i18n="f.anyCoach">Any coach</option>
+                    <option value="any" data-i18n="f.anyCoach">Fark etmez</option>
                     <option>Orhan Özdemir</option>
                     <option>Batuhan Çetinkaya</option>
                     <option>Kubilay Orhan</option>
@@ -199,28 +197,28 @@
                     <option>İ. Tuna Yıldız</option>
                   </select>
                 </div>
-                <div class="field"><label for="fLevel" data-i18n="enq.level">Level</label>
+                <div class="field"><label for="fLevel" data-i18n="enq.level">Seviye</label>
                   <select id="fLevel">
-                    <option data-i18n="lvl.new">New to tennis</option>
-                    <option data-i18n="lvl.some">Some experience</option>
-                    <option data-i18n="lvl.adv">Advanced</option>
-                    <option data-i18n="lvl.comp">Competitive</option>
+                    <option data-i18n="lvl.new">Yeni başlıyorum</option>
+                    <option data-i18n="lvl.some">Biraz deneyimli</option>
+                    <option data-i18n="lvl.adv">İleri seviye</option>
+                    <option data-i18n="lvl.comp">Turnuva oyuncusu</option>
                   </select>
                 </div>
               </div>
-              <div class="field for-paid"><label for="fEmail" data-i18n="f.email">Email (optional)</label><input id="fEmail" type="email" autocomplete="email"></div>
-              <button class="btn btn-gold btn-block" id="confirmBtn" type="submit" disabled>Select a time slot</button>
-              <p class="fine"><span data-i18n="bk.fine">We hold the time for you as soon as you send the request, then confirm it on WhatsApp.</span> <span class="for-paid" data-i18n="bk.pay">You pay at the club reception.</span></p>
-              <p class="fine privacy-line"><span data-i18n="f.privacyNote">How we use your details:</span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="f.privacyLink">Privacy notice</a></p>
+              <div class="field for-paid"><label for="fEmail" data-i18n="f.email">E-posta (isteğe bağlı)</label><input id="fEmail" type="email" autocomplete="email"></div>
+              <button class="btn btn-gold btn-block" id="confirmBtn" type="submit" disabled>Talep gönder</button>
+              <p class="fine"><span data-i18n="bk.fine">Rezervasyonunuz, WhatsApp'tan onayladığımızda kesinleşir.</span> <span class="for-paid" data-i18n="bk.pay">Ödeme kulüp resepsiyonunda yapılır.</span></p>
+              <p class="fine privacy-line"><span data-i18n="f.privacyNote">Verilerinizin nasıl kullanıldığı:</span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="f.privacyLink">Aydınlatma metni</a></p>
             </form>
             </div>
           </div>
         </aside>
 
           <div class="info-cards">
-            <div><h4 data-i18n="i1.t">Free cancellation</h4><p data-i18n="i1.p">Cancel up to 24 hours before at no charge — just message us on WhatsApp with your booking reference.</p></div>
-            <div><h4 data-i18n="i2.t">Clay-court shoes</h4><p data-i18n="i2.p">Please wear tennis shoes with a clay or all-court sole.</p></div>
-            <div class="help-line"><h4 data-i18n="bk.help">Any questions?</h4><p><a href="https://wa.me/905072412021" target="_blank" rel="noopener" data-i18n="bk.helpWa">Message us on WhatsApp</a> <span data-i18n="enq.or">or call us</span> <a href="tel:+905072412021" class="nowrap">+90 507 241 20 21</a></p></div>
+            <div><h4 data-i18n="i1.t">Ücretsiz iptal</h4><p data-i18n="i1.p">Saatinizden 24 saat öncesine kadar ücretsiz iptal edebilirsiniz — WhatsApp'tan yazmanız yeterli.</p></div>
+            <div><h4 data-i18n="i2.t">Toprak kort ayakkabısı</h4><p data-i18n="i2.p">Lütfen toprak kort ya da all-court tabanlı tenis ayakkabısı giyin.</p></div>
+            <div class="help-line"><h4 data-i18n="bk.help">Sorunuz mu var?</h4><p><a href="https://wa.me/905072412021" target="_blank" rel="noopener" data-i18n="bk.helpWa">WhatsApp'tan yazın</a> <span data-i18n="enq.or">ya da arayın</span> <a href="tel:+905072412021" class="nowrap">+90 507 241 20 21</a></p></div>
           </div>
 
 
@@ -233,7 +231,7 @@
   <div class="wrap">
     <div class="footer-bottom" style="margin-top:0;border-top:0;padding-top:0">
       <span>© <span class="year"></span> Nashira Spor Kulübü · <span>Antalya</span></span>
-      <span><a href="index.html" data-i18n="footer.home">Home</a> &nbsp;·&nbsp; <a href="index.html#contact" data-i18n="nav.contact">Contact</a> &nbsp;·&nbsp; <a href="privacy.html" data-i18n="footer.privacy">Privacy notice</a></span>
+      <span><a href="index.html" data-i18n="footer.home">Ana Sayfa</a> &nbsp;·&nbsp; <a href="index.html#contact" data-i18n="nav.contact">İletişim</a> &nbsp;·&nbsp; <a href="privacy.html" data-i18n="footer.privacy">Aydınlatma metni</a></span>
     </div>
   </div>
 </footer>
@@ -243,20 +241,19 @@
   <div class="modal-card">
     <svg class="mark"><use href="#emblem"/></svg>
     <h3 id="mTitle"></h3>
-    <p id="mText">Your request is saved and the time is held for you. Now send it to us on WhatsApp — we confirm every booking there.</p>
-    <div class="modal-ref" id="mRef"></div>
+    <p id="mText">Şimdi talebinizi bize WhatsApp'tan gönderin. Saati kontrol edip oradan onaylıyoruz.</p>
     <ul id="mList"></ul>
-    <p class="fine" data-i18n="m.cancel">To change or cancel, message us with this reference — free up to 24 hours before.</p>
+    <p class="fine" data-i18n="m.cancel">Değiştirmek ya da iptal etmek için bize WhatsApp'tan yazın — 24 saat öncesine kadar ücretsiz.</p>
     <div class="modal-actions">
-      <a class="btn btn-gold" id="mRetry" href="https://wa.me/905072412021" target="_blank" rel="noopener">Send on WhatsApp</a>
-      <button class="btn btn-line" id="mClose">Close</button>
+      <a class="btn btn-gold" id="mRetry" href="https://wa.me/905072412021" target="_blank" rel="noopener">WhatsApp'tan gönder</a>
+      <button class="btn btn-line" id="mClose">Kapat</button>
     </div>
   </div>
 </div>
 
 <div class="book-bar" id="bookBar">
   <div class="bb-info" aria-live="polite"><b id="bbCount"></b><span id="bbTotal"></span></div>
-  <button type="button" class="btn btn-gold" id="bbGo"><span data-i18n="bk.continue">Continue</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  <button type="button" class="btn btn-gold" id="bbGo"><span data-i18n="bk.continue">Devam</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
 </div>
 
 <a href="https://wa.me/905072412021" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -265,7 +262,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=23"></script>
-<script src="assets/js/app.js?v=16"></script>
+<script src="assets/js/i18n.js?v=25"></script>
+<script src="assets/js/app.js?v=18"></script>
 </body>
 </html>

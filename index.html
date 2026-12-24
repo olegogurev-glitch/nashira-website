@@ -1,22 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     document.documentElement.classList.add("js");
-    /* Turkish and Russian visitors: keep the English text hidden for the moment it takes to translate the page */
+    /* The page is written in Turkish. For English and Russian the text stays hidden for the moment it takes to translate it */
     (function (d) {
       var q = /[?&]lang=(en|tr|ru)\b/.exec(location.search), l = q && q[1];
       try { l = l || localStorage.getItem("nashira-lang"); } catch (e) {}
-      l = l || (navigator.language || "en").slice(0, 2).toLowerCase();
-      if (l !== "tr" && l !== "ru") return;
+      if (l !== "en" && l !== "ru") return;
       d.classList.add("lang-wait");
       setTimeout(function () { d.classList.remove("lang-wait"); }, 3000);
     })(document.documentElement);
   </script>
-  <title data-i18n="meta.home">Nashira Spor Kulübü — Tennis Academy in Antalya</title>
-  <meta name="description" data-i18n-content="meta.homeDesc" content="Nashira Tennis Academy: six red clay courts in Antalya, near Konyaaltı beach. Private and group lessons, junior academy, performance teams and online court booking.">
+  <title data-i18n="meta.home">Nashira Spor Kulübü — Antalya'da Tenis Akademisi</title>
+  <meta name="description" data-i18n-content="meta.homeDesc" content="Nashira Tenis Akademisi: Antalya'da, Konyaaltı plajına yakın altı kırmızı toprak kort. Özel ve grup dersleri, çocuk akademisi, performans takımları ve online kort rezervasyonu.">
   <!-- Link previews (WhatsApp, Instagram, Facebook, Telegram). These must be full addresses.
        When the site moves to its own domain, replace https://olegogurev-glitch.github.io/nashira-website with it. -->
   <meta property="og:type" content="website">
@@ -43,7 +42,7 @@
   "@type": "TennisComplex",
   "name": "Nashira Spor Kulübü",
   "alternateName": "Nashira Tenis Akademisi",
-  "description": "Tennis academy and club with six red clay courts in Antalya: court hire, private lessons, adult courses, recreational groups, junior and performance teams. Free trial lesson for new students.",
+  "description": "Antalya'da altı kırmızı toprak kortlu tenis akademisi ve kulübü: kort kiralama, özel dersler, yetişkin kursları, çocuk akademisi ve performans takımları. Yeni öğrencilere ücretsiz deneme dersi.",
   "url": "https://olegogurev-glitch.github.io/nashira-website/",
   "image": "https://olegogurev-glitch.github.io/nashira-website/assets/img/og-photo.jpg",
   "telephone": "+90 507 241 20 21",
@@ -86,14 +85,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
-  <link rel="stylesheet" href="assets/css/sport.css?v=49">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/sport.css?v=50">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 </head>
 <body>
-<a href="#academy" class="skip" data-i18n="skip">Skip to content</a>
+<a href="#academy" class="skip" data-i18n="skip">İçeriğe geç</a>
 
 <!-- Shared emblem (recreated from the club logo) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -116,28 +115,28 @@
 <!-- ================= HEADER ================= -->
 <header class="site-header" id="header">
   <div class="wrap header-inner">
-    <a href="#top" class="brand" aria-label="Nashira Spor Kulübü — home">
+    <a href="#top" class="brand" data-i18n-aria-label="a.home" aria-label="Nashira Spor Kulübü — ana sayfa">
       <svg class="brand-mark"><use href="#emblem"/></svg>
       <span class="brand-text">
         <span class="brand-name">NASHIRA</span>
         <span class="brand-sub">Spor Kulübü · Antalya</span>
       </span>
     </a>
-    <nav class="nav" id="nav" aria-label="Main">
-      <a href="#academy" data-i18n="nav.academy">Academy</a>
-      <a href="#programs" data-i18n="nav.programs">Programmes &amp; prices</a>
-      <a href="#facilities" data-i18n="nav.facilities">Facilities</a>
-      <a href="#team" data-i18n="nav.team">Team</a>
-      <a href="#contact" data-i18n="nav.contact">Contact</a>
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-setlang="en" lang="en" aria-label="English">EN</button>
+    <nav class="nav" id="nav" data-i18n-aria-label="a.main" aria-label="Ana menü">
+      <a href="#academy" data-i18n="nav.academy">Akademi</a>
+      <a href="#programs" data-i18n="nav.programs">Programlar ve fiyatlar</a>
+      <a href="#facilities" data-i18n="nav.facilities">Tesisler</a>
+      <a href="#team" data-i18n="nav.team">Antrenörler</a>
+      <a href="#contact" data-i18n="nav.contact">İletişim</a>
+      <div class="lang" role="group" data-i18n-aria-label="a.lang" aria-label="Dil">
         <button type="button" data-setlang="tr" lang="tr" aria-label="Türkçe">TR</button>
+        <button type="button" data-setlang="en" lang="en" aria-label="English">EN</button>
         <button type="button" data-setlang="ru" lang="ru" aria-label="Русский">RU</button>
       </div>
-      <a href="booking.html?type=trial" class="btn btn-gold nav-trial" data-i18n="hero.trial">Free trial lesson</a>
-      <a href="booking.html" class="btn btn-gold" data-i18n="nav.book">Book a court</a>
+      <a href="booking.html?type=trial" class="btn btn-gold nav-trial" data-i18n="hero.trial">Ücretsiz deneme dersi</a>
+      <a href="booking.html" class="btn btn-gold" data-i18n="nav.book">Kort ayırt</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+    <button class="burger" id="burger" data-i18n-aria-label="a.menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -152,26 +151,26 @@
     </div>
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <div class="eyebrow" data-i18n="hero.eyebrow">Tennis Academy · Antalya</div>
-        <h1 data-i18n="hero.title">Play your best tennis on <em>red clay</em>.</h1>
-        <p class="lead" data-i18n="hero.lead">Six red clay courts between the Taurus mountains and the sea. Coaching and court hire for every level — from a first rally to tournament play.</p>
+        <div class="eyebrow" data-i18n="hero.eyebrow">Tenis Akademisi · Antalya</div>
+        <h1 data-i18n="hero.title">En iyi tenisinizi <em>kırmızı toprakta</em> oynayın.</h1>
+        <p class="lead" data-i18n="hero.lead">Toros Dağları ile deniz arasında altı kırmızı toprak kort. Her seviyeye ders ve kort kiralama — ilk ralliden turnuva maçlarına.</p>
         <div class="hero-actions">
-          <a href="booking.html?type=trial" class="btn btn-gold"><span data-i18n="hero.trial">Free trial lesson</span> <svg><use href="#arrow"/></svg></a>
-          <a href="booking.html" class="btn btn-ghost" data-i18n="cta.book">Book a court</a>
+          <a href="booking.html?type=trial" class="btn btn-gold"><span data-i18n="hero.trial">Ücretsiz deneme dersi</span> <svg><use href="#arrow"/></svg></a>
+          <a href="booking.html" class="btn btn-ghost" data-i18n="cta.book">Kort ayırt</a>
         </div>
-        <a class="hero-rating" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><b>4.9</b><span data-i18n="rating.google">on Google · 24 reviews</span></a>
+        <a class="hero-rating" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><b>4.9</b><span data-i18n="rating.google">Google'da · 24 yorum</span></a>
       </div>
 
     </div>
 
     <div class="hero-foot">
       <div class="wrap">
-        <small data-i18n="hero.open">Open daily · 07:00 – 00:00</small>
+        <small data-i18n="hero.open">Her gün açık · <span data-hours>07:00 – 00:00</span></small>
         <div class="hero-foot-right">
-          <button type="button" class="video-toggle" id="videoToggle" aria-label="Pause video" hidden>
+          <button type="button" class="video-toggle" id="videoToggle" aria-label="Videoyu durdur" hidden>
             <svg viewBox="0 0 16 16" aria-hidden="true"><rect class="i-pause" x="3.5" y="2.5" width="3" height="11" rx="1"/><rect class="i-pause" x="9.5" y="2.5" width="3" height="11" rx="1"/><path class="i-play" d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg>
           </button>
-          <a href="#academy" class="scroll-cue"><small data-i18n="hero.discover">Discover</small><i></i></a>
+          <a href="#academy" class="scroll-cue"><small data-i18n="hero.discover">Keşfet</small><i></i></a>
         </div>
       </div>
     </div>
@@ -182,23 +181,23 @@
     <div class="wrap">
       <div class="about-grid">
         <div>
-          <div class="eyebrow reveal" data-i18n="about.eyebrow">The Academy</div>
-          <p class="about-quote reveal d1" data-i18n="about.quote">A private-club atmosphere with an academy's <em>discipline</em>.</p>
+          <div class="eyebrow reveal" data-i18n="about.eyebrow">Akademi</div>
+          <p class="about-quote reveal d1" data-i18n="about.quote">Özel bir kulüp atmosferi, bir akademinin <em>disiplini</em>.</p>
         </div>
         <div class="about-body reveal d2">
-          <p data-i18n="about.p1">Nashira is a tennis academy and club close to Konyaaltı beach and the city centre. Our six red clay courts are the slowest, most forgiving surface in the game — the place where patience, footwork and shot-making are learned properly.</p>
-          <p data-i18n="about.p2">More than 100 students of different ages and levels train with us today. Whether you are a complete beginner or an experienced player looking to improve, there is a programme to suit you.</p>
+          <p data-i18n="about.p1">Nashira, Konyaaltı plajına ve şehir merkezine yakın bir tenis akademisi ve kulübüdür. Altı kırmızı toprak kortumuz oyunun en yavaş ve eklemlere en dost zeminidir — sabrın, ayak hareketlerinin ve vuruş tekniğinin doğru öğrenildiği yer.</p>
+          <p data-i18n="about.p2">Bugün farklı yaş ve seviyelerden 100'den fazla öğrencimiz bizimle çalışıyor. İster tenise yeni başlıyor, ister oyununu geliştirmek isteyen deneyimli bir oyuncu olun — size uygun bir programımız var.</p>
         </div>
         <figure class="about-photo reveal d1">
-          <img src="assets/img/photos/gallery-team-900.jpg" srcset="assets/img/photos/gallery-team-900.jpg 900w, assets/img/photos/gallery-team.jpg 1800w" sizes="(max-width: 960px) 92vw, 620px" alt="The Nashira coaching team standing at the net on a clay court" loading="lazy" decoding="async">
+          <img src="assets/img/photos/gallery-team-900.jpg" srcset="assets/img/photos/gallery-team-900.jpg 900w, assets/img/photos/gallery-team.jpg 1800w" sizes="(max-width: 960px) 92vw, 620px" data-i18n-alt="alt.team" alt="Nashira antrenörleri toprak kortta, filenin önünde" loading="lazy" decoding="async">
         </figure>
       </div>
 
       <div class="stats">
-        <div class="stat reveal"><strong><span>6</span></strong><span data-i18n="stat.courts">Red clay courts</span></div>
-        <div class="stat reveal d1"><strong><span>100</span><sup>+</sup></strong><span data-i18n="stat.students">Students</span></div>
-        <div class="stat reveal d2"><strong><span>7</span></strong><span data-i18n="stat.coaches">Coaches</span></div>
-        <div class="stat reveal d3"><strong><span>4</span><sup>+</sup></strong><span data-i18n="stat.age">Starting age for juniors</span></div>
+        <div class="stat reveal"><strong><span>6</span></strong><span data-i18n="stat.courts">Kırmızı toprak kort</span></div>
+        <div class="stat reveal d1"><strong><span>100</span><sup>+</sup></strong><span data-i18n="stat.students">Öğrenci</span></div>
+        <div class="stat reveal d2"><strong><span>7</span></strong><span data-i18n="stat.coaches">Antrenör</span></div>
+        <div class="stat reveal d3"><strong><span>4</span><sup>+</sup></strong><span data-i18n="stat.age">Çocuklar için başlangıç yaşı</span></div>
       </div>
     </div>
   </section>
@@ -208,78 +207,78 @@
   <section class="section programs" id="programs">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow reveal" data-i18n="programs.eyebrow">Programmes &amp; prices</div>
-        <h2 class="reveal d1" data-i18n="programs.title">Coaching for every <em class="serif-i">stage</em> of the game.</h2>
-        <p class="lead reveal d2" data-i18n="programs.lead">For children and adults, grouped by age and level. Tell us which programme you like and we'll send the price on WhatsApp.</p>
+        <div class="eyebrow reveal" data-i18n="programs.eyebrow">Programlar ve fiyatlar</div>
+        <h2 class="reveal d1" data-i18n="programs.title">Oyunun her <em class='serif-i'>aşaması</em> için eğitim.</h2>
+        <p class="lead reveal d2" data-i18n="programs.lead">Çocuklar ve yetişkinler için, yaşa ve seviyeye göre gruplar. İlgilendiğiniz programı yazın, fiyatı WhatsApp'tan gönderelim.</p>
       </div>
 
       <div class="offer-grid">
         <ul class="prog-list">
           <li class="prog reveal">
             <div class="prog-text">
-              <h3 data-i18n="p1.title">Private Lessons</h3>
-              <p data-i18n="p1.text">One-on-one with a professional coach, court included. Packages of 10 lessons are available.</p>
+              <h3 data-i18n="p1.title">Özel Dersler</h3>
+              <p data-i18n="p1.text">Profesyonel bir antrenörle birebir çalışma, kort dahil. 10 derslik paket seçeneği vardır.</p>
             </div>
-            <div class="prog-meta"><span data-i18n="p1.m1">60 / 90 min</span><span data-i18n="p1.m2">All levels</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p1.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Request the price</span></a>
+            <div class="prog-meta"><span data-i18n="p1.m1">60 / 90 dk</span><span data-i18n="p1.m2">Tüm seviyeler</span></div>
+            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p1.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
           </li>
           <li class="prog reveal">
             <div class="prog-text">
-              <h3 data-i18n="p2.title">Semi-Private</h3>
-              <p data-i18n="p2.text">Train with a partner of a similar level and share the cost.</p>
+              <h3 data-i18n="p2.title">Yarı Özel Ders</h3>
+              <p data-i18n="p2.text">Benzer seviyede bir partnerle çalışın, maliyeti paylaşın.</p>
             </div>
-            <div class="prog-meta"><span data-i18n="p2.m1">2 players</span><span data-i18n="p2.m2">60 min</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p2.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Request the price</span></a>
+            <div class="prog-meta"><span data-i18n="p2.m1">2 oyuncu</span><span data-i18n="p2.m2">60 dk</span></div>
+            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p2.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
           </li>
           <li class="prog reveal">
             <div class="prog-text">
-              <h3 data-i18n="p3.title">Adult Tennis Courses</h3>
-              <p data-i18n="p3.text">Small weekly groups matched by level, from beginner to advanced.</p>
+              <h3 data-i18n="p3.title">Yetişkin Tenis Kursları</h3>
+              <p data-i18n="p3.text">Seviyeye göre oluşturulan haftalık küçük gruplar, başlangıçtan ileri seviyeye.</p>
             </div>
-            <div class="prog-meta"><span data-i18n="p3.m1">4–6 players</span><span data-i18n="p3.m2">Weekly</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p3.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Request the price</span></a>
+            <div class="prog-meta"><span data-i18n="p3.m1">4–6 oyuncu</span><span data-i18n="p3.m2">Haftalık</span></div>
+            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p3.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
           </li>
           <li class="prog reveal">
             <div class="prog-text">
-              <h3 data-i18n="p7.title">Recreational Groups</h3>
-              <p data-i18n="p7.text">Tennis for fun, fitness and good company, with people at your own stage.</p>
+              <h3 data-i18n="p7.title">Hobi Grupları</h3>
+              <p data-i18n="p7.text">Eğlence, form ve keyifli bir ortam için tenis; kendi seviyenizdeki oyuncularla.</p>
             </div>
-            <div class="prog-meta"><span data-i18n="p7.m1">Different ages</span><span data-i18n="p7.m2">All levels</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p7.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Request the price</span></a>
+            <div class="prog-meta"><span data-i18n="p7.m1">Farklı yaşlar</span><span data-i18n="p7.m2">Tüm seviyeler</span></div>
+            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p7.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
           </li>
           <li class="prog reveal">
             <div class="prog-text">
-              <h3 data-i18n="p4.title">Junior Academy</h3>
-              <p data-i18n="p4.text">Red, orange and green ball stages, from the first swing to the first tournament.</p>
+              <h3 data-i18n="p4.title">Çocuk Akademisi</h3>
+              <p data-i18n="p4.text">Kırmızı, turuncu ve yeşil top aşamalarıyla ilk vuruştan ilk turnuvaya.</p>
             </div>
-            <div class="prog-meta"><span data-i18n="p4.m1">Ages 4–16</span><span data-i18n="p4.m2">Term-based</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p4.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Request the price</span></a>
+            <div class="prog-meta"><span data-i18n="p4.m1">4–16 yaş</span><span data-i18n="p4.m2">Dönemlik</span></div>
+            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p4.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
           </li>
           <li class="prog reveal">
             <div class="prog-text">
-              <h3 data-i18n="p5.title">Performance Teams</h3>
-              <p data-i18n="p5.text">High-intensity training, on-court fitness, match analysis and tournament planning.</p>
+              <h3 data-i18n="p5.title">Performans Takımları</h3>
+              <p data-i18n="p5.text">Yüksek tempolu antrenman, kortta kondisyon, maç analizi ve turnuva planlaması.</p>
             </div>
-            <div class="prog-meta"><span data-i18n="p5.m1">By assessment</span><span data-i18n="p5.m2">Daily</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p5.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Request the price</span></a>
+            <div class="prog-meta"><span data-i18n="p5.m1">Seçmeyle</span><span data-i18n="p5.m2">Her gün</span></div>
+            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p5.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
           </li>
         </ul>
 
         <div class="offer-side">
           <div class="rate-card reveal" id="pricing">
-            <h3 data-i18n="pr1.title">Court Hire</h3>
-            <div class="rate"><span data-amount="600">₺600</span> <small data-i18n="per.hour">/ hour</small></div>
+            <h3 data-i18n="pr1.title">Kort Kiralama</h3>
+            <div class="rate"><span data-price>₺600</span> <small data-i18n="per.hour">/ saat</small></div>
             <ul>
-              <li data-i18n="pr1.l1">Six clay courts, open 07:00 – 00:00</li>
-              <li data-i18n="pr1.l2">Same price on floodlit evenings</li>
-              <li data-i18n="pr1.l3">Book online up to 14 days ahead</li>
-              <li data-i18n="pr1.l4">Free cancellation up to 24h before</li>
+              <li data-i18n="pr1.l1">Altı toprak kort, <span data-hours>07:00 – 00:00</span></li>
+              <li data-i18n="pr1.l2">Akşam ışıklı kortlarda da aynı fiyat</li>
+              <li data-i18n="pr1.l3">14 gün önceden online rezervasyon</li>
+              <li data-i18n="pr1.l4">24 saat öncesine kadar ücretsiz iptal</li>
             </ul>
-            <a href="booking.html" class="btn btn-line btn-block" data-i18n="cta.book">Book a court</a>
+            <a href="booking.html" class="btn btn-line btn-block" data-i18n="cta.book">Kort ayırt</a>
           </div>
           <div class="trial-card reveal d1">
-            <h3 data-i18n="trial.title">New here? Your first lesson is <em>free</em>.</h3>
-            <a href="booking.html?type=trial" class="btn btn-gold btn-block"><span data-i18n="trial.cta">Book a free trial</span> <svg><use href="#arrow"/></svg></a>
+            <h3 data-i18n="trial.title">Aramızda yeni misiniz? İlk dersiniz <em>ücretsiz</em>.</h3>
+            <a href="booking.html?type=trial" class="btn btn-gold btn-block"><span data-i18n="trial.cta">Ücretsiz deneme dersi al</span> <svg><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
@@ -291,10 +290,10 @@
     <img class="book-photo" src="assets/img/photos/courts-palms-1000.jpg" srcset="assets/img/photos/courts-palms-1000.jpg 1000w, assets/img/photos/courts-palms.jpg 1800w" sizes="(max-width: 960px) 170vw, 100vw" alt="" loading="lazy" decoding="async">
     <div class="wrap book-band-grid">
       <div>
-        <div class="eyebrow reveal" data-i18n="book.eyebrow">Court Booking</div>
-        <h2 class="reveal d1" data-i18n="book.title">Reserve your court in under a minute.</h2>
-        <p class="lead reveal d2" data-i18n="book.lead">Pick a day, a court and a time, and send your request in a few taps. We confirm every booking on WhatsApp — no phone calls needed.</p>
-        <a href="booking.html" class="btn btn-navy reveal d3"><span data-i18n="book.cta">Open the booking calendar</span> <svg><use href="#arrow"/></svg></a>
+        <div class="eyebrow reveal" data-i18n="book.eyebrow">Kort Rezervasyonu</div>
+        <h2 class="reveal d1" data-i18n="book.title">Kortunuzu bir dakikadan kısa sürede ayırtın.</h2>
+        <p class="lead reveal d2" data-i18n="book.lead">Gün, kort ve saat seçin, talebinizi birkaç dokunuşla gönderin. Her rezervasyonu WhatsApp'tan onaylıyoruz — telefon etmenize gerek yok.</p>
+        <a href="booking.html" class="btn btn-navy reveal d3"><span data-i18n="book.cta">Rezervasyon takvimini aç</span> <svg><use href="#arrow"/></svg></a>
       </div>
       <div class="today-card reveal d2">
         <header>
@@ -309,16 +308,16 @@
   <!-- ================= REVIEWS ================= -->
   <section class="section reviews" id="reviews">
     <div class="wrap reviews-layout">
-      <img class="reviews-photo reveal" src="assets/img/photos/about-racket-net-700.jpg" srcset="assets/img/photos/about-racket-net-700.jpg 700w, assets/img/photos/about-racket-net.jpg 1100w" sizes="(max-width: 620px) 92vw, 300px" alt="Two rackets and balls resting against the net in the evening sun" loading="lazy" decoding="async">
+      <img class="reviews-photo reveal" src="assets/img/photos/about-racket-net-700.jpg" srcset="assets/img/photos/about-racket-net-700.jpg 700w, assets/img/photos/about-racket-net.jpg 1100w" sizes="(max-width: 620px) 92vw, 300px" data-i18n-alt="alt.rackets" alt="Akşam güneşinde fileye yaslanmış iki raket ve toplar" loading="lazy" decoding="async">
       <div class="section-head reviews-head">
         <div>
-          <div class="eyebrow reveal" data-i18n="rev.eyebrow">Reviews</div>
-          <h2 class="reveal d1" data-i18n="rev.title">What players and <em class="serif-i">parents</em> say.</h2>
+          <div class="eyebrow reveal" data-i18n="rev.eyebrow">Yorumlar</div>
+          <h2 class="reveal d1" data-i18n="rev.title">Oyuncular ve <em class='serif-i'>veliler</em> ne diyor?</h2>
         </div>
         <div class="review-score reveal d2">
           <div class="score-num">4.9</div>
           <div class="stars" role="img" aria-label="4.9 / 5">★★★★★</div>
-          <a href="https://maps.app.goo.gl/fGAP67XN2ySis7fN7" target="_blank" rel="noopener" data-i18n="rev.based">Based on 24 Google reviews</a>
+          <a href="https://maps.app.goo.gl/fGAP67XN2ySis7fN7" target="_blank" rel="noopener" data-i18n="rev.based">24 Google yorumuna göre</a>
         </div>
       </div>
       <div class="review-grid" id="reviewGrid"></div>
@@ -328,20 +327,20 @@
   <!-- ================= FACILITIES ================= -->
   <section class="facilities" id="facilities">
     <div class="fac-photo">
-      <img src="assets/img/photos/gallery-aerial-real-900.jpg" srcset="assets/img/photos/gallery-aerial-real-900.jpg 900w, assets/img/photos/gallery-aerial-real.jpg 1800w" sizes="(max-width: 620px) 200vw, 100vw" alt="Two players rallying on a red clay court, seen from above between the pines" loading="lazy" decoding="async">
+      <img src="assets/img/photos/gallery-aerial-real-900.jpg" srcset="assets/img/photos/gallery-aerial-real-900.jpg 900w, assets/img/photos/gallery-aerial-real.jpg 1800w" sizes="(max-width: 620px) 200vw, 100vw" data-i18n-alt="alt.aerial" alt="Çamların arasındaki kırmızı toprak kortta oynayan iki oyuncu, yukarıdan görünüm" loading="lazy" decoding="async">
       <div class="wrap">
-        <div class="eyebrow reveal" data-i18n="fac.eyebrow">Our Facilities</div>
-        <h2 class="reveal d1" data-i18n="fac.title">Six courts. One quiet <em class="serif-i">corner</em> of Antalya.</h2>
+        <div class="eyebrow reveal" data-i18n="fac.eyebrow">Tesislerimiz</div>
+        <h2 class="reveal d1" data-i18n="fac.title">Altı kort. Antalya'nın sakin bir <em class='serif-i'>köşesi</em>.</h2>
       </div>
     </div>
     <div class="wrap">
       <ul class="feature-list">
-        <li class="reveal"><h3 data-i18n="f1.t">Six red clay courts</h3><p data-i18n="f1.p">Brushed, watered and lined every day — kind to the joints and true to the bounce.</p></li>
-        <li class="reveal"><h3 data-i18n="f2.t">Floodlit evenings</h3><p data-i18n="f2.p">LED lighting on every court, so you can play after the heat of the day — until midnight.</p></li>
-        <li class="reveal"><h3 data-i18n="f3.t">Clubhouse &amp; terrace</h3><p data-i18n="f3.p">Coffee, fresh juices and shaded seating overlooking the courts.</p></li>
-        <li class="reveal"><h3 data-i18n="f4.t">Changing rooms</h3><p data-i18n="f4.p">Showers, lockers and fresh towels for every player.</p></li>
-        <li class="reveal"><h3 data-i18n="f5.t">Pro shop &amp; stringing</h3><p data-i18n="f5.p">Demo rackets to try or rent, balls and grips, same-day restringing.</p></li>
-        <li class="reveal"><h3 data-i18n="f6.t">Parking on site</h3><p data-i18n="f6.p">Arrive, park and walk straight onto court.</p></li>
+        <li class="reveal"><h3 data-i18n="f1.t">Altı kırmızı toprak kort</h3><p data-i18n="f1.p">Her gün fırçalanır, sulanır ve çizgileri yenilenir — eklemlere dost, sekmesi güvenilir.</p></li>
+        <li class="reveal"><h3 data-i18n="f2.t">Işıklı akşamlar</h3><p data-i18n="f2.p">Tüm kortlarda LED aydınlatma; günün sıcağından sonra kapanışa kadar oynayın.</p></li>
+        <li class="reveal"><h3 data-i18n="f3.t">Kulüp binası ve teras</h3><p data-i18n="f3.p">Kahve, taze sıkılmış meyve suları ve kortlara bakan gölgeli oturma alanları.</p></li>
+        <li class="reveal"><h3 data-i18n="f4.t">Soyunma odaları</h3><p data-i18n="f4.p">Tüm oyuncular için duş, dolap ve temiz havlu.</p></li>
+        <li class="reveal"><h3 data-i18n="f5.t">Pro shop ve kordaj</h3><p data-i18n="f5.p">Denemek ya da kiralamak için raketler, top ve grip, aynı gün kordaj.</p></li>
+        <li class="reveal"><h3 data-i18n="f6.t">Otopark</h3><p data-i18n="f6.p">Gelin, park edin ve doğrudan korta yürüyün.</p></li>
       </ul>
     </div>
   </section>
@@ -350,24 +349,24 @@
   <section class="section" id="team">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow reveal" data-i18n="team.eyebrow">Our Team</div>
-        <h2 class="reveal d1" data-i18n="team.title">Coaches who have lived the <em class="serif-i">game</em>.</h2>
-        <p class="lead reveal d2" data-i18n="team.lead">Led by a head coach who has worked with Turkey's U12 and U14 national teams — and known by parents and players for patience, discipline and real progress.</p>
+        <div class="eyebrow reveal" data-i18n="team.eyebrow">Ekibimiz</div>
+        <h2 class="reveal d1" data-i18n="team.title">Oyunu <em class='serif-i'>yaşamış</em> antrenörler.</h2>
+        <p class="lead reveal d2" data-i18n="team.lead">Ekibimizin başında U12 ve U14 Milli Takımlarında görev almış antrenörümüz var — veliler ve oyuncular bizi sabır, disiplin ve gerçek gelişim için tercih ediyor.</p>
       </div>
 
       <article class="coach coach-lead reveal">
-        <div class="coach-photo"><img src="assets/img/team/orhan.jpg?v=2" srcset="assets/img/team/orhan-480.jpg?v=2 480w, assets/img/team/orhan.jpg?v=2 800w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 45vw, 460px" alt="Orhan Özdemir, head coach, on a Nashira clay court" loading="lazy" decoding="async"></div>
+        <div class="coach-photo"><img src="assets/img/team/orhan.jpg?v=2" srcset="assets/img/team/orhan-480.jpg?v=2 480w, assets/img/team/orhan.jpg?v=2 800w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 45vw, 460px" data-i18n-alt="alt.orhan" alt="Baş antrenör Orhan Özdemir, Nashira'nın toprak kortunda" loading="lazy" decoding="async"></div>
         <div class="coach-body">
-          <div class="role" data-i18n="c1.role">Head Coach</div>
+          <div class="role" data-i18n="c1.role">Baş Antrenör</div>
           <h3>Orhan Özdemir</h3>
-          <p data-i18n="c1.bio">Many players coached by Orhan have gone on to be selected for the national team. As head coach, Orhan leads the technical, tactical and athletic development of every Nashira player and passes that experience straight on to them.</p>
+          <p data-i18n="c1.bio">Yetiştirdiği birçok sporcu milli takıma seçildi. Nashira Baş Antrenörü olarak tüm sporcularımızın teknik, taktik ve sportif gelişimine liderlik ediyor; tenis bilgi ve tecrübesini doğrudan sporculara aktarıyor.</p>
           <dl class="coach-facts">
-            <div><dt data-i18n="cf.cert">Certification</dt><dd data-i18n="c1.f1">Level 3 Senior Tennis Coach, Turkish Tennis Federation</dd></div>
-            <div><dt data-i18n="cf.exp">Experience</dt><dd data-i18n="c1.f2">Has coached Turkey&#x27;s U12 and U14 national teams</dd></div>
-            <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c1.f3">Coaching Education, Muğla University (2009)</dd></div>
+            <div><dt data-i18n="cf.cert">Antrenörlük belgesi</dt><dd data-i18n="c1.f1">Türkiye Tenis Federasyonu 3. Kademe Kıdemli Tenis Antrenörü</dd></div>
+            <div><dt data-i18n="cf.exp">Deneyim</dt><dd data-i18n="c1.f2">U12 ve U14 Milli Takımları antrenörlüğü</dd></div>
+            <div><dt data-i18n="cf.edu">Eğitim</dt><dd data-i18n="c1.f3">Muğla Üniversitesi BESYO, Antrenörlük Eğitimi (2009)</dd></div>
           </dl>
           <div class="langs"><span>TR</span><span>EN</span><span>RU</span></div>
-          <a class="link-arrow" href="booking.html?type=lesson&amp;coach=Orhan%20%C3%96zdemir" data-i18n="coach.book">Book a lesson</a>
+          <a class="link-arrow" href="booking.html?type=lesson&amp;coach=Orhan%20%C3%96zdemir" data-i18n="coach.book">Ders ayırt</a>
         </div>
       </article>
 
@@ -375,12 +374,12 @@
         <article class="coach-tile reveal" data-book="booking.html?type=lesson&amp;coach=Batuhan%20%C3%87etinkaya">
           <div class="coach-photo"><img src="assets/img/team/batuhan-480.jpg?v=2" srcset="assets/img/team/batuhan-480.jpg?v=2 480w, assets/img/team/batuhan.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="Batuhan Çetinkaya" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">Batuhan Çetinkaya</button></h3>
-          <div class="role" data-i18n="c2.role">Coach</div>
+          <div class="role" data-i18n="c2.role">Antrenör</div>
           <div class="coach-more">
-            <p data-i18n="c2.bio">Builds every session on scientific, up-to-date training methods, working on players&#x27; technique, fitness and match performance together.</p>
+            <p data-i18n="c2.bio">Antrenmanlarını bilimsel ve güncel yaklaşımlara dayandırıyor; sporcuların teknik, fiziksel ve performans gelişimini birlikte ele alıyor.</p>
             <dl class="coach-facts">
-              <div><dt data-i18n="cf.cert">Certification</dt><dd data-i18n="c2.f1">Level 3 Senior Tennis Coach</dd></div>
-              <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c2.f2">Coaching Education, Akdeniz University</dd></div>
+              <div><dt data-i18n="cf.cert">Antrenörlük belgesi</dt><dd data-i18n="c2.f1">3. Kademe Kıdemli Tenis Antrenörü</dd></div>
+              <div><dt data-i18n="cf.edu">Eğitim</dt><dd data-i18n="c2.f2">Akdeniz Üniversitesi, Antrenörlük Eğitimi</dd></div>
             </dl>
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
@@ -388,12 +387,12 @@
         <article class="coach-tile reveal" data-book="booking.html?type=lesson&amp;coach=Kubilay%20Orhan">
           <div class="coach-photo"><img src="assets/img/team/kubilay-480.jpg?v=2" srcset="assets/img/team/kubilay-480.jpg?v=2 480w, assets/img/team/kubilay.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="Kubilay Orhan" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">Kubilay Orhan</button></h3>
-          <div class="role" data-i18n="c3.role">Coach</div>
+          <div class="role" data-i18n="c3.role">Antrenör</div>
           <div class="coach-more">
-            <p data-i18n="c3.bio">Sees teaching skill as just as important as technique, and brings both a coach&#x27;s and a teacher&#x27;s know-how to every lesson.</p>
+            <p data-i18n="c3.bio">Sporcu gelişiminde eğitim biliminin önemini benimsiyor; teknik ve pedagojik bilgi birikimini her derse yansıtıyor.</p>
             <dl class="coach-facts">
-              <div><dt data-i18n="cf.cert">Certification</dt><dd data-i18n="c3.f1">Level 2 Tennis Coach · teaching qualification</dd></div>
-              <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c3.f2">Coaching Education, Akdeniz University (2019)</dd></div>
+              <div><dt data-i18n="cf.cert">Antrenörlük belgesi</dt><dd data-i18n="c3.f1">2. Kademe Tenis Antrenörü · pedagojik formasyon</dd></div>
+              <div><dt data-i18n="cf.edu">Eğitim</dt><dd data-i18n="c3.f2">Akdeniz Üniversitesi BESYO, Antrenörlük Eğitimi (2019)</dd></div>
             </dl>
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
@@ -401,12 +400,12 @@
         <article class="coach-tile reveal" data-book="booking.html?type=lesson&amp;coach=Musa%20Y%C3%BCce">
           <div class="coach-photo"><img src="assets/img/team/musa-480.jpg?v=2" srcset="assets/img/team/musa-480.jpg?v=2 480w, assets/img/team/musa.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="Musa Yüce" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">Musa Yüce</button></h3>
-          <div class="role" data-i18n="c4.role">Coach</div>
+          <div class="role" data-i18n="c4.role">Antrenör</div>
           <div class="coach-more">
-            <p data-i18n="c4.bio">Puts physical and mental preparation at the centre of player development, alongside technique. Also speaks some Russian.</p>
+            <p data-i18n="c4.bio">Sporcu gelişiminde teknik kadar fiziksel ve psikolojik hazırlığı da esas alıyor. Başlangıç seviyesinde Rusça biliyor.</p>
             <dl class="coach-facts">
-              <div><dt data-i18n="cf.cert">Certification</dt><dd data-i18n="c4.f1">Level 2 Tennis Coach · Level 1 Fitness Coach</dd></div>
-              <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c4.f2">Sport Management, Akdeniz University · master&#x27;s in sport psychology</dd></div>
+              <div><dt data-i18n="cf.cert">Antrenörlük belgesi</dt><dd data-i18n="c4.f1">2. Kademe Tenis Antrenörü · 1. Kademe Fitness Antrenörü</dd></div>
+              <div><dt data-i18n="cf.edu">Eğitim</dt><dd data-i18n="c4.f2">Akdeniz Üniversitesi, Spor Yöneticiliği · Spor Psikolojisi yüksek lisansı</dd></div>
             </dl>
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
@@ -414,12 +413,12 @@
         <article class="coach-tile reveal" data-book="booking.html?type=lesson&amp;coach=Bedirhan%20Bilen">
           <div class="coach-photo"><img src="assets/img/team/bedirhan-480.jpg?v=2" srcset="assets/img/team/bedirhan-480.jpg?v=2 480w, assets/img/team/bedirhan.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="Bedirhan Bilen" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">Bedirhan Bilen</button></h3>
-          <div class="role" data-i18n="c5.role">Coach</div>
+          <div class="role" data-i18n="c5.role">Antrenör</div>
           <div class="coach-more">
-            <p data-i18n="c5.bio">Brings the experience of competing as a performance player to every lesson, while continuing to grow as a coach.</p>
+            <p data-i18n="c5.bio">Sporcu kimliğiyle edindiği deneyimi derslerine aktarıyor ve antrenör olarak gelişmeye devam ediyor.</p>
             <dl class="coach-facts">
-              <div><dt data-i18n="cf.play">Playing career</dt><dd data-i18n="c5.f1">Former performance tennis player</dd></div>
-              <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c5.f2">Coaching Education student, Akdeniz University</dd></div>
+              <div><dt data-i18n="cf.play">Sporculuk</dt><dd data-i18n="c5.f1">Eski performans tenis oyuncusu</dd></div>
+              <div><dt data-i18n="cf.edu">Eğitim</dt><dd data-i18n="c5.f2">Akdeniz Üniversitesi, Antrenörlük Eğitimi (öğrenci)</dd></div>
             </dl>
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
@@ -427,12 +426,12 @@
         <article class="coach-tile reveal" data-book="booking.html?type=lesson&amp;coach=%C4%B0.%20Tuna%20Y%C4%B1ld%C4%B1z">
           <div class="coach-photo"><img src="assets/img/team/tuna-480.jpg?v=2" srcset="assets/img/team/tuna-480.jpg?v=2 480w, assets/img/team/tuna.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="İ. Tuna Yıldız" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">İ. Tuna Yıldız</button></h3>
-          <div class="role" data-i18n="c6.role">Coach</div>
+          <div class="role" data-i18n="c6.role">Antrenör</div>
           <div class="coach-more">
-            <p data-i18n="c6.bio">Passes on the experience of competitive tennis to players as part of the Nashira coaching team.</p>
+            <p data-i18n="c6.bio">Kortlarda edindiği deneyimi Nashira antrenör kadrosunda sporculara aktarıyor.</p>
             <dl class="coach-facts">
-              <div><dt data-i18n="cf.play">Playing career</dt><dd data-i18n="c6.f1">Former performance tennis player</dd></div>
-              <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c6.f2">Recreation student, Akdeniz University</dd></div>
+              <div><dt data-i18n="cf.play">Sporculuk</dt><dd data-i18n="c6.f1">Eski performans tenis oyuncusu</dd></div>
+              <div><dt data-i18n="cf.edu">Eğitim</dt><dd data-i18n="c6.f2">Akdeniz Üniversitesi, Rekreasyon (öğrenci)</dd></div>
             </dl>
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
@@ -440,12 +439,12 @@
         <article class="coach-tile reveal">
           <div class="coach-photo"><img src="assets/img/team/tufan-480.jpg?v=2" srcset="assets/img/team/tufan-480.jpg?v=2 480w, assets/img/team/tufan.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="Tufan Can Bayraktar" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">Tufan Can Bayraktar</button></h3>
-          <div class="role" data-i18n="c7.role">Fitness Coach</div>
+          <div class="role" data-i18n="c7.role">Kondisyon Antrenörü</div>
           <div class="coach-more">
-            <p data-i18n="c7.bio">Runs the conditioning programme: strength and endurance work that supports players&#x27; physical development on court.</p>
+            <p data-i18n="c7.bio">Kondisyon programını yürütüyor: sporcuların kortta fiziksel gelişimini destekleyen kuvvet ve dayanıklılık çalışmaları.</p>
             <dl class="coach-facts">
-              <div><dt data-i18n="cf.cert">Certification</dt><dd data-i18n="c7.f1">Level 1 Bodybuilding Coach</dd></div>
-              <div><dt data-i18n="cf.edu">Education</dt><dd data-i18n="c7.f2">Recreation, Akdeniz University</dd></div>
+              <div><dt data-i18n="cf.cert">Antrenörlük belgesi</dt><dd data-i18n="c7.f1">1. Kademe Vücut Geliştirme Antrenörü</dd></div>
+              <div><dt data-i18n="cf.edu">Eğitim</dt><dd data-i18n="c7.f2">Akdeniz Üniversitesi, Rekreasyon</dd></div>
             </dl>
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
@@ -458,34 +457,34 @@
   <section class="section faq" id="faq">
     <div class="wrap faq-grid">
       <div>
-        <div class="eyebrow reveal" data-i18n="faq.eyebrow">Good to know</div>
-        <h2 class="reveal d1" data-i18n="faq.title">Questions, answered.</h2>
+        <div class="eyebrow reveal" data-i18n="faq.eyebrow">Bilmeniz gerekenler</div>
+        <h2 class="reveal d1" data-i18n="faq.title">Sıkça sorulan sorular.</h2>
         <img class="faq-photo reveal d2" src="assets/img/photos/gallery-racket-clay-900.jpg" alt="" loading="lazy" decoding="async">
       </div>
       <div class="reveal d1">
         <details>
-          <summary data-i18n="q1">Who can book a court?</summary>
-          <p data-i18n="a1">Anyone, including visitors staying in Antalya for a few days. Pick a time on the booking page, or book a lesson with one of our coaches. We teach in Turkish, English and Russian.</p>
+          <summary data-i18n="q1">Kortu kimler ayırtabilir?</summary>
+          <p data-i18n="a1">Herkes, Antalya'ya birkaç günlüğüne gelen misafirler de. Rezervasyon sayfasından bir saat seçin ya da antrenörlerimizden biriyle ders ayırtın. Türkçe, İngilizce ve Rusça eğitim veriyoruz.</p>
         </details>
         <details>
-          <summary data-i18n="q5">From what age can children start?</summary>
-          <p data-i18n="a5">From four years old. Our Junior Academy uses softer red, orange and green balls and smaller courts so children rally from the very first lesson.</p>
+          <summary data-i18n="q5">Çocuklar kaç yaşında başlayabilir?</summary>
+          <p data-i18n="a5">Dört yaşından itibaren. Çocuk Akademimizde daha yumuşak kırmızı, turuncu ve yeşil toplar ile küçük kortlar kullanılır; böylece çocuklar ilk dersten itibaren ralli yapar.</p>
         </details>
         <details>
-          <summary data-i18n="q4">What should I wear and bring?</summary>
-          <p data-i18n="a4">Comfortable sportswear, water and tennis shoes with a clay or all-court (herringbone) sole. Please avoid running shoes and dark-soled trainers, because they damage the surface.</p>
+          <summary data-i18n="q4">Ne giymeli, yanımda ne getirmeliyim?</summary>
+          <p data-i18n="a4">Rahat spor kıyafetleri, su ve toprak kort ya da all-court (balıksırtı) tabanlı tenis ayakkabısı. Koşu ayakkabıları ve koyu tabanlı spor ayakkabılar zemine zarar verdiği için lütfen kullanmayın.</p>
         </details>
         <details>
-          <summary data-i18n="q8">Can I rent a racket and balls?</summary>
-          <p data-i18n="a8">Yes. You can rent two premium rackets and take a new tube of four balls. Add them when you book a court online, or just ask at reception.</p>
+          <summary data-i18n="q8">Raket ve top kiralayabilir miyim?</summary>
+          <p data-i18n="a8">Evet. İki premium raket kiralayabilir, 4'lü yeni top kutusu alabilirsiniz. Online kort ayırırken ekleyin ya da resepsiyondan isteyin.</p>
         </details>
         <details>
-          <summary data-i18n="q6">How do cancellations work?</summary>
-          <p data-i18n="a6">Court bookings and lessons can be cancelled free of charge up to 24 hours before the start time. Just message us on WhatsApp or call with your booking reference.</p>
+          <summary data-i18n="q6">İptal nasıl işliyor?</summary>
+          <p data-i18n="a6">Kort rezervasyonları ve dersler, başlangıç saatinden 24 saat öncesine kadar ücretsiz iptal edilebilir. WhatsApp'tan yazmanız ya da aramanız yeterli.</p>
         </details>
         <details>
-          <summary data-i18n="q7">How do I pay?</summary>
-          <p data-i18n="a7">You pay at the club reception when you arrive, and nothing is charged online. The court price is the same all day. Lesson and programme prices can change with the season, so please ask us for the current price.</p>
+          <summary data-i18n="q7">Ödemeyi nasıl yapıyorum?</summary>
+          <p data-i18n="a7">Ödeme, kulübe geldiğinizde resepsiyonda yapılır; online hiçbir ücret alınmaz. Kort fiyatı günün her saati aynıdır. Ders ve program fiyatları sezona göre değişebilir, güncel fiyat için bize sorun.</p>
         </details>
       </div>
     </div>
@@ -495,22 +494,22 @@
   <section class="section contact" id="contact">
     <div class="wrap contact-grid">
       <div>
-        <div class="eyebrow reveal" data-i18n="contact.eyebrow">Visit &amp; Contact</div>
-        <h2 class="reveal d1" data-i18n="contact.title">See you on court.</h2>
+        <div class="eyebrow reveal" data-i18n="contact.eyebrow">Ziyaret ve İletişim</div>
+        <h2 class="reveal d1" data-i18n="contact.title">Kortta görüşmek üzere.</h2>
         <ul class="contact-list reveal d2">
-          <li><span data-i18n="contact.address">Address</span><div>Meltem, 100. Yıl Blv. No: 12<br>07030 Muratpaşa / Antalya<br><a class="link-arrow" style="margin-top:10px" href="https://maps.app.goo.gl/fGAP67XN2ySis7fN7" target="_blank" rel="noopener" data-i18n="contact.directions">Get directions</a></div></li>
-          <li><span data-i18n="contact.hours">Hours</span><div data-i18n="contact.hoursVal">Every day, 07:00 – 00:00</div></li>
-          <li><span data-i18n="contact.phone">Phone</span><div><a href="tel:+905072412021" class="nowrap">+90 507 241 20 21</a></div></li>
-          <li><span>WhatsApp</span><div><a href="https://wa.me/905072412021" target="_blank" rel="noopener" data-i18n="contact.wa">Message on WhatsApp</a></div></li>
+          <li><span data-i18n="contact.address">Adres</span><div>Meltem, 100. Yıl Blv. No: 12<br>07030 Muratpaşa / Antalya<br><a class="link-arrow" style="margin-top:10px" href="https://maps.app.goo.gl/fGAP67XN2ySis7fN7" target="_blank" rel="noopener" data-i18n="contact.directions">Yol tarifi al</a></div></li>
+          <li><span data-i18n="contact.hours">Saatler</span><div data-i18n="contact.hoursVal">Her gün, <span data-hours>07:00 – 00:00</span></div></li>
+          <li><span data-i18n="contact.phone">Telefon</span><div><a href="tel:+905072412021" class="nowrap">+90 507 241 20 21</a></div></li>
+          <li><span>WhatsApp</span><div><a href="https://wa.me/905072412021" target="_blank" rel="noopener" data-i18n="contact.wa">WhatsApp'tan yazın</a></div></li>
           <li><span>Instagram</span><div><a href="https://www.instagram.com/nashiratenisakademi/" target="_blank" rel="noopener">@nashiratenisakademi</a></div></li>
         </ul>
         <div class="hero-actions reveal d3">
-          <a href="#contact" class="btn btn-navy" data-enquire="private" data-i18n="enq.open">Send an enquiry</a>
-          <a href="booking.html" class="btn btn-line" data-i18n="cta.book">Book a court</a>
+          <a href="#contact" class="btn btn-navy" data-enquire="private" data-i18n="enq.open">Başvuru gönder</a>
+          <a href="booking.html" class="btn btn-line" data-i18n="cta.book">Kort ayırt</a>
         </div>
       </div>
       <div class="map-frame reveal d1">
-        <iframe title="Map: Nashira Spor Kulübü Tenis Akademisi" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        <iframe data-i18n-title="a.map" title="Harita: Nashira Spor Kulübü Tenis Akademisi" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
           src="https://maps.google.com/maps?q=Nashira%20Spor%20Kul%C3%BCb%C3%BC%20Tenis%20Akademisi%2C%20100.%20Y%C4%B1l%20Blv%2012%2C%20Antalya&amp;ll=36.8875694,30.6707861&amp;z=16&amp;output=embed"></iframe>
       </div>
     </div>
@@ -527,37 +526,37 @@
           <svg class="brand-mark"><use href="#emblem"/></svg>
           <span class="brand-text"><span class="brand-name">NASHIRA</span><span class="brand-sub">Spor Kulübü · Antalya</span></span>
         </a>
-        <p data-i18n="footer.about">Tennis academy and club with six red clay courts in Antalya.</p>
+        <p data-i18n="footer.about">Antalya'da altı kırmızı toprak kortlu tenis akademisi ve kulübü.</p>
       </div>
       <div>
-        <h5 aria-level="2" data-i18n="footer.explore">Explore</h5>
+        <h5 aria-level="2" data-i18n="footer.explore">Keşfet</h5>
         <ul>
-          <li><a href="#academy" data-i18n="nav.academy">Academy</a></li>
-          <li><a href="#facilities" data-i18n="nav.facilities">Facilities</a></li>
-          <li><a href="#team" data-i18n="nav.team">Team</a></li>
+          <li><a href="#academy" data-i18n="nav.academy">Akademi</a></li>
+          <li><a href="#facilities" data-i18n="nav.facilities">Tesisler</a></li>
+          <li><a href="#team" data-i18n="nav.team">Antrenörler</a></li>
         </ul>
       </div>
       <div>
-        <h5 aria-level="2" data-i18n="footer.play">Play</h5>
+        <h5 aria-level="2" data-i18n="footer.play">Oyna</h5>
         <ul>
-          <li><a href="booking.html?type=trial" data-i18n="hero.trial">Free trial lesson</a></li>
-          <li><a href="booking.html" data-i18n="cta.book">Book a court</a></li>
-          <li><a href="#programs" data-i18n="nav.programs">Programmes &amp; prices</a></li>
+          <li><a href="booking.html?type=trial" data-i18n="hero.trial">Ücretsiz deneme dersi</a></li>
+          <li><a href="booking.html" data-i18n="cta.book">Kort ayırt</a></li>
+          <li><a href="#programs" data-i18n="nav.programs">Programlar ve fiyatlar</a></li>
         </ul>
       </div>
       <div>
-        <h5 aria-level="2" data-i18n="footer.visit">Visit</h5>
+        <h5 aria-level="2" data-i18n="footer.visit">Ziyaret</h5>
         <ul>
           <li>Meltem, Muratpaşa / Antalya</li>
-          <li data-i18n="footer.daily">Daily 07:00 – 00:00</li>
-          <li><a href="#contact" data-i18n="footer.contactUs">Contact us</a></li>
-          <li><a href="privacy.html" data-i18n="footer.privacy">Privacy notice</a></li>
+          <li data-i18n="footer.daily">Her gün <span data-hours>07:00 – 00:00</span></li>
+          <li><a href="#contact" data-i18n="footer.contactUs">Bize ulaşın</a></li>
+          <li><a href="privacy.html" data-i18n="footer.privacy">Aydınlatma metni</a></li>
           <li><a href="https://www.instagram.com/nashiratenisakademi/" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© <span class="year"></span> Nashira Spor Kulübü. <span data-i18n="footer.rights">All rights reserved.</span></span>
+      <span>© <span class="year"></span> Nashira Spor Kulübü. <span data-i18n="footer.rights">Tüm hakları saklıdır.</span></span>
       <span data-i18n="footer.country">Antalya · Türkiye</span>
     </div>
   </div>
@@ -570,13 +569,13 @@
 <!-- Coach details (filled from the team section when a portrait is tapped) -->
 <div class="modal" id="coachModal" role="dialog" aria-modal="true" aria-labelledby="coachName">
   <div class="modal-card coach-card">
-    <button type="button" class="modal-x" id="coachClose" aria-label="Close">&times;</button>
+    <button type="button" class="modal-x" id="coachClose" data-i18n-aria-label="a.close" aria-label="Kapat">&times;</button>
     <div class="coach-photo" id="coachPhoto"></div>
     <div>
       <div class="role" id="coachRole"></div>
       <h3 id="coachName"></h3>
       <div id="coachMore"></div>
-      <a class="btn btn-navy" id="coachBook" href="booking.html?type=lesson" data-i18n="coach.book">Book a lesson</a>
+      <a class="btn btn-navy" id="coachBook" href="booking.html?type=lesson" data-i18n="coach.book">Ders ayırt</a>
     </div>
   </div>
 </div>
@@ -584,85 +583,85 @@
 <!-- Enquiry form (opens from "Send an enquiry") -->
 <div class="modal" id="enquiry" role="dialog" aria-modal="true" aria-labelledby="enqTitle">
   <div class="modal-card enquiry-card">
-    <button type="button" class="modal-x" id="enqClose" aria-label="Close">&times;</button>
+    <button type="button" class="modal-x" id="enqClose" data-i18n-aria-label="a.close" aria-label="Kapat">&times;</button>
 
     <form id="enqForm" novalidate>
-      <div class="eyebrow" data-i18n="enq.eyebrow">Enquiry</div>
-      <h3 id="enqTitle" data-i18n="enq.title">Tell us about your <em>game</em>.</h3>
-      <p class="enq-lead" data-i18n="enq.lead">We'll get back to you on WhatsApp with the details and a time that suits you.</p>
+      <div class="eyebrow" data-i18n="enq.eyebrow">Başvuru</div>
+      <h3 id="enqTitle" data-i18n="enq.title">Bize <em>oyununuzdan</em> bahsedin.</h3>
+      <p class="enq-lead" data-i18n="enq.lead">Ayrıntılar ve size uygun saat için WhatsApp'tan dönüş yapacağız.</p>
 
       <div class="field">
-        <label for="eInterest" data-i18n="enq.interest">I'm interested in</label>
+        <label for="eInterest" data-i18n="enq.interest">İlgilendiğim</label>
         <select id="eInterest">
-          <option value="trial" data-i18n="hero.trial">Free trial lesson</option>
-          <option value="private" data-i18n="p1.title">Private Lessons</option>
-          <option value="semi" data-i18n="p2.title">Semi-Private</option>
-          <option value="group" data-i18n="p3.title">Adult Tennis Courses</option>
-          <option value="recreational" data-i18n="p7.title">Recreational Groups</option>
-          <option value="junior" data-i18n="p4.title">Junior Academy</option>
-          <option value="performance" data-i18n="p5.title">Performance Teams</option>
+          <option value="trial" data-i18n="hero.trial">Ücretsiz deneme dersi</option>
+          <option value="private" data-i18n="p1.title">Özel Dersler</option>
+          <option value="semi" data-i18n="p2.title">Yarı Özel Ders</option>
+          <option value="group" data-i18n="p3.title">Yetişkin Tenis Kursları</option>
+          <option value="recreational" data-i18n="p7.title">Hobi Grupları</option>
+          <option value="junior" data-i18n="p4.title">Çocuk Akademisi</option>
+          <option value="performance" data-i18n="p5.title">Performans Takımları</option>
         </select>
       </div>
 
       <div class="enq-row">
         <fieldset class="field">
-          <legend data-i18n="enq.for">Who is it for?</legend>
+          <legend data-i18n="enq.for">Kimin için?</legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="eFor" value="adult" checked><span data-i18n="enq.adult">Myself</span></label>
-            <label class="chip"><input type="radio" name="eFor" value="child"><span data-i18n="enq.child">My child</span></label>
+            <label class="chip"><input type="radio" name="eFor" value="adult" checked><span data-i18n="enq.adult">Kendim</span></label>
+            <label class="chip"><input type="radio" name="eFor" value="child"><span data-i18n="enq.child">Çocuğum</span></label>
           </div>
         </fieldset>
         <div class="field" id="eAgeField" hidden>
-          <label for="eAge" data-i18n="enq.age">Child's age</label>
+          <label for="eAge" data-i18n="enq.age">Çocuğun yaşı</label>
           <input id="eAge" type="number" min="3" max="18" inputmode="numeric">
         </div>
       </div>
 
       <fieldset class="field">
-        <legend data-i18n="enq.level">Level</legend>
+        <legend data-i18n="enq.level">Seviye</legend>
         <div class="chips">
-          <label class="chip"><input type="radio" name="eLevel" value="new" checked><span data-i18n="lvl.new">New to tennis</span></label>
-          <label class="chip"><input type="radio" name="eLevel" value="some"><span data-i18n="lvl.some">Some experience</span></label>
-          <label class="chip"><input type="radio" name="eLevel" value="adv"><span data-i18n="lvl.adv">Advanced</span></label>
-          <label class="chip"><input type="radio" name="eLevel" value="comp"><span data-i18n="lvl.comp">Competitive</span></label>
+          <label class="chip"><input type="radio" name="eLevel" value="new" checked><span data-i18n="lvl.new">Yeni başlıyorum</span></label>
+          <label class="chip"><input type="radio" name="eLevel" value="some"><span data-i18n="lvl.some">Biraz deneyimli</span></label>
+          <label class="chip"><input type="radio" name="eLevel" value="adv"><span data-i18n="lvl.adv">İleri seviye</span></label>
+          <label class="chip"><input type="radio" name="eLevel" value="comp"><span data-i18n="lvl.comp">Turnuva oyuncusu</span></label>
         </div>
       </fieldset>
 
       <div class="enq-row">
-        <div class="field"><label for="eName" data-i18n="f.name">Full name</label><input id="eName" autocomplete="name"></div>
-        <div class="field"><label for="ePhone" data-i18n="f.phone">Phone / WhatsApp</label><input id="ePhone" type="tel" autocomplete="tel" placeholder="+90"></div>
+        <div class="field"><label for="eName" data-i18n="f.name">Ad soyad</label><input id="eName" autocomplete="name"></div>
+        <div class="field"><label for="ePhone" data-i18n="f.phone">Telefon / WhatsApp</label><input id="ePhone" type="tel" autocomplete="tel" placeholder="+90"></div>
       </div>
 
       <div class="field">
-        <label for="eMsg" data-i18n="enq.msg">Days that suit you, questions (optional)</label>
+        <label for="eMsg" data-i18n="enq.msg">Size uygun günler, sorularınız (isteğe bağlı)</label>
         <textarea id="eMsg" rows="2"></textarea>
       </div>
 
-      <label class="check consent" id="eConsentWrap"><input type="checkbox" id="eConsent"><span data-i18n="enq.consent">I agree that Nashira may contact me about this enquiry. My details are used only to reply.</span><em></em></label>
-      <p class="fine privacy-line"><span data-i18n="f.privacyNote">How we use your details:</span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="f.privacyLink">Privacy notice</a></p>
+      <label class="check consent" id="eConsentWrap"><input type="checkbox" id="eConsent"><span data-i18n="enq.consent">Nashira'nın bu başvuru hakkında benimle iletişime geçmesini kabul ediyorum. Bilgilerim yalnızca yanıt vermek için kullanılır.</span><em></em></label>
+      <p class="fine privacy-line"><span data-i18n="f.privacyNote">Verilerinizin nasıl kullanıldığı:</span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="f.privacyLink">Aydınlatma metni</a></p>
 
       <button class="btn btn-gold btn-block" type="submit">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:18px;height:18px"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm4.4 11.7c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
-        <span data-i18n="enq.send">Send via WhatsApp</span>
+        <span data-i18n="enq.send">WhatsApp ile gönder</span>
       </button>
-      <p class="fine center"><span data-i18n="enq.or">or call us</span> <a href="tel:+905072412021" class="nowrap">+90 507 241 20 21</a></p>
+      <p class="fine center"><span data-i18n="enq.or">ya da arayın</span> <a href="tel:+905072412021" class="nowrap">+90 507 241 20 21</a></p>
     </form>
 
     <div class="enq-done" id="enqDone" hidden>
       <svg class="mark"><use href="#emblem"/></svg>
       <h3 id="enqDoneTitle"></h3>
-      <p data-i18n="enq.doneText">WhatsApp has opened with your message — just press send. We'll be in touch soon.</p>
+      <p data-i18n="enq.doneText">WhatsApp mesajınızla açıldı — sadece gönder'e basın. En kısa sürede size dönüş yapacağız.</p>
       <div class="modal-actions">
-        <button type="button" class="btn btn-navy" id="enqDoneClose" data-i18n="m.done">Done</button>
-        <a class="btn btn-line" id="enqRetry" href="#" target="_blank" rel="noopener" data-i18n="enq.retry">Open WhatsApp again</a>
+        <button type="button" class="btn btn-navy" id="enqDoneClose" data-i18n="m.done">Tamam</button>
+        <a class="btn btn-line" id="enqRetry" href="#" target="_blank" rel="noopener" data-i18n="enq.retry">WhatsApp'ı tekrar aç</a>
       </div>
     </div>
   </div>
 </div>
 
 <div class="mobile-cta" id="mobileCta">
-  <a href="booking.html?type=trial" class="btn btn-gold" data-i18n="short.trial">Free trial</a>
-  <a href="booking.html" class="btn btn-line" data-i18n="short.court">Book a court</a>
+  <a href="booking.html?type=trial" class="btn btn-gold" data-i18n="short.trial">Deneme dersi</a>
+  <a href="booking.html" class="btn btn-line" data-i18n="short.court">Kort ayırt</a>
   <a href="https://wa.me/905072412021" class="mc-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
   </a>
@@ -670,7 +669,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=23"></script>
-<script src="assets/js/app.js?v=16"></script>
+<script src="assets/js/i18n.js?v=25"></script>
+<script src="assets/js/app.js?v=18"></script>
 </body>
 </html>

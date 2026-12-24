@@ -234,10 +234,7 @@ h1 em, h2 em, h3 em, .serif-i, .about-quote em, .hero h1 em, .page-hero h1 em, .
 #todayRows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
 #todayRows > * { padding: 11px 4px 10px; text-align: center; border: 1px solid var(--line); border-radius: var(--r); color: var(--navy); transition: background 0.2s, border-color 0.2s, color 0.2s; }
 #todayRows b { display: block; font-weight: 500; font-size: 18px; line-height: 1.2; }
-#todayRows small { display: block; font-size: 14px; line-height: 1.3; color: var(--muted); }
 #todayRows a:hover, #todayRows a:focus-visible { background: var(--navy); border-color: var(--navy); color: #fff; }
-#todayRows a:hover small, #todayRows a:focus-visible small { color: rgba(255, 255, 255, 0.8); }
-#todayRows .full { background: var(--cream); color: var(--muted); }
 #todayLabel { white-space: nowrap; }
 @media (max-width: 620px) { #todayRows { grid-template-columns: repeat(3, 1fr); } #todayTitle { font-size: 25px; } #todayLabel { font-size: 14px; } }
 
@@ -394,8 +391,6 @@ h1 em, h2 em, h3 em, .serif-i, .about-quote em, .hero h1 em, .page-hero h1 em, .
 .legend, .grid-foot { font-size: 14px; }
 .legend .l-free { border-color: rgba(12, 35, 64, 0.3); }
 .court-tab { border-radius: var(--r); font-family: var(--ui); font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; }
-.court-tab small { font-size: 12.5px; font-weight: 400; }
-.court-tab.on small { color: rgba(255, 255, 255, 0.85); }
 .slot-list .slot { border-radius: var(--r); }
 .slot-list .slot.free { border-color: rgba(12, 35, 64, 0.24); }
 .slot-list .slot b { font-family: var(--ui); font-weight: 500; font-size: 16px; }
@@ -422,7 +417,6 @@ h1 em, h2 em, h3 em, .serif-i, .about-quote em, .hero h1 em, .page-hero h1 em, .
 .modal-card h3 { font-size: 38px; font-weight: 500; }
 .modal-actions { margin-top: 24px; }
 @media (max-width: 620px) { .modal-actions .btn { width: 100%; } }
-.modal-ref { border: 1px solid var(--line); background: var(--cream); border-radius: var(--r); font-family: var(--ui); font-size: 16px; letter-spacing: 0.08em; }
 .modal-card.enquiry-card { padding-top: 26px; padding-bottom: 18px; }
 .enquiry-card .eyebrow { margin-bottom: 8px; }
 .enquiry-card h3 { font-size: clamp(32px, 3.2vw, 40px); margin-bottom: 4px; }
@@ -515,7 +509,7 @@ img { max-width: 100%; }
   }
   .view-toggle button.on { background: var(--navy); color: #fff; }
   .court-tabs { border-top: 0; }
-  .court-tab svg { width: 10px; height: 10px; margin-right: 3px; vertical-align: -1px; color: var(--yellow); }
+  .court-tab svg { display: inline-block; width: 10px; height: 10px; margin-right: 3px; vertical-align: -1px; color: var(--yellow); }
 }
 
 /* Sticky selection bar */
@@ -584,7 +578,6 @@ img { max-width: 100%; }
 }
 .hour small { display: block; font-weight: 400; font-size: 13px; }
 .hour.free:hover { border-color: var(--navy); }
-.hour.booked { background: var(--cream); color: var(--muted); cursor: not-allowed; }
 .hour.mine { background: var(--green); border-color: var(--green); color: #fff; cursor: default; }
 .hour.sel { background: var(--navy); border-color: var(--navy); color: #fff; }
 .hour:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }

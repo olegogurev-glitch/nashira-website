@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nashira — Saatler ve fiyat</title>
+  <!-- For the club's owner: opening hours and court price. The public pages read them (assets/js/app.js).
+       Only a login that is an active admin in public.staff can save; the database checks this, not this page. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=3">
+  <link rel="stylesheet" href="../assets/css/sport.css?v=50">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
+  <style>
+    body { min-height: 100vh; background: var(--cream); }
+    .top { display: flex; justify-content: space-between; align-items: center; max-width: 480px; margin: 0 auto; padding: 24px 20px 20px; color: var(--navy); }
+    .top .lang { border: 0; padding: 0; }
+    .top .lang button { padding: 8px; }
+    .card { max-width: 440px; margin: 0 auto 40px; padding: 28px 26px 30px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); }
+    .card h1 { font-size: 36px; color: var(--navy); margin: 0 0 20px; }
+    .card .form { gap: 18px; margin: 0; }
+    .lira { position: relative; }
+    .lira span { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+    .lira input { padding-left: 32px; }
+    .preview { margin: 0; padding: 14px 16px; background: var(--cream); color: var(--navy); line-height: 1.5; }
+    .preview small { display: block; font-size: 14px; color: var(--muted); }
+    .msg { margin: 0; line-height: 1.45; color: var(--orange); }
+    .msg.ok { color: var(--green); }
+    .msg:empty { display: none; }
+    .out { background: none; border: 0; padding: 10px; margin: 8px auto 0; display: block; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    @media (max-width: 480px) { .card { margin: 0 12px 32px; padding: 24px 18px 26px; } }
+  </style>
+</head>
+<body>
+<div class="top">
+  <a href="../index.html" class="brand"><span class="brand-text"><span class="brand-name">NASHIRA</span><span class="brand-sub">Spor Kulübü</span></span></a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="tr" lang="tr">TR</button>
+    <button type="button" data-l="en" lang="en">EN</button>
+    <button type="button" data-l="ru" lang="ru">RU</button>
+  </div>
+</div>
+
+<main class="card">
+  <section id="signIn">
+    <h1 data-t="signIn"></h1>
+    <form class="form" id="signForm">
+      <div class="field"><label for="email" data-t="email"></label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="pass" data-t="pass"></label><input id="pass" type="password" autocomplete="current-password" required></div>
+      <p class="msg" id="signMsg" role="alert"></p>
+      <button class="btn btn-navy btn-block" type="submit" data-t="signBtn"></button>
+    </form>
+  </section>
+
+  <section id="settings" hidden>
+    <h1 data-t="title"></h1>
+    <form class="form" id="setForm">
+      <div class="form-row">
+        <div class="field"><label for="open" data-t="opens"></label><select id="open"></select></div>
+        <div class="field"><label for="close" data-t="closes"></label><select id="close"></select></div>
+      </div>
+      <div class="field"><label for="price" data-t="price"></label>
+        <div class="lira"><span aria-hidden="true">₺</span><input id="price" type="number" inputmode="numeric" min="1" max="100000" step="1" required></div>
+      </div>
+      <p class="preview"><small data-t="preview"></small><span id="preview"></span></p>
+      <p class="msg" id="setMsg" role="status"></p>
+      <button class="btn btn-gold btn-block" type="submit" data-t="save"></button>
+    </form>
+    <button type="button" class="out" id="signOut" data-t="signOut"></button>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  // the same project and public key as in assets/js/app.js
+  var API = "https://gzjxurmktrmkuzigqyzw.supabase.co";
+  var KEY = "sb_publishable_BuzObh35eGZHFIcRI90yjg_gItnijrf";
+  var COLUMNS = "open_hour,close_hour,court_price";
+
+  var TEXT = {
+    tr: {
+      locale: "tr-TR", signIn: "Giriş", email: "E-posta", pass: "Şifre", signBtn: "Giriş yap", signOut: "Çıkış yap",
+      title: "Saatler ve fiyat", opens: "Açılış", closes: "Kapanış", price: "Kort fiyatı, saatlik", save: "Kaydet",
+      preview: "Web sitesinde görünecek:", every: "Her gün", hour: "saat",
+      saved: "Kaydedildi. Web sitesi artık bu saatleri ve fiyatı gösteriyor.",
+      order: "Kapanış saati açılıştan sonra olmalı.",
+      wrong: "E-posta veya şifre yanlış.", again: "Oturum süresi doldu. Lütfen yeniden giriş yapın.",
+      denied: "Bu hesap saatleri ve fiyatı değiştiremez.", failed: "Bağlantı kurulamadı. Lütfen tekrar deneyin."
+    },
+    en: {
+      locale: "en-GB", signIn: "Sign in", email: "Email", pass: "Password", signBtn: "Sign in", signOut: "Sign out",
+      title: "Hours and price", opens: "Opens", closes: "Closes", price: "Court price per hour", save: "Save",
+      preview: "The website will show:", every: "Every day", hour: "hour",
+      saved: "Saved. The website now shows these hours and this price.",
+      order: "The closing time must be after the opening time.",
+      wrong: "The email or password is wrong.", again: "You have been signed out. Please sign in again.",
+      denied: "This login can't change the hours and price.", failed: "Couldn't connect. Please try again."
+    },
+    ru: {
+      locale: "ru-RU", signIn: "Вход", email: "Эл. почта", pass: "Пароль", signBtn: "Войти", signOut: "Выйти",
+      title: "Часы и цена", opens: "Открытие", closes: "Закрытие", price: "Цена корта за час", save: "Сохранить",
+      preview: "На сайте будет:", every: "Ежедневно", hour: "час",
+      saved: "Сохранено. Сайт уже показывает эти часы и цену.",
+      order: "Время закрытия должно быть позже открытия.",
+      wrong: "Неверная почта или пароль.", again: "Сеанс завершён. Пожалуйста, войдите снова.",
+      denied: "Этот аккаунт не может менять часы и цену.", failed: "Не удалось связаться с сервером. Попробуйте ещё раз."
+    }
+  };
+
+  function $(id) { return document.getElementById(id); }
+  var lang = "tr", messages = {}, session = null;   // the login is kept only while the page is open
+  try { if (TEXT[localStorage.getItem("nashira-lang")]) lang = localStorage.getItem("nashira-lang"); } catch (e) { /* storage blocked */ }
+  function t(k) { return TEXT[lang][k]; }
+
+  function hh(h) { return (h % 24 < 10 ? "0" : "") + h % 24 + ":00"; }
+  function fill(select, from, to) {
+    for (var h = from; h <= to; h++) select.add(new Option(hh(h), h));
+  }
+  fill($("open"), 0, 23);
+  fill($("close"), 1, 24);
+
+  function say(id, key, ok) {
+    messages[id] = key;
+    $(id).textContent = key ? t(key) : "";
+    $(id).classList.toggle("ok", !!ok);
+  }
+  function preview() {
+    $("preview").textContent = t("every") + " " + hh(+$("open").value) + " – " + hh(+$("close").value) + " · ₺" +
+      (+$("price").value).toLocaleString(t("locale")) + " / " + t("hour");
+  }
+  function draw() {
+    document.documentElement.lang = lang;
+    document.title = "Nashira — " + t("title");
+    document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
+    document.querySelectorAll("[data-l]").forEach(function (b) {
+      var on = b.getAttribute("data-l") === lang;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    Object.keys(messages).forEach(function (id) { $(id).textContent = messages[id] ? t(messages[id]) : ""; });
+    preview();
+  }
+  document.querySelector(".lang").addEventListener("click", function (e) {
+    var l = e.target.getAttribute("data-l");
+    if (!l) return;
+    lang = l;
+    try { localStorage.setItem("nashira-lang", l); } catch (err) { /* storage blocked */ }
+    draw();
+  });
+
+  /* ---------- Supabase ---------- */
+  function call(method, path, body) {
+    var headers = { apikey: KEY, "Content-Type": "application/json", Prefer: "return=representation" };
+    if (session) headers.Authorization = "Bearer " + session.access_token;
+    return fetch(API + path, { method: method, headers: headers, body: body && JSON.stringify(body) }).then(function (r) {
+      if (!r.ok) throw { status: r.status };
+      return r.status === 204 ? null : r.json();
+    });
+  }
+  function login(grant, body) {
+    session = null;
+    return call("POST", "/auth/v1/token?grant_type=" + grant, body).then(function (s) { session = s; });
+  }
+  /* a login lasts an hour; after that it is renewed once, quietly */
+  function signedCall(method, path, body) {
+    return call(method, path, body).catch(function (e) {
+      if (e.status !== 401) throw e;
+      return login("refresh_token", { refresh_token: session.refresh_token }).then(function () {
+        return call(method, path, body);
+      }, function (e2) { throw e2.status ? { status: 401 } : e2; });
+    });
+  }
+
+  function show(signedIn) {
+    $("signIn").hidden = signedIn;
+    $("settings").hidden = !signedIn;
+  }
+  function busy(form, on) { form.querySelector("[type=submit]").disabled = on; }
+
+  $("signForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var form = this;
+    say("signMsg", ""); say("setMsg", ""); busy(form, true);
+    login("password", { email: $("email").value.trim(), password: $("pass").value }).then(function () {
+      return call("GET", "/rest/v1/club_settings?select=" + COLUMNS);
+    }).then(function (rows) {
+      $("open").value = rows[0].open_hour;
+      $("close").value = rows[0].close_hour;
+      $("price").value = rows[0].court_price;
+      $("pass").value = "";
+      preview(); show(true);
+    }).catch(function (err) {
+      say("signMsg", !session && err.status >= 400 && err.status < 500 && err.status !== 429 ? "wrong" : "failed");
+    }).then(function () { busy(form, false); });
+  });
+
+  $("setForm").addEventListener("input", function () { say("setMsg", ""); preview(); });
+  $("setForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var form = this, open = +$("open").value, close = +$("close").value;
+    if (close <= open) return say("setMsg", "order");
+    say("setMsg", ""); busy(form, true);
+    signedCall("PATCH", "/rest/v1/club_settings?id=is.true&select=" + COLUMNS, {
+      open_hour: open, close_hour: close, court_price: +$("price").value
+    }).then(function (rows) {
+      // no row comes back when the database doesn't let this login change it
+      if (rows.length) say("setMsg", "saved", true); else say("setMsg", "denied");
+    }).catch(function (err) {
+      if (err.status === 401) { session = null; show(false); say("signMsg", "again"); }
+      else say("setMsg", err.status === 403 ? "denied" : "failed");
+    }).then(function () { busy(form, false); });
+  });
+
+  $("signOut").addEventListener("click", function () {
+    call("POST", "/auth/v1/logout?scope=local").catch(function () { /* the login is forgotten here anyway */ });
+    session = null;
+    show(false);
+  });
+
+  draw();
+})();
+</script>
+</body>
+</html>

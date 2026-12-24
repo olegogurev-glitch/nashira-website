@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://olegogurev-glitch.github.io/nashira-website/sitemap.xml
+Sitemap: https://nashiratennis.com.tr/sitemap.xml

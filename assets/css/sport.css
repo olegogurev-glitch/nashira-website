@@ -204,20 +204,21 @@ h1 em, h2 em, h3 em, .serif-i, .about-quote em, .hero h1 em, .page-hero h1 em, .
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 60px);
 }
 .feature-list li, .feature-list li:first-child { display: block; padding: 16px 0 18px; border: 0; }
-.feature-list li:nth-child(n + 4) { border-top: 1px solid var(--line); }
+/* Five items: the courts take two columns, so every row is full */
+.feature-list li:first-child { grid-column: span 2; }
+.feature-list li:nth-child(n + 3) { border-top: 1px solid var(--line); }
 .feature-list h3 { font-size: 25px; margin: 0 0 4px; color: var(--navy); }
 .feature-list p { margin: 0; font-size: 16px; line-height: 1.45; color: var(--muted); }
 @media (max-width: 960px) {
   .feature-list { grid-template-columns: 1fr 1fr; }
-  .feature-list li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .feature-list li:nth-child(n + 2) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 620px) {
   .fac-photo { height: 400px; }
   .fac-photo img { object-position: 46% 50%; }
   .fac-photo::after { background: linear-gradient(0deg, rgba(8, 18, 33, 0.9) 0%, rgba(8, 18, 33, 0.6) 34%, rgba(8, 18, 33, 0) 66%); }
   .feature-list { grid-template-columns: 1fr; padding: 8px 0 12px; }
-  .feature-list li, .feature-list li:first-child { padding: 13px 0; }
-  .feature-list li:nth-child(n + 2) { border-top: 1px solid var(--line); }
+  .feature-list li, .feature-list li:first-child { grid-column: auto; padding: 13px 0; }
 }
 
 /* ---------- Booking band: navy ---------- */

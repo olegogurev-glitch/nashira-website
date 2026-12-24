@@ -635,7 +635,6 @@ html[lang="ru"] .legal article[lang="ru"] { display: block; }
 .legal a { color: var(--navy); border-bottom: 1px solid currentColor; }
 .legal-lead { font-size: 18px !important; color: var(--muted) !important; }
 .legal-date { margin-top: 36px; font-size: 14px !important; color: var(--muted) !important; }
-.draft-note { background: var(--blush); padding: 14px 18px; border-radius: var(--r); font-size: 15px !important; }
 .fine.privacy-line a { color: var(--navy); border-bottom: 1px solid currentColor; }
 .legal-hero h1 { overflow-wrap: break-word; hyphens: auto; }
 @media (max-width: 620px) { .legal-hero h1 { font-size: 38px; } }

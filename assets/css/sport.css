@@ -623,6 +623,9 @@ img { max-width: 100%; }
 /* ---------- Hero appears straight away (CSS only, no waiting for scripts) ---------- */
 @keyframes hero-in { from { opacity: 0; transform: translateY(18px); } }
 .hero-text > * { animation: hero-in 0.9s var(--ease) both; }
+/* the headline slides without fading: it can be read at once, and Google counts it as shown at once */
+@keyframes hero-rise { from { transform: translateY(18px); } }
+.hero-text > h1 { animation-name: hero-rise; }
 .hero-text > :nth-child(2) { animation-delay: 0.12s; }
 
 /* ---------- Light movement: parts rise into place, photos settle, the booking photo drifts and the palm photo slowly zooms out as the page scrolls ---------- */
@@ -645,7 +648,7 @@ img { max-width: 100%; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-text > * { animation: none; }
+  .hero-text > *, .hero-text > h1 { animation: none; }
   .js .reveal, .js .team-row.reveal { opacity: 1; transform: none; transition: none; }
   .js .reveal .prog-photo img, .js .reveal.about-photo img, .coach-photo img { transform: none !important; transition: none; }
 }

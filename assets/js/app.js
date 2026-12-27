@@ -302,43 +302,48 @@
     if (calm || net.saveData || /2g|3g/.test(net.effectiveType || "")) {
       heroVideo.removeAttribute("autoplay");
     } else {
-      // Upright screens (phones, iPad portrait) get a full-resolution upright crop;
-      // HEVC where the browser plays it (smaller at the same sharpness), H.264 otherwise
-      var tall = window.innerWidth / window.innerHeight < 0.8;
-      var hevc = heroVideo.canPlayType('video/mp4; codecs="hvc1"') !== "";
-      heroVideo.poster = "assets/video/hero-poster-" + (tall ? "tall" : "wide") + ".jpg";
-      heroVideo.src = heroVideo.getAttribute(tall ? "data-tall" : "data-wide") + (hevc ? "-hevc" : "") + ".mp4";
-      heroVideo.preload = "auto";
-      var userPaused = false;
-      var labelToggle = function () {
-        if (!videoToggle) return;
-        videoToggle.classList.toggle("paused", heroVideo.paused);
-        videoToggle.setAttribute("aria-label", t(heroVideo.paused ? "videoPlay" : "videoPause"));
-      };
-      var tryPlay = function () {
-        var p = heroVideo.play();
-        if (p && p.catch) p.catch(function () { labelToggle(); });
-      };
-      heroVideo.addEventListener("playing", function () { heroVideo.classList.add("on"); labelToggle(); });
-      heroVideo.addEventListener("pause", labelToggle);
-      tryPlay();
-      if (videoToggle) {
-        videoToggle.hidden = false;
-        videoToggle.addEventListener("click", function () {
-          if (heroVideo.paused) { userPaused = false; tryPlay(); }
-          else { userPaused = true; heroVideo.pause(); }
-        });
-        rerenders.push(labelToggle);
-      }
-      // Pause while scrolled out of view to save battery
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) {
-            if (e.isIntersecting) { if (!userPaused) tryPlay(); }
-            else if (!heroVideo.paused) heroVideo.pause();
+      // The video is several MB: it starts after the page's own text, fonts and pictures are in, so it does not slow them
+      var startVideo = function () {
+        // Upright screens (phones, iPad portrait) get a full-resolution upright crop;
+        // HEVC where the browser plays it (smaller at the same sharpness), H.264 otherwise
+        var tall = window.innerWidth / window.innerHeight < 0.8;
+        var hevc = heroVideo.canPlayType('video/mp4; codecs="hvc1"') !== "";
+        heroVideo.poster = "assets/video/hero-poster-" + (tall ? "tall" : "wide") + ".jpg";
+        heroVideo.src = heroVideo.getAttribute(tall ? "data-tall" : "data-wide") + (hevc ? "-hevc" : "") + ".mp4";
+        heroVideo.preload = "auto";
+        var userPaused = false;
+        var labelToggle = function () {
+          if (!videoToggle) return;
+          videoToggle.classList.toggle("paused", heroVideo.paused);
+          videoToggle.setAttribute("aria-label", t(heroVideo.paused ? "videoPlay" : "videoPause"));
+        };
+        var tryPlay = function () {
+          var p = heroVideo.play();
+          if (p && p.catch) p.catch(function () { labelToggle(); });
+        };
+        heroVideo.addEventListener("playing", function () { heroVideo.classList.add("on"); labelToggle(); });
+        heroVideo.addEventListener("pause", labelToggle);
+        tryPlay();
+        if (videoToggle) {
+          videoToggle.hidden = false;
+          videoToggle.addEventListener("click", function () {
+            if (heroVideo.paused) { userPaused = false; tryPlay(); }
+            else { userPaused = true; heroVideo.pause(); }
           });
-        }).observe(heroVideo);
-      }
+          rerenders.push(labelToggle);
+        }
+        // Pause while scrolled out of view to save battery
+        if ("IntersectionObserver" in window) {
+          new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) { if (!userPaused) tryPlay(); }
+              else if (!heroVideo.paused) heroVideo.pause();
+            });
+          }).observe(heroVideo);
+        }
+      };
+      if (document.readyState === "complete") startVideo();
+      else window.addEventListener("load", startVideo);
     }
   }
 

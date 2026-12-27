@@ -37,8 +37,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <link rel="stylesheet" href="assets/css/sport.css?v=52">
+  <link rel="stylesheet" href="assets/css/style.css?v=5">
+  <link rel="stylesheet" href="assets/css/sport.css?v=53">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
@@ -59,6 +59,7 @@
       <circle cx="37.5" cy="62.5" r="2.6"/><circle cx="62.5" cy="62.5" r="2.6"/>
     </g>
   </symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></symbol>
 </svg>
 
 <header class="site-header solid" id="header">
@@ -82,7 +83,7 @@
         <button type="button" data-setlang="ru" lang="ru" aria-label="Русский">RU</button>
       </div>
       <a href="booking.html?type=trial" class="btn btn-gold nav-trial" data-i18n="hero.trial">Ücretsiz deneme dersi</a>
-      <a href="booking.html" class="btn btn-gold" data-i18n="nav.book">Kort ayırt</a>
+      <a href="booking.html" class="btn btn-gold" data-i18n="cta.book">Rezervasyon yap</a>
     </nav>
     <button class="burger" id="burger" data-i18n-aria-label="a.menu" aria-label="Menüyü aç" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
@@ -93,12 +94,10 @@
 <main id="main" tabindex="-1">
   <section class="page-hero has-photo">
     <div class="page-hero-photo" aria-hidden="true"></div>
-    <div class="hero-pattern" aria-hidden="true"></div>
     <div class="wrap">
       <!-- title and text follow the chosen tab: see "page" in i18n.js -->
-      <div class="crumbs"><a href="index.html" data-i18n="footer.home">Ana Sayfa</a> &nbsp;/&nbsp; <span id="bkCrumb">Kort rezervasyonu</span></div>
-      <h1 id="bkTitle">Kort rezervasyonu</h1>
-      <p class="lead" id="bkLead">Günün her saati ₺600. Bir saat seçin, WhatsApp'tan onaylayalım.</p>
+      <h1 id="bkTitle" tabindex="-1">Kort rezervasyonu</h1>
+      <p class="lead" id="bkLead">Saati ₺600. WhatsApp'tan onaylıyoruz.</p>
     </div>
   </section>
 
@@ -107,102 +106,93 @@
       <div class="booking-layout">
 
         <!-- Calendar -->
-        <div>
-          <div class="panel">
-            <div class="type-tabs" id="typeTabs" role="group" data-i18n-aria-label="a.type" aria-label="Rezervasyon türü">
-              <button type="button" data-type="court" data-i18n="bt.court">Kort kiralama</button>
-              <button type="button" data-type="lesson" data-i18n="bt.lesson">Özel ders</button>
-              <button type="button" data-type="trial" data-i18n="bt.trial">Ücretsiz deneme</button>
-            </div>
-            <div class="panel-head">
-              <div><span class="step for-hours" data-i18n="bk.step1">Adım 1 · Gün seçin</span><span class="step for-trial" data-i18n="bk.step1t">Adım 1 · Gün seçin</span><h3 id="dayTitle"></h3></div>
-            </div>
-            <div class="date-strip-wrap">
-              <button class="date-nav" id="datePrev" aria-label="‹"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
-              <div class="date-strip" id="dateStrip"></div>
-              <button class="date-nav" id="dateNext" aria-label="›"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
-            </div>
-            <div class="panel-head" style="border-bottom:1px solid var(--line)">
-              <div><span class="step for-hours" data-i18n="bk.step2">Adım 2 · Saat seçin</span><span class="step for-trial" data-i18n="bk.step2t">Adım 2 · Bir veya birkaç saat aralığı seçin</span></div>
-              <div class="legend for-hours">
-                <span><i class="l-free"></i><span data-i18n="lg.free">Açık</span></span>
-                <span><i class="l-sel"></i><span data-i18n="lg.sel">Seçili</span></span>
-                <span><i class="l-mine"></i><span data-i18n="lg.mine">Talep edildi</span></span>
-              </div>
-            </div>
-            <!-- courts and lessons: the visitor picks hours, the club chooses the court -->
-            <div class="hour-grid for-hours" id="hourGrid"></div>
-            <!-- free trial: only parts of the day, the club offers the exact time -->
-            <div class="part-grid for-trial" id="partGrid"></div>
-            <div class="grid-foot">
-              <span><span class="for-court"><b data-price>₺600</b> <span data-i18n="bk.priceNote">kort başına, saatlik ·</span></span> <span data-i18n="bk.litNote">☾ 17:00'den itibaren ışıklı</span></span>
-            </div>
+        <div class="panel calendar">
+          <div class="type-tabs" id="typeTabs" role="group" data-i18n-aria-label="a.type" aria-label="Rezervasyon türü">
+            <button type="button" data-type="court" data-i18n="bt.court">Kort</button>
+            <button type="button" data-type="lesson" data-i18n="bt.lesson">Özel ders</button>
+            <button type="button" data-type="trial" data-i18n="bt.trial">Ücretsiz deneme</button>
           </div>
+          <h2 class="cal-title for-trial" data-i18n="bk.days">Hangi günler size uygun?</h2>
+          <div class="date-strip" id="dateStrip" role="group" data-i18n-aria-label="a.days" aria-label="Gün"></div>
+          <!-- the chosen day, or for a trial the question about the time of day -->
+          <h2 class="cal-title" id="dayTitle"></h2>
+          <!-- courts and lessons: the visitor picks hours, the club chooses the court -->
+          <div class="for-hours" id="hourGrid"></div>
+          <!-- free trial: only parts of the day, the club offers the exact time -->
+          <div class="part-grid for-trial" id="partGrid"></div>
         </div>
 
-        <!-- Summary -->
-        <aside class="panel summary" aria-labelledby="sumTitle">
-          <div class="panel-head">
-            <span class="step" data-i18n="bk.step3">Adım 3 · Talep gönderin</span>
-            <h3 id="sumTitle" data-i18n="bk.your">Rezervasyonunuz</h3>
+        <!-- The form: beside the calendar on a computer, a panel that slides up from the bottom on phones and tablets -->
+        <div class="sheet-shade" id="sheetShade"></div>
+        <aside class="panel summary" id="summary" aria-labelledby="sumTitle">
+          <div class="sum-head">
+            <h2 id="sumTitle" data-i18n="bk.your">Rezervasyonunuz</h2>
+            <button type="button" class="modal-x" id="sheetClose" data-i18n-aria-label="a.close" aria-label="Kapat">&times;</button>
           </div>
-          <div class="summary-body">
-            <div class="sel-none">
-              <p class="sel-empty for-hours" data-i18n="bk.empty">Takvimden bir saat seçin, burada görünecek.</p>
-              <p class="sel-empty for-trial" data-i18n="bk.emptyt">Size uygun günleri ve saat aralığını seçin, burada görünecek.</p>
-              <p class="fine"><span class="for-hours" data-i18n="bk.fine">Rezervasyonunuz, WhatsApp'tan onayladığımızda kesinleşir.</span><span class="for-trial" data-i18n="bk.finet">Dersin kesin saatini size WhatsApp'tan önereceğiz.</span> <span class="for-paid" data-i18n="bk.pay">Ödeme kulüp resepsiyonunda yapılır.</span></p>
-              <img class="sel-photo" src="assets/img/photos/hero-player-700.jpg" data-i18n-alt="alt.forehand" alt="Toprak kortta forehand vuran bir Nashira antrenörü" loading="lazy" decoding="async">
-            </div>
-            <!-- shown once a time is picked -->
-            <div class="sel-picked">
+          <div class="sel-none">
+            <p class="for-hours" data-i18n="bk.empty">Takvimden bir saat seçin, burada görünecek.</p>
+            <p class="for-trial" data-i18n="bk.emptyt">Size uygun günleri ve saat aralığını seçin, burada görünecek.</p>
+            <img class="sel-photo" src="assets/img/photos/hero-player-700.jpg" data-i18n-alt="alt.forehand" alt="Toprak kortta forehand vuran bir Nashira antrenörü" loading="lazy" decoding="async">
+          </div>
+          <!-- shown once a time is picked; the button opens WhatsApp with the request already written -->
+          <form class="form sel-picked" id="bookForm" novalidate>
             <ul class="sel-list" id="selList"></ul>
+            <div class="total" id="totalRow" hidden><span data-i18n="bk.total">Toplam</span><strong id="total"></strong></div>
 
-            <div class="extras for-paid" id="extras">
-              <label class="check"><input type="checkbox" id="xRackets"><span><span data-i18n="x.rackets">Raket kiralama</span></span><em data-i18n="x.ask">Fiyat için sorun</em></label>
-              <label class="check"><input type="checkbox" id="xBalls"><span><span data-i18n="x.balls">Top kiralama</span></span><em data-i18n="x.ask">Fiyat için sorun</em></label>
+            <div class="field"><label for="fName" data-i18n="f.name">Ad soyad</label><input id="fName" autocomplete="name" required></div>
+
+            <div class="form-row for-court">
+              <fieldset class="field">
+                <legend data-i18n="f.players">Oyuncu sayısı</legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="fPlayers" value="2" checked><span>2</span></label>
+                  <label class="chip"><input type="radio" name="fPlayers" value="4"><span>4</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="field" id="extras">
+                <legend data-i18n="x.title">Kiralık (ücretli)</legend>
+                <div class="chips">
+                  <label class="chip"><input type="checkbox"><span data-i18n="x.rackets">Raket</span></label>
+                  <label class="chip"><input type="checkbox"><span data-i18n="x.balls">Top</span></label>
+                </div>
+              </fieldset>
             </div>
 
-            <div class="total for-court"><span data-i18n="bt.court">Kort kiralama</span><strong id="total">₺0</strong></div>
-
-            <form class="form" id="bookForm" novalidate>
-              <div class="field"><label for="fName" data-i18n="f.name">Ad soyad</label><input id="fName" autocomplete="name" required></div>
-              <div class="form-row">
-                <div class="field"><label for="fPhone" data-i18n="f.phone">Telefon / WhatsApp</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+90" required></div>
-                <div class="field for-court"><label for="fPlayers" data-i18n="f.players">Oyuncu</label>
-                  <select id="fPlayers"><option data-i18n="f.singles">Tekler · 2</option><option data-i18n="f.doubles">Çiftler · 4</option></select>
-                </div>
-                <div class="field for-coached"><label for="fFor" data-i18n="enq.for">Kimin için?</label>
-                  <select id="fFor"><option value="adult" data-i18n="enq.adult">Kendim</option><option value="child" data-i18n="enq.child">Çocuğum</option></select>
-                </div>
+            <fieldset class="field for-coached">
+              <legend data-i18n="enq.for">Kimin için?</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="fFor" value="adult" checked><span data-i18n="enq.adult">Kendim</span></label>
+                <label class="chip"><input type="radio" name="fFor" value="child"><span data-i18n="enq.child">Çocuğum</span></label>
               </div>
-              <div class="form-row for-coached">
-                <div class="field for-lesson"><label for="fCoach" data-i18n="f.coach">Antrenör</label>
-                  <select id="fCoach">
-                    <option value="any" data-i18n="f.anyCoach">Fark etmez</option>
-                    <option>Orhan Özdemir</option>
-                    <option>Batuhan Çetinkaya</option>
-                    <option>Kubilay Orhan</option>
-                    <option>Musa Yüce</option>
-                    <option>Bedirhan Bilen</option>
-                    <option>İ. Tuna Yıldız</option>
-                  </select>
-                </div>
-                <div class="field"><label for="fLevel" data-i18n="enq.level">Seviye</label>
-                  <select id="fLevel">
-                    <option data-i18n="lvl.new">Yeni başlıyorum</option>
-                    <option data-i18n="lvl.some">Biraz deneyimli</option>
-                    <option data-i18n="lvl.adv">İleri seviye</option>
-                    <option data-i18n="lvl.comp">Turnuva oyuncusu</option>
-                  </select>
-                </div>
+            </fieldset>
+            <div class="form-row for-coached">
+              <div class="field for-lesson"><label for="fCoach" data-i18n="f.coach">Antrenör</label>
+                <select id="fCoach">
+                  <option value="any" data-i18n="f.anyCoach">Fark etmez</option>
+                  <option>Orhan Özdemir</option>
+                  <option>Batuhan Çetinkaya</option>
+                  <option>Kubilay Orhan</option>
+                  <option>Musa Yüce</option>
+                  <option>Bedirhan Bilen</option>
+                  <option>İ. Tuna Yıldız</option>
+                </select>
               </div>
-              <div class="field for-paid"><label for="fEmail" data-i18n="f.email">E-posta (isteğe bağlı)</label><input id="fEmail" type="email" autocomplete="email"></div>
-              <button class="btn btn-gold btn-block" id="confirmBtn" type="submit" disabled>Talep gönder</button>
-              <p class="fine"><span class="for-hours" data-i18n="bk.fine">Rezervasyonunuz, WhatsApp'tan onayladığımızda kesinleşir.</span><span class="for-trial" data-i18n="bk.finet">Dersin kesin saatini size WhatsApp'tan önereceğiz.</span> <span class="for-paid" data-i18n="bk.pay">Ödeme kulüp resepsiyonunda yapılır.</span></p>
-              <p class="fine privacy-line"><span data-i18n="f.privacyNote">Verilerinizin nasıl kullanıldığı:</span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="f.privacyLink">Aydınlatma metni</a></p>
-            </form>
+              <div class="field"><label for="fLevel" data-i18n="enq.level">Seviye</label>
+                <select id="fLevel">
+                  <option data-i18n="lvl.new">Yeni başlıyorum</option>
+                  <option data-i18n="lvl.some">Biraz deneyimli</option>
+                  <option data-i18n="lvl.adv">İleri seviye</option>
+                  <option data-i18n="lvl.comp">Turnuva oyuncusu</option>
+                </select>
+              </div>
             </div>
-          </div>
+
+            <!-- the site can't show which hours are taken, so this saves a round of messages -->
+            <label class="check flex-check for-hours"><input type="checkbox" id="fFlex"><span data-i18n="f.flex">Doluysa bir saat öncesi veya sonrası da uygun</span></label>
+
+            <button class="btn btn-gold btn-block" id="confirmBtn" type="submit"><svg class="wa" aria-hidden="true"><use href="#wa"/></svg><span data-i18n="enq.send">WhatsApp ile gönder</span></button>
+            <p class="fine"><span class="for-hours" data-i18n="bk.fine">Rezervasyonunuz, WhatsApp'tan onayladığımızda kesinleşir. Ödeme kulüpte yapılır.</span><span class="for-trial" data-i18n="bk.finet">Dersin kesin saatini size WhatsApp'tan önereceğiz.</span> <a href="privacy.html" target="_blank" rel="noopener" data-i18n="f.privacyLink">Aydınlatma metni</a></p>
+          </form>
         </aside>
 
           <div class="info-cards">
@@ -226,24 +216,24 @@
   </div>
 </footer>
 
-<!-- Confirmation modal -->
+<!-- Shown behind WhatsApp once the request has been handed over to it -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="modal-card">
     <svg class="mark"><use href="#emblem"/></svg>
     <h3 id="mTitle"></h3>
-    <p id="mText">Şimdi talebinizi bize WhatsApp'tan gönderin. Saati kontrol edip oradan onaylıyoruz.</p>
-    <ul id="mList"></ul>
-    <p class="fine" data-i18n="m.cancel">Değiştirmek ya da iptal etmek için bize WhatsApp'tan yazın — 24 saat öncesine kadar ücretsiz.</p>
+    <p id="mText"></p>
+    <p class="fine for-paid" id="mCancel" data-i18n="m.cancel">Değiştirmek ya da iptal etmek için bize WhatsApp'tan yazın — 24 saat öncesine kadar ücretsiz.</p>
     <div class="modal-actions">
-      <a class="btn btn-gold" id="mRetry" href="https://wa.me/905072412021" target="_blank" rel="noopener">WhatsApp'tan gönder</a>
-      <button class="btn btn-line" id="mClose">Kapat</button>
+      <button type="button" class="btn btn-navy" id="mClose" data-i18n="m.done">Tamam</button>
+      <a class="btn btn-line" id="mRetry" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-i18n="enq.retry">WhatsApp'ı tekrar aç</a>
     </div>
   </div>
 </div>
 
+<!-- phones and tablets: what is picked so far, and the way to the form -->
 <div class="book-bar" id="bookBar">
   <div class="bb-info" aria-live="polite"><b id="bbCount"></b><span id="bbTotal"></span></div>
-  <button type="button" class="btn btn-gold" id="bbGo"><span data-i18n="bk.continue">Devam</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  <button type="button" class="btn btn-gold" id="bbGo" aria-haspopup="dialog"><span data-i18n="bk.continue">Devam</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
 </div>
 
 <a href="https://wa.me/905072412021" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
@@ -252,7 +242,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=28"></script>
-<script src="assets/js/app.js?v=19"></script>
+<script src="assets/js/i18n.js?v=29"></script>
+<script src="assets/js/app.js?v=20"></script>
 </body>
 </html>

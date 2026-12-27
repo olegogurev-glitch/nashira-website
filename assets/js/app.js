@@ -66,6 +66,12 @@
     return box.textContent.trim();
   }
   function turkishChoice(id) { var sel = $("#" + id); return turkish(sel.options[sel.selectedIndex]); }
+  /* the Turkish name of a field ("Kimin için", without the question mark or a note in brackets), and of the chosen chips */
+  function turkishLabel(el) { return turkish(el).replace(/\s*\(.*\)$/, "").replace(/\?$/, ""); }
+  function labelOf(id) { return turkishLabel($('label[for="' + id + '"]')); }
+  function legendOf(name) { return turkishLabel($("legend", $('input[name="' + name + '"]').closest("fieldset"))); }
+  function chipText(input) { return turkish(input.nextElementSibling); }
+  function picked(name) { return $('input[name="' + name + '"]:checked'); }
 
   function applyLang() {
     document.documentElement.lang = lang;
@@ -139,8 +145,8 @@
   }
   /* the site doesn't know which hours are taken: every open hour can be requested, the club picks the court and answers on WhatsApp */
   function status(dk, hour) {
-    if (isMine(dk, hour)) return "mine";
-    return isPast(dk, hour) || hour < CONFIG.openHour || hour >= CONFIG.closeHour ? "past" : "free";
+    if (isPast(dk, hour) || hour < CONFIG.openHour || hour >= CONFIG.closeHour) return "past";
+    return isMine(dk, hour) ? "mine" : "free";
   }
 
   /* ---------- Opening hours and court price, set by the owner on the admin/ page ---------- */
@@ -333,25 +339,52 @@
     toggleCta();
   }
 
-  /* ---------- "Pick a time" teaser: the next open hours ---------- */
+  /* ---------- Day buttons, on the booking page and in the home page picker ---------- */
+  /* state(day, i) says { on, off } for each day */
+  function dayChips(days, state) {
+    return days.map(function (d, i) {
+      var st = state(d, i);
+      return '<button type="button" class="date-chip' + (st.on ? " on" : "") + '" data-i="' + i + '" aria-pressed="' + !!st.on + '"' + (st.off ? " disabled" : "") +
+        ' aria-label="' + fmtDay(d, { weekday: "long", day: "numeric", month: "long" }) + '"><small>' +
+        (i === 0 ? t("today") : i === 1 ? t("tomorrowShort") : fmtDay(d, { weekday: "short" })) + "</small><strong>" + d.getDate() + "</strong></button>";
+    }).join("");
+  }
+
+  /* redraws a group of buttons and keeps the keyboard on the one that was just pressed */
+  function draw(box, html) {
+    var i = $$("button", box).indexOf(document.activeElement);
+    box.innerHTML = html;
+    var b = i > -1 && $$("button", box)[i];
+    if (b) b.focus({ preventScroll: true });
+  }
+
+  /* ---------- "Pick a time" on the home page: the open hours of the next seven days ---------- */
   var todayRows = $("#todayRows");
   if (todayRows) {
-    rerenders.push(function drawToday() {
-      var now = clubNow();
-      var isTmrw = now.getHours() >= CONFIG.closeHour - 1;
-      var day = isTmrw ? addDays(now, 1) : now;
-      var dk = dateKey(day);
+    var pickDays = $("#pickDays"), pickIdx = 0;
+    var drawPicker = function () {
+      var now = clubNow(), days = [], over = now.getHours() >= CONFIG.closeHour - 1;   // the last hour of today has started
+      if (over && !pickIdx) pickIdx = 1;
+      for (var i = 0; i < 7; i++) days.push(addDays(now, i));
+      draw(pickDays, dayChips(days, function (d, i) { return { on: i === pickIdx, off: !i && over }; }));
       $("#todayTitle").textContent = t("pickTime");
-      $("#todayLabel").textContent = (isTmrw ? t("tomorrow") : t("today")) + " · " + fmtDay(day, { weekday: "short", day: "numeric", month: "short" });
-      // the next hours of the day
-      var html = "", shown = 0;
-      for (var h = CONFIG.openHour; h < CONFIG.closeHour && shown < 12; h++) {
-        if (isPast(dk, h)) continue;
-        shown++;
-        html += '<a href="booking.html?date=' + dk + "&hour=" + h + '"><b>' + hh(h) + "</b></a>";
+      $("#todayLabel").textContent = fmtDay(days[pickIdx], { day: "numeric", month: "long" });
+      var html = "", dk = dateKey(days[pickIdx]), all = CONFIG.closeHour - CONFIG.openHour;
+      for (var h = CONFIG.openHour; h < CONFIG.closeHour; h++) {
+        if (!isPast(dk, h)) html += '<a href="booking.html?date=' + dk + "&hour=" + h + '">' + hh(h) + "</a>";
       }
       todayRows.innerHTML = html;
+      // room for a full day, so the page doesn't jump when another day is chosen
+      todayRows.style.setProperty("--rows5", Math.ceil(all / 5));
+      todayRows.style.setProperty("--rows6", Math.ceil(all / 6));
+    };
+    pickDays.addEventListener("click", function (e) {
+      var b = e.target.closest(".date-chip");
+      if (!b) return;
+      pickIdx = +b.getAttribute("data-i");
+      drawPicker();
     });
+    rerenders.push(drawPicker);
   }
 
   /* ---------- Google reviews ---------- */
@@ -388,9 +421,12 @@
 
   /* while a window is open the page behind it can't be reached with the keyboard */
   function holdPage(win, on) {
-    [].forEach.call(document.body.children, function (el) {
-      if (el !== win && el.id !== "toast" && el.tagName !== "SCRIPT") el.inert = on;
-    });
+    for (var el = win; el !== document.body; el = el.parentNode) {
+      [].forEach.call(el.parentNode.children, function (other) {
+        if (other !== el && other.id !== "toast" && other.id !== "sheetShade" && other.tagName !== "SCRIPT") other.inert = on;
+      });
+    }
+    document.body.style.overflow = on ? "hidden" : "";
   }
 
   /* ---------- Coach details open when a portrait is tapped ---------- */
@@ -401,7 +437,6 @@
       if (!coachModal.classList.contains("open")) return;
       coachModal.classList.remove("open");
       holdPage(coachModal, false);
-      document.body.style.overflow = "";
       if (coachFocus) coachFocus.focus();
     };
     $$(".coach-open").forEach(function (b) {
@@ -420,7 +455,6 @@
         coachModal.classList.add("open");
         holdPage(coachModal, true);
         $(".coach-card").scrollTop = 0;
-        document.body.style.overflow = "hidden";
         $("#coachClose").focus();
       });
     });
@@ -448,13 +482,11 @@
       syncAge();
       enq.classList.add("open");
       holdPage(enq, true);
-      document.body.style.overflow = "hidden";
       setTimeout(function () { $("#eInterest").focus(); }, 60);
     };
     var closeEnq = function () {
       enq.classList.remove("open");
       holdPage(enq, false);
-      document.body.style.overflow = "";
       if (enqLastFocus && enqLastFocus.focus) enqLastFocus.focus();
     };
     $$("[data-enquire]").forEach(function (b) {
@@ -469,14 +501,6 @@
       if (this.value === "junior") { $('input[name="eFor"][value="child"]').checked = true; syncAge(); }
     });
 
-    var labelOf = function (id) { var l = $('label[for="' + id + '"]'); return l ? turkish(l) : ""; };
-    var legendOf = function (name) {
-      var i = $('input[name="' + name + '"]');
-      var lg = i && i.closest("fieldset") && $("legend", i.closest("fieldset"));
-      return lg ? turkish(lg).replace(/\?$/, "") : "";
-    };
-    var chipText = function (input) { return turkish(input.nextElementSibling); };
-
     enqForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = $("#eName"), phone = $("#ePhone"), consent = $("#eConsent");
@@ -486,7 +510,7 @@
         [consent, consent.checked, "errConsent"]
       ])) return;
 
-      var who = $('input[name="eFor"]:checked'), level = $('input[name="eLevel"]:checked');
+      var who = picked("eFor"), level = picked("eLevel");
       var lines = [tr("enqHello"), ""];
       lines.push(labelOf("eInterest") + ": " + turkishChoice("eInterest"));
       lines.push(legendOf("eFor") + ": " + chipText(who) + (who.value === "child" && $("#eAge").value ? " (" + labelOf("eAge") + ": " + $("#eAge").value + ")" : ""));
@@ -530,9 +554,6 @@
     var bookType = TYPES.indexOf(params.get("type")) > -1 ? params.get("type") : "court";
     var bookingSection = $(".booking"), typeTabs = $("#typeTabs");
     var DAY = { weekday: "short", day: "numeric", month: "short" };
-    function itemTitle(s) {
-      return t(bookType === "lesson" ? "lessonShort" : "court") + " · " + hh(s.hour) + "–" + hh(s.hour + 1);
-    }
     function slotKey(s) { return s.date + "|" + s.hour; }
 
     /* parts of the day, cut to the opening hours */
@@ -542,6 +563,8 @@
         return { key: p[0], from: Math.max(p[1], CONFIG.openHour), to: Math.min(p[2], CONFIG.closeHour) };
       }).filter(function (p) { return p.from < p.to; });
     }
+    /* the evening has no end hour: nobody gives a first lesson at midnight, the club offers the time */
+    function partHours(p, l) { return p.key === "evening" ? say(l, "after", hh(p.from)) : hh(p.from) + "–" + hh(p.to); }
     /* trial: today and its parts can be chosen until their last hour has started */
     function partOpen(p, d) { return !isPast(dateKey(d), p.to - 1); }
     function trialDayOpen(d) { return dayParts().some(function (p) { return partOpen(p, d); }); }
@@ -555,20 +578,36 @@
     function trialRows(l) {
       return [
         [say(l, "goodDays"), chosenDays().map(function (d) { return fmtDay(d, DAY, l); })],
-        [say(l, "goodTimes"), chosenParts().map(function (p) { return say(l, p.key) + " " + hh(p.from) + "–" + hh(p.to); })]
+        [say(l, "goodTimes"), chosenParts().map(function (p) { return say(l, p.key) + " (" + partHours(p, l) + ")"; })]
       ];
     }
     /* on the page a date or a time range never breaks in the middle */
     function rowHtml(list) { return list.map(function (x) { return '<span class="nowrap">' + x + "</span>"; }).join(", "); }
+
+    /* the picked hours in order; hours next to each other become one line: 18:00–20:00 */
+    function ranges() {
+      var out = [];
+      Object.keys(selected).map(function (k) { return selected[k]; }).sort(function (a, b) {
+        return a.date < b.date ? -1 : a.date > b.date ? 1 : a.hour - b.hour;
+      }).forEach(function (s) {
+        var last = out[out.length - 1];
+        if (last && last.date === s.date && last.to === s.hour) last.to++;
+        else out.push({ date: s.date, from: s.hour, to: s.hour + 1 });
+      });
+      return out;
+    }
+    function rangeText(r, l) { return fmtDay(parseKey(r.date), DAY, l) + " · " + hh(r.from) + "–" + hh(r.to); }
+    function rangePrice(r, l) { return money((r.to - r.from) * CONFIG.courtPrice, l); }
+
     function hasChoice() {
       return bookType === "trial" ? !!(chosenDays().length && chosenParts().length) : !!Object.keys(selected).length;
     }
     /* a chosen time has passed, or the opening hours changed, while the page was open */
     function checkSelected() {
       var lost = false;
-      selArray().forEach(function (s) {
-        if (status(s.date, s.hour) === "free") return;
-        delete selected[slotKey(s)];
+      Object.keys(selected).forEach(function (k) {
+        if (status(selected[k].date, selected[k].hour) !== "past") return;
+        delete selected[k];
         lost = true;
       });
       if (lost) toast(t("slotGone"));
@@ -577,37 +616,24 @@
     [].forEach.call($("#fCoach").options, function (o) { if (o.value === params.get("coach")) o.selected = true; });
     $("#fCoach").addEventListener("change", renderType);
     function renderType() {
-      if (bookingSection) bookingSection.setAttribute("data-type", bookType);
-      if (typeTabs) $$("button", typeTabs).forEach(function (b) {
+      bookingSection.setAttribute("data-type", bookType);
+      $$("button", typeTabs).forEach(function (b) {
         var on = b.getAttribute("data-type") === bookType;
         b.classList.toggle("on", on);
         b.setAttribute("aria-pressed", on ? "true" : "false");
       });
-      var page = t("page")[bookType];
-      $("#bkCrumb").textContent = $("#bkTitle").textContent = page.title;
-      var coach = $("#fCoach");
+      var page = t("page")[bookType], coach = $("#fCoach");
+      $("#bkTitle").textContent = page.title;
       $("#bkLead").textContent = (bookType === "lesson" && coach.selectedIndex > 0 ? t("withCoach", coach.value) + " " : "") + page.lead.replace("{price}", money(CONFIG.courtPrice));
       document.title = page.title + " — Nashira Spor Kulübü, " + t("city");
-    }
-
-    /* redraws a group of buttons and keeps the keyboard on the one that was just pressed */
-    function draw(box, html) {
-      var i = $$("button", box).indexOf(document.activeElement);
-      box.innerHTML = html;
-      var b = i > -1 && $$("button", box)[i];
-      if (b) b.focus({ preventScroll: true });
     }
 
     var strip = $("#dateStrip");
     function renderDates() {
       var trial = bookType === "trial";   // several days can be on at once
-      draw(strip, days.map(function (d, i) {
-        var isOn = trial ? !!trialDays[dateKey(d)] && trialDayOpen(d) : i === dayIdx;
-        var label = i === 0 ? t("todayShort") : i === 1 ? t("tomorrowShort") : fmtDay(d, { weekday: "short" });
-        return '<button type="button" class="date-chip' + (isOn ? " on" : "") + '" data-i="' + i + '" aria-pressed="' + isOn + '"' +
-          (trial && !trialDayOpen(d) ? " disabled" : "") + ">" +
-          "<small>" + label + "</small><strong>" + d.getDate() + "</strong><span>" + fmtDay(d, { month: "short" }) + "</span></button>";
-      }).join(""));
+      draw(strip, dayChips(days, function (d, i) {
+        return { on: trial ? !!trialDays[dateKey(d)] && trialDayOpen(d) : i === dayIdx, off: trial && !trialDayOpen(d) };
+      }));
       var on = $(".date-chip.on", strip);
       if (!on || trial) return;
       // move the row only when the chosen day is out of sight, and never stop half-way through a day
@@ -624,36 +650,35 @@
       } else dayIdx = i;
       renderDates(); renderTimes(); renderSummary();
     });
-    $("#datePrev").addEventListener("click", function () { strip.scrollLeft -= strip.clientWidth; });
-    $("#dateNext").addEventListener("click", function () { strip.scrollLeft += strip.clientWidth; });
 
-    /* step 2: the day's hours in three groups, or for a trial the parts of the day themselves */
+    /* the day's hours in three groups, or for a trial the parts of the day themselves */
     var partGrid = $("#partGrid");
     function renderTimes() {
       if (bookType === "trial") {
-        $("#dayTitle").textContent = t("trialDays");
+        $("#dayTitle").textContent = t("trialTimes");
         draw(partGrid, dayParts().map(function (p) {
           var open = trialPartOpen(p), isSel = open && !!trialParts[p.key];
-          return '<button type="button" class="hour part free' + (isSel ? " sel" : "") + '" data-part="' + p.key + '"' + (open ? "" : " disabled") +
-            ' aria-pressed="' + isSel + '">' + t(p.key) + "<small>" + hh(p.from) + " – " + hh(p.to) + "</small></button>";
+          return '<button type="button" class="hour part' + (isSel ? " sel" : "") + '" data-part="' + p.key + '"' + (open ? "" : " disabled") +
+            ' aria-pressed="' + isSel + '">' + t(p.key) + "<small>" + partHours(p, lang) + "</small></button>";
         }).join(""));
         return;
       }
-      var dk = dateKey(days[dayIdx]);
+      var dk = dateKey(days[dayIdx]), asked = false;
       $("#dayTitle").textContent = fmtDay(days[dayIdx], { weekday: "long", day: "numeric", month: "long" });
       draw(hourGrid, dayParts().map(function (p) {
         var html = "";
         for (var h = p.from; h < p.to; h++) {
           var st = status(dk, h), isSel = !!selected[dk + "|" + h];
           if (st === "past") continue;
-          html += '<button type="button" class="hour ' + st + (isSel ? " sel" : "") + '" data-h="' + h + '"' + (st === "mine" ? " disabled" : "") +
-            ' aria-pressed="' + isSel + '">' + hh(h) + (st === "mine" ? "<small>" + t("yours") + "</small>" : "") + "</button>";
+          if (st === "mine" && !isSel) asked = true;
+          html += '<button type="button" class="hour ' + st + (isSel ? " sel" : "") + '" data-h="' + h + '" aria-pressed="' + isSel + '"' +
+            (st === "mine" ? ' aria-label="' + hh(h) + ", " + t("yours") + '"' : "") + ">" + hh(h) + "</button>";
         }
-        return html ? "<h4>" + t(p.key) + '</h4><div class="hours">' + html + "</div>" : "";
-      }).join(""));
+        return html ? "<h3>" + t(p.key) + (p.from >= CONFIG.litFrom ? " <small>· " + t("floodlit") + "</small>" : "") + '</h3><div class="hours">' + html + "</div>" : "";
+      }).join("") + (asked ? '<p class="mine-note">' + t("yours") + "</p>" : ""));
     }
     hourGrid.addEventListener("click", function (e) {
-      var b = e.target.closest(".hour.free");
+      var b = e.target.closest(".hour");
       if (!b) return;
       var s = { date: dateKey(days[dayIdx]), hour: +b.getAttribute("data-h") }, key = slotKey(s);
       if (selected[key]) delete selected[key]; else selected[key] = s;
@@ -667,163 +692,133 @@
       renderTimes(); renderSummary();
     });
 
-    if (typeTabs) {
-      typeTabs.addEventListener("click", function (e) {
-        var b = e.target.closest("[data-type]");
-        if (!b || b.getAttribute("data-type") === bookType) return;
-        bookType = b.getAttribute("data-type");
-        if (bookType === "trial") $$("#extras input").forEach(function (i) { i.checked = false; });
-        if (history.replaceState) {
-          var u = new URL(location.href);
-          if (bookType === "court") u.searchParams.delete("type"); else u.searchParams.set("type", bookType);
-          history.replaceState(null, "", u);
-        }
-        renderType(); renderDates(); renderTimes(); renderSummary();
-      });
-    }
+    typeTabs.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-type]");
+      if (!b || b.getAttribute("data-type") === bookType) return;
+      bookType = b.getAttribute("data-type");
+      if (history.replaceState) {
+        var u = new URL(location.href);
+        if (bookType === "court") u.searchParams.delete("type"); else u.searchParams.set("type", bookType);
+        history.replaceState(null, "", u);
+      }
+      renderType(); renderDates(); renderTimes(); renderSummary();
+    });
 
-    /* summary */
-    var selList = $("#selList"), totalEl = $("#total"), confirmBtn = $("#confirmBtn");
+    /* ----- phones and tablets: a bar with the choice, and the form in a panel that slides up ----- */
+    var bookBar = $("#bookBar"), sheet = $("#summary"), small = window.matchMedia("(max-width: 1080px)");
+    function sheetOpen() { return document.body.classList.contains("sheet-open"); }
+    function openSheet() {
+      document.body.classList.add("sheet-open");
+      sheet.setAttribute("role", "dialog");
+      sheet.setAttribute("aria-modal", "true");
+      sheet.scrollTop = 0;
+      holdPage(sheet, true);
+      $("#sheetClose").focus({ preventScroll: true });
+    }
+    function closeSheet() {
+      if (!sheetOpen()) return;
+      document.body.classList.remove("sheet-open");
+      sheet.removeAttribute("role");
+      sheet.removeAttribute("aria-modal");
+      holdPage(sheet, false);
+      $("#bbGo").focus({ preventScroll: true });
+    }
+    $("#bbGo").addEventListener("click", openSheet);
+    $("#sheetClose").addEventListener("click", closeSheet);
+    $("#sheetShade").addEventListener("click", closeSheet);
+    small.addEventListener("change", closeSheet);
 
-    /* sticky "n hours · ₺total · Continue" bar while the summary is off screen (phones/tablets) */
-    var bookBar = $("#bookBar"), summaryEl = $(".summary"), summaryInView = false;
-    function isSummaryInView() {
-      var r = summaryEl.getBoundingClientRect();
-      return r.height > 0 && r.top < window.innerHeight * 0.6 && r.bottom > 140;
-    }
-    function updateBar() {
-      var show = hasChoice() && !summaryInView;
-      bookBar.classList.toggle("show", show);
-      document.body.classList.toggle("bar-on", show);
-    }
-    if (bookBar && summaryEl) {
-      var checkSummary = function () {
-        var inView = isSummaryInView();
-        if (inView !== summaryInView) { summaryInView = inView; updateBar(); }
-      };
-      window.addEventListener("scroll", checkSummary, { passive: true });
-      window.addEventListener("resize", checkSummary);
-      checkSummary();
-      $("#bbGo").addEventListener("click", function () {
-        summaryEl.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
-      });
-    }
-    function selArray() {
-      return Object.keys(selected).map(function (k) { return selected[k]; }).sort(function (a, b) {
-        return a.date < b.date ? -1 : a.date > b.date ? 1 : a.hour - b.hour;
-      });
-    }
-    function courtTotal(items) {
-      return items.length * CONFIG.courtPrice;
-    }
+    var selList = $("#selList");
     function renderSummary() {
-      var trial = bookType === "trial", items = selArray(), total = bookType === "court" ? money(courtTotal(items)) : "";
+      var trial = bookType === "trial", court = bookType === "court", rs = ranges(), hours = 0;
+      rs.forEach(function (r) { hours += r.to - r.from; });
+      var total = court ? money(hours * CONFIG.courtPrice) : "";
       bookingSection.classList.toggle("has-sel", hasChoice());   // the form appears once a time is picked
+      document.body.classList.toggle("bar-on", hasChoice());
+      bookBar.classList.toggle("show", hasChoice());
+      if (!hasChoice()) closeSheet();
       selList.innerHTML = trial ? trialRows(lang).map(function (r) {
         return "<li><div><small>" + r[0] + "</small><b>" + rowHtml(r[1]) + "</b></div></li>";
-      }).join("") : items.map(function (s) {
-        return "<li><div><b>" + itemTitle(s) + "</b><small>" + fmtDay(parseKey(s.date), DAY) + (s.hour >= CONFIG.litFrom ? " · " + t("floodlit") : "") +
-          "</small></div><span>" + (bookType === "court" ? money(CONFIG.courtPrice) : "") + '</span><button type="button" class="rm" data-k="' + slotKey(s) +
-          '" aria-label="' + t("remove") + '">×</button></li>';
+      }).join("") : rs.map(function (r, i) {
+        return "<li><div><b>" + rangeText(r, lang) + "</b><small>" + t("hoursN", r.to - r.from) + "</small></div><span>" + (court ? rangePrice(r) : "") +
+          "</span>" + (rs.length > 1 ? '<button type="button" class="rm" data-i="' + i + '" aria-label="' + t("remove") + ": " + rangeText(r, lang) + '">×</button>' : "") + "</li>";
       }).join("");
-      totalEl.textContent = total;
-      if (bookBar) {
-        $("#bbCount").textContent = trial ? t("trialShort") : t("barCount", items.length);
-        $("#bbTotal").textContent = trial ? t("dayCount", chosenDays().length) + " · " + chosenParts().map(function (p) { return t(p.key); }).join(", ") : total;
-        summaryInView = isSummaryInView();
-        updateBar();
-      }
-      confirmBtn.disabled = !hasChoice();
-      confirmBtn.textContent = trial ? t("trialBtn") : t(bookType === "lesson" ? "lessonN" : "confirmN", items.length);
+      // one line already shows its own price
+      $("#totalRow").hidden = !court || rs.length < 2;
+      $("#total").textContent = total;
+      $("#bbCount").textContent = trial ? t("dayCount", chosenDays().length) : rs.length === 1 ? rangeText(rs[0], lang) : t("barCount", hours);
+      $("#bbTotal").textContent = trial ? chosenParts().map(function (p) { return t(p.key); }).join(", ") : court ? total : t("page").lesson.title;
     }
     selList.addEventListener("click", function (e) {
       var b = e.target.closest(".rm");
       if (!b) return;
-      delete selected[b.getAttribute("data-k")];
+      var r = ranges()[+b.getAttribute("data-i")];
+      for (var h = r.from; h < r.to; h++) delete selected[r.date + "|" + h];
       renderTimes(); renderSummary();
     });
-    $$("#extras input").forEach(function (i) { i.addEventListener("change", renderSummary); });
 
-    /* submit */
-    var pending = null;   // the hours in the confirmation window (none for a trial), until the visitor opens WhatsApp
+    /* ----- send: WhatsApp opens with the request already written, in Turkish; the club confirms it there ----- */
+    var modal = $("#modal");
     $("#bookForm").addEventListener("submit", function (e) {
       e.preventDefault();
       if (!hasChoice()) return;
-      var trial = bookType === "trial", items = trial ? [] : selArray();
-      var name = $("#fName"), phone = $("#fPhone"), email = $("#fEmail");
-      var mail = trial ? "" : email.value.trim();   // the trial form has no email field
-      if (!checkForm([
-        [name, name.value.trim().length > 1, "errName"],
-        [phone, goodPhone(phone.value), "errPhone"],
-        [email, !mail || /^\S+@\S+\.\S+$/.test(mail), "errEmail"]
-      ])) return;
-
-      /* The request goes to the club on WhatsApp, in Turkish; the club confirms it there. */
-      var labelText = function (id) { return turkish($('label[for="' + id + '"]')).replace(/\s*\(.*\)$/, "").replace(/\?$/, ""); };
-      var choice = function (id) { return labelText(id) + ": " + turkishChoice(id); };
-      var extras = trial ? [] : $$("#extras input:checked").map(function (i) { return turkish($("span > span", i.parentNode)); });
+      var trial = bookType === "trial", name = $("#fName"), who = name.value.trim(), rs = trial ? [] : ranges();
+      // no phone field: the club sees the number the message comes from
+      if (!checkForm([[name, who.length > 1, "errName"]])) return;
 
       var lines = [tr(bookType + "Hello"), ""];
       if (trial) trialRows("tr").forEach(function (r) { lines.push(r[0] + ": " + r[1].join(", ")); });
-      items.forEach(function (s) {
-        lines.push("• " + fmtDay(parseKey(s.date), DAY, "tr") + " · " + hh(s.hour) + "–" + hh(s.hour + 1) +
-          (bookType === "court" ? " · " + money(CONFIG.courtPrice, "tr") : ""));
+      rs.forEach(function (r) {
+        lines.push("• " + rangeText(r, "tr") + " (" + tr("hoursN", r.to - r.from) + ")" + (bookType === "court" ? " · " + rangePrice(r, "tr") : ""));
       });
+      if (!trial && $("#fFlex").checked) lines.push(turkish($("#fFlex").nextElementSibling) + ".");
       lines.push("");
-      if (bookType === "court") lines.push(choice("fPlayers"));
-      if (bookType === "lesson") lines.push(choice("fCoach"));
-      if (bookType !== "court") lines.push(choice("fFor"), choice("fLevel"));
-      if (extras.length) lines.push(tr("extras") + ": " + extras.join(", "));
-      if (mail) lines.push(labelText("fEmail") + ": " + mail);
-      if (bookType === "court") lines.push(tr("totalPay") + ": " + money(courtTotal(items), "tr"));
+      if (bookType === "court") {
+        var rent = $$("#extras input:checked").map(chipText);
+        lines.push(legendOf("fPlayers") + ": " + chipText(picked("fPlayers")));
+        if (rent.length) lines.push(turkishLabel($("#extras legend")) + ": " + rent.join(", "));
+        if (rs.length > 1) lines.push(turkish($("#totalRow span")) + ": " + money(rs.reduce(function (n, r) { return n + r.to - r.from; }, 0) * CONFIG.courtPrice, "tr"));
+      } else {
+        if (bookType === "lesson") lines.push(labelOf("fCoach") + ": " + turkishChoice("fCoach"));
+        lines.push(legendOf("fFor") + ": " + chipText(picked("fFor")), labelOf("fLevel") + ": " + turkishChoice("fLevel"));
+      }
+      lines.push(labelOf("fName") + ": " + who, tr("siteLang", lang));
       if (bookType === "lesson") lines.push("", tr("lessonAskPrice"));
-      lines.push("", labelText("fName") + ": " + name.value.trim(), labelText("fPhone") + ": " + phone.value.trim(), tr("siteLang", lang));
 
-      $("#mRetry").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
-      firstName = name.value.trim().split(" ")[0];
-      setSent(false);
-      $("#mTitle").textContent = t("mTitle", firstName);
-      $("#mText").textContent = t(trial ? "trialReady" : "requestReady");
-      var row = function (a, b) { return "<li><span>" + a + "</span><span>" + b + "</span></li>"; };
-      $("#mList").innerHTML = trial ? trialRows(lang).map(function (r) { return row(r[0], rowHtml(r[1])); }).join("") : items.map(function (s) {
-        return row(fmtDay(parseKey(s.date), DAY) + " · " + hh(s.hour), bookType === "lesson" ? t("lessonShort") : money(CONFIG.courtPrice));
-      }).join("") + (bookType === "court" ? row("<b>" + t("totalPay") + "</b>", "<b>" + money(courtTotal(items)) + "</b>") : "");
-      pending = items;
-      openModal();
-    });
+      var url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(url, "_blank", "noopener");
 
-    var modal = $("#modal"), firstName = "";
-    /* before WhatsApp is opened the main button is "Send"; when the visitor comes back it is "Done" */
-    function setSent(sent) {
-      var wa = $("#mRetry"), done = $("#mClose");
-      wa.textContent = t(sent ? "waAgain" : "waSend");
-      wa.className = "btn " + (sent ? "btn-line" : "btn-gold");
-      done.textContent = t(sent ? "done" : "close");
-      done.className = "btn " + (sent ? "btn-navy" : "btn-line");
-      if (!sent) return;
-      $("#mTitle").textContent = t("mSent", firstName);
-      $("#mText").textContent = t(bookType === "trial" ? "trialSentText" : "mSentText");
-      if (!pending) return;
-      // only now are the hours marked "Requested"; closing the window without sending keeps the choice and the form
-      mine = mine.concat(pending);
+      // behind WhatsApp the page says thank you, with a link in case WhatsApp did not open
+      $("#mRetry").href = url;
+      $("#mTitle").textContent = t("mSent", who.split(" ")[0]);
+      $("#mText").textContent = t(trial ? "trialSentText" : "mSentText");
+      $("#mCancel").hidden = trial;
+      rs.forEach(function (r) { for (var h = r.from; h < r.to; h++) if (!isMine(r.date, h)) mine.push({ date: r.date, hour: h }); });
       saveMine(mine);   // kept in memory for this visit even if storage is blocked
-      pending = null;
-      if (bookType === "trial") { trialDays = {}; trialParts = {}; } else selected = {};
+      if (trial) { trialDays = {}; trialParts = {}; } else selected = {};
       $("#bookForm").reset();
-      $$("#extras input").forEach(function (i) { i.checked = false; });
-      renderType(); renderDates(); renderTimes(); renderSummary();
+      renderType(); renderDates(); renderTimes(); renderSummary();   // with nothing picked, the form panel closes
+      modal.classList.add("open");
+      holdPage(modal, true);
+      $("#mClose").focus();
+    });
+    function closeModal() {
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      holdPage(modal, false);
+      $("#bkTitle").focus({ preventScroll: true });
     }
-    $("#mRetry").addEventListener("click", function () { setTimeout(function () { setSent(true); }, 700); });
-    function openModal() { modal.classList.add("open"); holdPage(modal, true); $("#mRetry").focus(); }
-    function closeModal() { modal.classList.remove("open"); holdPage(modal, false); }
     $("#mClose").addEventListener("click", closeModal);
     modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (modal.classList.contains("open")) closeModal(); else closeSheet();
+    });
 
     /* preselect from links like booking.html?date=…&hour=18 */
     if (pHour && pDate) {
       var s0 = { date: dateKey(days[dayIdx]), hour: pHour };
-      if (status(s0.date, s0.hour) === "free") selected[slotKey(s0)] = s0;
+      if (s0.date === pDate && status(s0.date, s0.hour) !== "past") selected[slotKey(s0)] = s0;
     }
 
     rerenders.push(function () {

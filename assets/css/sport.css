@@ -232,12 +232,11 @@ h1 em, h2 em, h3 em, .serif-i, .about-quote em, .hero h1 em, .page-hero h1 em, .
 .today-card { border-radius: var(--r); border-top: 0; box-shadow: none; padding: clamp(18px, 1.8vw, 26px); }
 .today-card header h3 { font-size: 30px; }
 .today-card header span { font-size: 15px; }
-#todayRows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
-#todayRows > * { padding: 11px 4px 10px; text-align: center; border: 1px solid var(--line); border-radius: var(--r); color: var(--navy); transition: background 0.2s, border-color 0.2s, color 0.2s; }
-#todayRows b { display: block; font-weight: 500; font-size: 18px; line-height: 1.2; }
+#pickDays { margin: 14px 0 12px; }
+#todayRows { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 46px; gap: 6px; align-content: start; min-height: calc(var(--rows6, 3) * 52px - 6px); }
 #todayRows a:hover, #todayRows a:focus-visible { background: var(--navy); border-color: var(--navy); color: #fff; }
-#todayLabel { white-space: nowrap; }
-@media (max-width: 620px) { #todayRows { grid-template-columns: repeat(3, 1fr); } #todayTitle { font-size: 25px; } #todayLabel { font-size: 14px; } }
+.today-card header { padding-bottom: 0; margin: 0; border: 0; }
+@media (max-width: 620px) { #todayRows { grid-template-columns: repeat(5, 1fr); min-height: calc(var(--rows5, 4) * 52px - 6px); } .today-card header h3 { font-size: 25px; } }
 
 /* ---------- Coaches ---------- */
 .coach-photo { border-radius: var(--r); aspect-ratio: 1 / 1; margin-bottom: 14px; background: var(--cream); }
@@ -360,30 +359,7 @@ h1 em, h2 em, h3 em, .serif-i, .about-quote em, .hero h1 em, .page-hero h1 em, .
 .wa-float:hover { background: var(--navy-2); transform: none; }
 .mc-wa { background: var(--navy); border: 0; border-radius: var(--r); }
 
-/* ---------- Booking page ---------- */
-.panel { border-radius: var(--r); overflow: hidden; }
-.panel-head h3 { font-size: 30px; }
-.step { font-family: var(--ui); letter-spacing: 0; text-transform: none; color: var(--gold-ink); font-size: 15px; margin-bottom: 2px; }
-.date-chip { border-radius: var(--r); }
-.date-chip small { font-size: 12.5px; letter-spacing: 0; text-transform: none; }
-.date-chip strong { font-family: var(--ui); font-weight: 500; font-size: 25px; margin: 1px 0; }
-.date-chip span { font-size: 12.5px; }
-.date-chip.on small, .date-chip.on span { color: rgba(255, 255, 255, 0.85); }
-.date-nav { border-radius: var(--r); }
-/* whole days only: eight fit on a laptop; phones swipe, with the next day peeking in */
-.date-strip { --n: 8; scroll-snap-type: x mandatory; }
-.date-chip { width: auto; flex: 0 0 calc((100% - (var(--n) - 1) * 8px) / var(--n)); scroll-snap-align: start; scroll-margin-left: 2px; }
-@media (max-width: 760px) {
-  .date-strip { --n: 4.4; }
-  .date-nav { display: none; }
-}
-.grid-foot b { font-weight: 500; color: var(--navy); }
-.legend .l-sel { background: var(--navy); border-color: var(--navy); }
-.legend .l-mine { background: var(--green); border-color: var(--green); }
-.legend, .grid-foot { font-size: 14px; }
-.legend .l-free { border-color: rgba(12, 35, 64, 0.3); }
-.total span { font-size: 16px; letter-spacing: 0; text-transform: none; }
-.total strong { font-family: var(--display); font-weight: 600; font-size: 44px; }
+/* ---------- Form fields ---------- */
 .check { border-radius: var(--r); font-size: 15.5px; }
 .check small { font-size: 14px; }
 .check em { font-size: 14px; color: var(--gold-ink); }
@@ -394,10 +370,6 @@ h1 em, h2 em, h3 em, .serif-i, .about-quote em, .hero h1 em, .page-hero h1 em, .
 .field input, .field select, .field textarea { border-radius: var(--r); border-color: rgba(12, 35, 64, 0.26); font-size: 16px; }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(12, 35, 64, 0.1); }
 .fine { font-size: 14px; }
-.info-cards { border-radius: var(--r); overflow: hidden; }
-.info-cards h4 { font-size: 24px; }
-.info-cards p { font-size: 15.5px; }
-
 /* ---------- Pop-up windows ---------- */
 .modal-card { border-radius: var(--r); }
 .modal-card::before { display: none; }
@@ -460,9 +432,6 @@ img { max-width: 100%; }
 .section { overflow-x: clip; }
 
 /* ---------- Quick wins (Nov 2026) ---------- */
-/* Booking page: contact links under the calendar */
-.help-line a { color: var(--navy); border-bottom: 1px solid currentColor; }
-
 /* Phones: bigger tap targets for contact links and language switch */
 @media (max-width: 960px) {
   .contact-list li { grid-template-columns: 104px 1fr; gap: 12px; align-items: baseline; padding: 6px 0; }
@@ -474,112 +443,164 @@ img { max-width: 100%; }
 
 
 
-/* ---------- Booking page: phones & tablets (Nov 2026) ---------- */
-/* Info cards sit under the calendar on desktop, and below the form on smaller screens */
-.booking-layout > div:first-child { grid-column: 1; grid-row: 1; }
-.booking-layout > .summary { grid-column: 2; grid-row: 1 / span 2; scroll-margin-top: 92px; }
-.booking-layout > .info-cards { grid-column: 1; grid-row: 2; margin-top: 0; }
-@media (max-width: 1080px) {
-  .booking-layout > div:first-child, .booking-layout > .summary, .booking-layout > .info-cards { grid-column: auto; grid-row: auto; }
+/* ---------- Day buttons: booking page and home page picker ---------- */
+.date-strip { display: flex; gap: 6px; }
+.date-chip {
+  flex: 1 1 0; min-width: max-content; padding: 8px 3px 7px; border: 1px solid var(--line); border-radius: var(--r); background: #fff;
+  color: var(--navy); font-family: var(--ui); text-align: center; line-height: 1.2; transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
+.date-chip small { display: block; font-size: 12.5px; color: var(--muted); }
+.date-chip strong { display: block; font-weight: 500; font-size: 21px; }
+.date-chip:hover { border-color: var(--navy); }
+.date-chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.date-chip.on small { color: rgba(255, 255, 255, 0.85); }
+.date-chip:focus-visible, .hour:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.part:disabled, .date-chip:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
 
-/* Sticky selection bar */
-.book-bar { display: none; }
-@media (max-width: 1080px) {
-  .book-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 -1px 0 var(--line), 0 -10px 30px rgba(12, 35, 64, 0.1);
-    transform: translateY(110%); transition: transform 0.35s var(--ease);
-  }
-  .book-bar.show { transform: none; }
-  .menu-open .book-bar { transform: translateY(110%); }
-  .bb-info { display: flex; flex-direction: column; line-height: 1.25; }
-  .bb-info b { font-family: var(--ui); font-weight: 500; font-size: 16px; color: var(--navy); }
-  .bb-info span { font-size: 14px; color: var(--muted); }
-  .book-bar .btn { padding: 14px 20px; flex: none; }
-  .book-bar .btn svg { width: 16px; height: 16px; }
-  body.bar-on .wa-float { bottom: 92px; }
-  body.bar-on .site-footer { padding-bottom: 100px; }
-}
+/* ---------- Booking page ---------- */
+/* one day, one hour, one short form: the form sits beside the calendar on a computer and slides up from the bottom on phones and tablets */
+.booking { padding: clamp(16px, 2.4vw, 32px) 0 clamp(56px, 6vw, 96px); }
+.booking-layout { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 28px 32px; align-items: start; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 24px 26px 26px; }
+.info-cards { grid-column: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 0 26px; }
+.info-cards h4 { font-size: 22px; color: var(--navy); margin-bottom: 4px; }
+.info-cards p { font-size: 15.5px; color: var(--muted); margin: 0; }
+.help-line a { color: var(--navy); border-bottom: 1px solid currentColor; }
+/* the form has its own WhatsApp button, and the round one would lie on top of it */
+.booking-page .wa-float { display: none; }
+.booking-page .page-hero { padding: 100px 0 24px; }
+.booking-page .page-hero h1 { font-size: clamp(36px, 3.7vw, 52px); margin-bottom: 4px; outline: none; }
+.booking-page .page-hero .lead { max-width: 640px; }
 
+@media (min-width: 1081px) { .summary .field select { font-size: 15px; } }
+@media (min-width: 1081px) and (max-height: 760px) { .booking-page .page-hero { padding: 86px 0 14px; } .booking { padding-top: 16px; } .panel { padding-top: 18px; } .summary .form { gap: 11px; } }
 
-/* ---------- Booking type: Court hire / Private lesson / Free trial ---------- */
-.type-tabs {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 20px 26px 0; padding: 4px;
-  background: var(--cream); border: 1px solid var(--line); border-radius: var(--r);
-}
-.type-tabs button {
-  min-height: 46px; padding: 6px 8px; border: 0; border-radius: var(--r); background: transparent; color: var(--navy);
-  font-family: var(--ui); font-weight: 500; font-size: 16px; line-height: 1.15;
-}
-.type-tabs button:hover { background: rgba(255, 255, 255, 0.7); }
-.type-tabs button.on { background: var(--navy); color: #fff; }
-@media (max-width: 620px) {
-  .type-tabs { margin: 16px 18px 0; }
-  .type-tabs button { font-size: 15px; }
-}
+/* what is shown for a court, a lesson, a trial, and before a time is picked */
 .booking[data-type="court"] .for-coached,
 .booking:not([data-type="lesson"]) .for-lesson,
 .booking:not([data-type="court"]) .for-court,
-.booking[data-type="trial"] .for-paid,
 .booking[data-type="trial"] .for-hours,
 .booking:not([data-type="trial"]) .for-trial,
 .booking.has-sel .sel-none,
 .booking:not(.has-sel) .sel-picked { display: none; }
 
-.booking[data-type="trial"] .form-row.for-coached { grid-template-columns: 1fr; }
-@media (min-width: 621px) { .booking-page .page-hero { padding: 112px 0 28px; } .booking-page .page-hero h1 { font-size: clamp(40px, 3.7vw, 52px); margin-bottom: 4px; } .booking-page .page-hero .lead { max-width: 640px; } }
-
-/* the form appears once a time is picked */
-.booking { padding: clamp(18px, 2.4vw, 36px) 0 clamp(56px, 6vw, 96px); }
-.sel-picked { animation: hero-in 0.35s var(--ease) both; }
-.sel-none .sel-empty { padding: 0; margin: 0; }
-@media (prefers-reduced-motion: reduce) { .sel-picked { animation: none; } }
+.type-tabs {
+  display: grid; grid-template-columns: repeat(3, auto); gap: 4px; margin-bottom: 20px; padding: 4px;
+  background: var(--cream); border: 1px solid var(--line); border-radius: var(--r);
+}
+.type-tabs button {
+  min-height: 44px; padding: 6px 4px; border: 0; border-radius: var(--r); background: transparent; color: var(--navy);
+  font-family: var(--ui); font-weight: 500; font-size: 16px; line-height: 1.15;
+}
+.type-tabs button:hover { background: rgba(255, 255, 255, 0.7); }
+.type-tabs button.on { background: var(--navy); color: #fff; }
+.cal-title { font-size: 26px; font-weight: 600; letter-spacing: -0.005em; line-height: 1.15; margin: 20px 0 0; }
+.type-tabs + .cal-title { margin: 0 0 12px; }
+.cal-title::first-letter { text-transform: uppercase; }
 
 /* courts and lessons: hours in three groups */
-.hour-grid { padding: 6px 26px 24px; }
-.hour-grid h4 { font-family: var(--ui); font-size: 15px; font-weight: 400; color: var(--muted); margin: 16px 0 8px; }
-.hours { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
-.hour {
-  min-height: 52px; padding: 4px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; color: var(--navy);
-  font-family: var(--ui); font-weight: 500; font-size: 17px; line-height: 1.15; transition: background 0.2s, border-color 0.2s, color 0.2s;
+#hourGrid h3 { font-family: var(--ui); font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--muted); margin: 12px 0 7px; }
+#hourGrid h3 small { font-size: inherit; color: var(--gold-ink); }
+.hours { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.hour, #todayRows a {
+  display: grid; align-content: center; min-height: 48px; padding: 4px 2px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; color: var(--navy);
+  font-family: var(--ui); font-weight: 500; font-size: 17px; line-height: 1.15; text-align: center; transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.hour small { display: block; font-weight: 400; font-size: 13px; }
-.hour.free:hover { border-color: var(--navy); }
-.hour.mine { background: var(--green); border-color: var(--green); color: #fff; cursor: default; }
+.hour:hover { border-color: var(--navy); }
+.hour.mine { border-color: var(--green); color: var(--green); background: rgba(42, 125, 45, 0.07); }
 .hour.sel { background: var(--navy); border-color: var(--navy); color: #fff; }
-.hour:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.mine-note { display: flex; align-items: center; gap: 9px; margin: 14px 0 0; font-size: 14.5px; color: var(--muted); }
+.mine-note::before { content: ""; width: 15px; height: 15px; border: 1px solid var(--green); border-radius: var(--r); background: rgba(42, 125, 45, 0.07); }
 /* free trial: the parts of the day that suit the visitor */
-.part-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 20px 26px 24px; }
-.part { min-height: 68px; }
-#mList li > :first-child { flex: none; }
-#mList li > :last-child { text-align: right; }
-.part small { margin-top: 3px; font-size: 14.5px; }
-.part:disabled, .date-chip:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
+.part-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+.part { min-height: 66px; }
+.part small { margin-top: 3px; font-weight: 400; font-size: 14.5px; }
 
-/* phones and tablets: the times come up sooner, and nothing covers the hours or the total */
+/* the form */
+.summary { position: sticky; top: 92px; }
+.sum-head h2 { font-size: 28px; font-weight: 600; }
+.summary .modal-x, .sheet-shade { display: none; }
+.sel-none p { margin: 6px 0 0; color: var(--muted); }
+.sel-photo { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 60% 62%; border-radius: var(--r); margin-top: 16px; }
+.summary .form { gap: 14px; margin: 0; }
+.summary .form-row { grid-template-columns: 1fr 1fr; gap: 12px; }
+.booking[data-type="trial"] .form-row { grid-template-columns: 1fr; }
+.summary .field select { padding-left: 10px; padding-right: 26px; background-position: right 7px center; text-overflow: ellipsis; }
+.summary .fine { margin: 0; }
+.summary .fine a { color: var(--navy); border-bottom: 1px solid currentColor; white-space: nowrap; }
+.sel-picked { animation: hero-in 0.35s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .sel-picked { animation: none; } }
+.sel-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.sel-list li { display: grid; grid-template-columns: 1fr auto; grid-auto-flow: column; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--navy); }
+.sel-list b { font-weight: 500; font-size: 16.5px; }
+.sel-list small { display: block; font-size: 14px; color: var(--muted); }
+.sel-list li > span { font-size: 17px; font-weight: 500; }
+.sel-list .rm { width: 36px; height: 40px; margin-right: -11px; border: 0; background: none; color: var(--muted); font-size: 21px; line-height: 1; }
+.sel-list .rm:hover { color: var(--navy); }
+.total { display: flex; justify-content: space-between; align-items: baseline; margin-top: -4px; color: var(--navy); }
+.total strong { font-weight: 500; font-size: 20px; }
+#confirmBtn .wa { width: 20px; height: 20px; fill: currentColor; }
+/* chips as wide as their column */
+.summary .chips { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.summary .chip span { display: grid; place-items: center; min-height: 46px; padding: 6px 4px; font-size: 16px; }
+.check.flex-check { grid-template-columns: 20px 1fr; padding: 2px 0; border: 0; background: none; line-height: 1.35; }
+
+/* the bar with the choice, and the form as a panel over the page */
+.book-bar { display: none; }
 @media (max-width: 1080px) {
-  .booking:not(.has-sel) .summary { display: none; }
-  .booking-page .wa-float { display: none; }
+  .booking-layout { grid-template-columns: minmax(0, 1fr); }
+  .book-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: #fff; box-shadow: 0 -1px 0 var(--line), 0 -10px 30px rgba(12, 35, 64, 0.1);
+    transform: translateY(110%); visibility: hidden; transition: transform 0.35s var(--ease), visibility 0.35s;
+  }
+  .book-bar.show { transform: none; visibility: visible; }
+  .menu-open .book-bar { transform: translateY(110%); }
+  .bb-info { display: flex; flex-direction: column; line-height: 1.25; }
+  .bb-info b { font-weight: 500; font-size: 16px; color: var(--navy); }
+  .bb-info span { font-size: 14.5px; color: var(--muted); }
+  .book-bar .btn { padding: 14px 20px; flex: none; }
+  body.bar-on .site-footer { padding-bottom: 100px; }
+
+  .summary {
+    position: fixed; top: auto; left: 0; right: 0; bottom: 0; z-index: 90; max-width: 560px; max-height: 94vh; max-height: 94dvh; margin: 0 auto; overflow-y: auto; overscroll-behavior: contain;
+    padding: 18px 20px calc(16px + env(safe-area-inset-bottom)); border: 0;
+    transform: translateY(100%); visibility: hidden; transition: transform 0.35s var(--ease), visibility 0.35s;
+  }
+  .sheet-open .summary { transform: none; visibility: visible; }
+  .summary .modal-x { display: block; top: 12px; right: 10px; width: 44px; height: 44px; }
+  .sheet-shade { display: block; position: fixed; inset: 0; z-index: 80; background: rgba(10, 27, 51, 0.6); opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+  .sheet-open .sheet-shade { opacity: 1; pointer-events: auto; }
+  .sel-picked { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { .summary, .sheet-shade, .book-bar { transition: none; } }
+@media (max-width: 760px) {
+  /* phones swipe through the days, with the next one peeking in */
+  .calendar .date-strip { margin: 0 calc(-1 * 16px); padding: 2px 16px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 16px; }
+  .calendar .date-strip::-webkit-scrollbar { display: none; }
+  .calendar .date-chip { flex: 0 0 54px; scroll-snap-align: start; }
 }
 @media (max-width: 620px) {
-  .booking-page .page-hero { padding: 92px 0 18px; }
-  .booking-page .crumbs, .booking-page .legend { display: none; }
-  .booking-page .page-hero h1 { font-size: 36px; margin-bottom: 4px; }
-  .booking-page .page-hero .lead { font-size: 16.5px; line-height: 1.4; }
-  .booking-page .panel-head { padding: 14px 18px; }
-  .booking-page .panel-head h3 { font-size: 24px; }
-  .booking-page .date-strip-wrap { padding: 12px 18px; }
-  .hour-grid { padding: 0 18px 18px; }
-  .part-grid { grid-template-columns: 1fr; padding: 14px 18px 18px; }
-  .part { display: flex; align-items: center; justify-content: space-between; min-height: 54px; padding: 4px 16px; }
+  /* no photo and no frame: a phone shows the days and all the hours at once */
+  .booking-page .page-hero { padding: 84px 0 0; background: none; }
+  .booking-page .page-hero-photo, .booking-page .page-hero::before { display: none; }
+  .booking-page .page-hero h1 { font-size: 34px; margin-bottom: 2px; }
+  .booking-page .page-hero .lead { font-size: 16.5px; line-height: 1.35; }
+  .calendar { padding: 0; border: 0; }
+  .type-tabs { margin-bottom: 14px; }
+  .type-tabs button { font-size: 15.5px; min-height: 42px; }
+  .cal-title { font-size: 23px; margin-top: 14px; }
+  .type-tabs + .cal-title { margin-bottom: 10px; }
+  .hours { grid-template-columns: repeat(5, 1fr); }
+  #hourGrid h3 { margin: 9px 0 5px; }
+  .hour { min-height: 46px; }
+  .part-grid { grid-template-columns: 1fr; margin-top: 10px; }
+  .part { grid-template-columns: 1fr auto; align-items: center; min-height: 54px; padding: 4px 16px; text-align: left; }
   .part small { margin: 0; font-size: 15.5px; }
-  .hours { grid-template-columns: repeat(4, 1fr); }
+  .info-cards { grid-template-columns: 1fr; gap: 18px; padding: 22px 0 0; border-top: 1px solid var(--line); }
 }
-
 
 /* ---------- Hero appears straight away (CSS only, no waiting for scripts) ---------- */
 @keyframes hero-in { from { opacity: 0; transform: translateY(14px); } }
@@ -619,7 +640,6 @@ img { max-width: 100%; }
 }
 
 
-.sel-empty { font-style: normal; font-size: 16px; }
 
 /* ---------- Privacy notice page ---------- */
 .legal-section { padding-top: clamp(40px, 5vw, 64px); }
@@ -785,7 +805,6 @@ main:focus { outline: 0; }
 @media (max-width: 620px) {
   .reviews-photo { aspect-ratio: 5 / 4; object-position: 50% 73%; margin-bottom: 26px; }
 }
-.sel-photo { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 60% 62%; border-radius: var(--r); margin-top: 18px; }
 .lost-page { background: linear-gradient(90deg, rgba(10, 28, 52, 0.94) 0%, rgba(10, 28, 52, 0.82) 38%, rgba(10, 28, 52, 0.1) 76%), var(--navy) url(../img/photos/about-balls.jpg) 50% 60% / cover; }
 @media (min-width: 761px) {
   .lost-page main { justify-content: start; justify-items: start; text-align: left; padding-left: max(8vw, 48px); }

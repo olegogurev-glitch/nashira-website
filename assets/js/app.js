@@ -97,8 +97,22 @@
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    setCanonical();
     rerenders.forEach(function (fn) { fn(); });
     document.documentElement.classList.remove("lang-wait");
+  }
+
+  /* Tells Google the main address of the page in this language: the same one as in the page's hreflang links.
+     It is not written in the HTML, because all three languages come from one file and would point to Turkish. */
+  function setCanonical() {
+    var own = $('link[rel="alternate"][hreflang="' + lang + '"]'), link = $('link[rel="canonical"]');
+    if (!own) return;
+    if (!link) {
+      link = document.createElement("link");
+      link.rel = "canonical";
+      document.head.appendChild(link);
+    }
+    link.href = own.href;
   }
 
   function setLang(l) {

@@ -1,64 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://nashiratennis.com.tr/?lang=tr</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/?lang=tr"/>
+    <loc>https://nashiratennis.com.tr/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nashiratennis.com.tr/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nashiratennis.com.tr/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiratennis.com.tr/"/>
   </url>
   <url>
     <loc>https://nashiratennis.com.tr/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nashiratennis.com.tr/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nashiratennis.com.tr/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiratennis.com.tr/"/>
   </url>
   <url>
     <loc>https://nashiratennis.com.tr/?lang=ru</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nashiratennis.com.tr/?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nashiratennis.com.tr/?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiratennis.com.tr/"/>
   </url>
   <url>
-    <loc>https://nashiratennis.com.tr/booking?lang=tr</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/booking?lang=tr"/>
+    <loc>https://nashiratennis.com.tr/booking</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/booking"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nashiratennis.com.tr/booking?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nashiratennis.com.tr/booking?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiratennis.com.tr/booking"/>
   </url>
   <url>
     <loc>https://nashiratennis.com.tr/booking?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/booking?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/booking"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nashiratennis.com.tr/booking?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nashiratennis.com.tr/booking?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiratennis.com.tr/booking"/>
   </url>
   <url>
     <loc>https://nashiratennis.com.tr/booking?lang=ru</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/booking?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/booking"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nashiratennis.com.tr/booking?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nashiratennis.com.tr/booking?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiratennis.com.tr/booking"/>
   </url>
   <url>
-    <loc>https://nashiratennis.com.tr/privacy?lang=tr</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/privacy?lang=tr"/>
+    <loc>https://nashiratennis.com.tr/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nashiratennis.com.tr/privacy?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nashiratennis.com.tr/privacy?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiratennis.com.tr/privacy"/>
   </url>
   <url>
     <loc>https://nashiratennis.com.tr/privacy?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/privacy?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nashiratennis.com.tr/privacy?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nashiratennis.com.tr/privacy?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiratennis.com.tr/privacy"/>
   </url>
   <url>
     <loc>https://nashiratennis.com.tr/privacy?lang=ru</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/privacy?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://nashiratennis.com.tr/privacy"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://nashiratennis.com.tr/privacy?lang=en"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://nashiratennis.com.tr/privacy?lang=ru"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nashiratennis.com.tr/privacy"/>

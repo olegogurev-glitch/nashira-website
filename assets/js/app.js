@@ -703,7 +703,7 @@
       var page = t("page")[bookType], coach = $("#fCoach");
       $("#bkTitle").textContent = page.title;
       $("#bkLead").textContent = (bookType === "lesson" && coach.selectedIndex > 0 ? t("withCoach", coach.value) + " " : "") + page.lead.replace("{price}", money(CONFIG.courtPrice));
-      document.title = page.title + " — Nashira Spor Kulübü, " + t("city");
+      document.title = page.tab || page.title + " — Nashira Spor Kulübü, " + t("city");   // tab: the title Google shows for the booking page
     }
 
     var strip = $("#dateStrip");

@@ -29,14 +29,14 @@ window.NASHIRA_I18N = {
     "alt.prog3": "A coach working with two children at the net",
     "alt.balls": "Two tennis balls on the clay court in the evening sun",
 
-    "meta.home": "Nashira Spor Kulübü — Tennis Academy in Antalya",
+    "meta.home": "Tennis Lessons & Clay Court Hire in Antalya | Nashira",
     "meta.privacy": "Privacy Notice — Nashira Spor Kulübü",
     "meta.lost": "Page not found — Nashira Spor Kulübü",
     "skip": "Skip to content",
     "lost.title": "That ball was out.",
     "lost.lead": "The page you were looking for isn't here. You can carry on from here instead.",
     "lost.home": "Back to the home page",
-    "meta.homeDesc": "Nashira Tennis Academy: six red clay courts in Antalya, near Konyaaltı beach. Private and group lessons, junior academy, performance teams and online court booking.",
+    "meta.homeDesc": "Tennis lessons and court hire in Antalya: six red clay courts near Konyaaltı beach, private and group lessons, a junior academy and a free trial lesson.",
     "meta.bookingDesc": "Book a red clay court, a private lesson or a free trial lesson at Nashira, Antalya — choose when it suits you and send your request on WhatsApp.",
     "meta.privacyDesc": "How Nashira Spor Kulübü processes the personal data you send through court bookings and enquiries (KVKK notice).",
     "pv.crumb": "Privacy",
@@ -52,8 +52,8 @@ window.NASHIRA_I18N = {
     "nav.contact": "Contact",
     "cta.book": "Book now",
 
-    "hero.title": "Tennis on red clay.",
-    "hero.lead": "Six clay courts in Antalya. Lessons for every level, a junior academy and court hire.",
+    "hero.title": "Tennis on red clay in Antalya.",
+    "hero.lead": "Six clay courts. Tennis lessons for every level, courses for children and adults, and court hire.",
     "hero.trial": "Free trial lesson",
     "short.trial": "Free trial",
     "ask.price": "Request the price",
@@ -64,7 +64,7 @@ window.NASHIRA_I18N = {
 
     "about.eyebrow": "The Academy",
     "about.quote": "A private-club atmosphere with an academy's <em>discipline</em>.",
-    "about.p1": "Nashira is a tennis academy and club close to Konyaaltı beach and the city centre. Our six red clay courts are the slowest, most forgiving surface in the game — the place where patience, footwork and shot-making are learned properly.",
+    "about.p1": "Nashira is a tennis academy and club in Muratpaşa, Antalya, close to Konyaaltı beach and the city centre. Our six red clay courts are the slowest, most forgiving surface in the game — the place where patience, footwork and shot-making are learned properly.",
     "about.p2": "More than 100 students of different ages and levels train with us today. Whether you are a complete beginner or an experienced player looking to improve, there is a programme to suit you.",
     "stat.students": "Students",
     "stat.courts": "Red clay courts",
@@ -72,7 +72,7 @@ window.NASHIRA_I18N = {
     "stat.age": "Starting age for juniors",
 
     "programs.title": "Coaching for every <em class=\"serif-i\">stage</em> of the game.",
-    "programs.lead": "For children and adults, by age and level. Message us on WhatsApp for prices.",
+    "programs.lead": "Tennis courses and private lessons for children and adults, by age and level. Message us on WhatsApp for prices.",
     "pg1.title": "Private lessons",
     "pg2.title": "Group tennis",
     "pg3.title": "Juniors and teams",
@@ -89,7 +89,7 @@ window.NASHIRA_I18N = {
     "p3.m1": "4–6 players",
     "p3.m2": "Weekly",
     "p4.title": "Junior Academy",
-    "p4.text": "Red, orange and green ball stages, from the first swing to the first tournament.",
+    "p4.text": "Tennis courses for children: red, orange and green ball stages, from the first swing to the first tournament.",
     "p4.m1": "Ages 4–16",
     "p4.m2": "Term-based",
     "p5.title": "Performance Teams",
@@ -159,7 +159,7 @@ window.NASHIRA_I18N = {
     "rev.based": "Based on 24 Google reviews",
 
     "per.hour": "/ hour",
-    "pr1.title": "Court Hire",
+    "pr1.title": "Tennis Court Hire",
     "pr1.l1": "Six clay courts, open <span data-hours></span>",
     "pr1.l2": "Same price on floodlit evenings",
     "pr1.l3": "Book online up to 14 days ahead",
@@ -175,7 +175,9 @@ window.NASHIRA_I18N = {
     "q6": "How do cancellations work?",
     "a6": "Court bookings and lessons can be cancelled free of charge up to 24 hours before the start time. Just message us on WhatsApp or call.",
     "q7": "How do I pay?",
-    "a7": "You pay at the club reception when you arrive, and nothing is charged online. The court price is the same all day. Lesson and programme prices can change with the season, so please ask us for the current price.",
+    "a7": "You pay at the club reception when you arrive, and nothing is charged online.",
+    "q9": "How much do lessons and courts cost?",
+    "a9": "Court hire is <span data-price></span> per hour, the same all day. Private lesson and course prices depend on the programme and the season; we send you the current price on WhatsApp. The first lesson is free for new students.",
     "q8": "Can I rent a racket and balls?",
     "a8": "Yes, you can rent both rackets and balls. Add them when you book a court online, or just ask at reception.",
 
@@ -288,14 +290,14 @@ window.NASHIRA_I18N = {
     "alt.prog3": "Тренер занимается с двумя детьми у сетки",
     "alt.balls": "Два теннисных мяча на грунтовом корте в вечернем солнце",
 
-    "meta.home": "Nashira Spor Kulübü — теннисная академия в Анталье",
+    "meta.home": "Теннис в Анталье: уроки и аренда корта | Nashira",
     "meta.privacy": "Политика конфиденциальности — Nashira Spor Kulübü",
     "meta.lost": "Страница не найдена — Nashira Spor Kulübü",
     "skip": "Перейти к содержанию",
     "lost.title": "Этот мяч в ауте.",
     "lost.lead": "Такой страницы здесь нет. Продолжить можно отсюда.",
     "lost.home": "На главную",
-    "meta.homeDesc": "Теннисная академия Nashira: шесть кортов с красным грунтом в Анталье, рядом с пляжем Коньяалты. Индивидуальные и групповые занятия, детская академия, соревновательные команды и онлайн-бронирование кортов.",
+    "meta.homeDesc": "Уроки тенниса и аренда корта в Анталье: шесть грунтовых кортов рядом с пляжем Коньяалты, детская академия, бесплатное пробное занятие.",
     "meta.bookingDesc": "Забронируйте грунтовый корт, индивидуальный урок или бесплатное пробное занятие в Nashira — выберите удобное время и отправьте заявку в WhatsApp.",
     "meta.privacyDesc": "Как Nashira Spor Kulübü обрабатывает персональные данные из заявок на бронирование и обращений (уведомление по KVKK).",
     "pv.crumb": "Конфиденциальность",
@@ -311,8 +313,8 @@ window.NASHIRA_I18N = {
     "nav.contact": "Контакты",
     "cta.book": "Забронировать",
 
-    "hero.title": "Теннис на красном грунте.",
-    "hero.lead": "Шесть грунтовых кортов в Анталье. Уроки для любого уровня, детская академия и аренда кортов.",
+    "hero.title": "Теннис на красном грунте в Анталье.",
+    "hero.lead": "Шесть грунтовых кортов. Уроки тенниса для любого уровня, курсы для детей и взрослых, аренда кортов.",
     "hero.trial": "Бесплатный пробный урок",
     "short.trial": "Пробный урок",
     "ask.price": "Узнать цену",
@@ -323,7 +325,7 @@ window.NASHIRA_I18N = {
 
     "about.eyebrow": "Академия",
     "about.quote": "Атмосфера закрытого клуба и <em>дисциплина</em> академии.",
-    "about.p1": "Nashira — теннисная академия и клуб рядом с пляжем Коньяалты и центром города. Шесть наших кортов с красным грунтом — самое медленное и щадящее покрытие в теннисе, на котором по-настоящему учатся терпению, работе ног и технике ударов.",
+    "about.p1": "Nashira — теннисная академия и клуб в районе Муратпаша в Анталье, рядом с пляжем Коньяалты и центром города. Шесть наших кортов с красным грунтом — самое медленное и щадящее покрытие в теннисе, на котором по-настоящему учатся терпению, работе ног и технике ударов.",
     "about.p2": "Сегодня у нас занимаются более 100 учеников разного возраста и уровня. Начинаете с нуля или уже уверенно играете и хотите расти дальше — у нас есть подходящая программа.",
     "stat.students": "Учеников",
     "stat.courts": "Кортов с красным грунтом",
@@ -331,7 +333,7 @@ window.NASHIRA_I18N = {
     "stat.age": "Возраст, с которого берём детей",
 
     "programs.title": "Тренировки для каждого <em class='serif-i'>этапа</em> игры.",
-    "programs.lead": "Для детей и взрослых, по возрасту и уровню. Цены пришлём в WhatsApp.",
+    "programs.lead": "Курсы и индивидуальные уроки тенниса для детей и взрослых, по возрасту и уровню. Цены пришлём в WhatsApp.",
     "pg1.title": "Личные уроки",
     "pg2.title": "Группы",
     "pg3.title": "Дети и команды",
@@ -348,7 +350,7 @@ window.NASHIRA_I18N = {
     "p3.m1": "4–6 игроков",
     "p3.m2": "Еженедельно",
     "p4.title": "Детская академия",
-    "p4.text": "Этапы с красным, оранжевым и зелёным мячом — от первого удара до первого турнира.",
+    "p4.text": "Теннис для детей: этапы с красным, оранжевым и зелёным мячом — от первого удара до первого турнира.",
     "p4.m1": "4–16 лет",
     "p4.m2": "По семестрам",
     "p5.title": "Соревновательные команды",
@@ -418,7 +420,7 @@ window.NASHIRA_I18N = {
     "rev.based": "На основе 24 отзывов в Google",
 
     "per.hour": "/ час",
-    "pr1.title": "Аренда корта",
+    "pr1.title": "Аренда теннисного корта",
     "pr1.l1": "Шесть грунтовых кортов, <span data-hours></span>",
     "pr1.l2": "Вечером с освещением — та же цена",
     "pr1.l3": "Онлайн-бронь до 14 дней вперёд",
@@ -434,7 +436,9 @@ window.NASHIRA_I18N = {
     "q6": "Как отменить бронирование?",
     "a6": "Бронь корта и занятия можно бесплатно отменить не позднее чем за 24 часа до начала. Просто напишите нам в WhatsApp или позвоните.",
     "q7": "Как оплатить?",
-    "a7": "Оплата на ресепшене клуба, когда вы приходите; онлайн ничего не списывается. Цена корта одинакова в любое время дня. Цены на занятия и программы могут меняться в зависимости от сезона — актуальную цену уточняйте у нас.",
+    "a7": "Оплата на ресепшене клуба, когда вы приходите; онлайн ничего не списывается.",
+    "q9": "Сколько стоят уроки и аренда корта?",
+    "a9": "Аренда корта — <span data-price></span> в час, одинаково в любое время дня. Цены на индивидуальные уроки и курсы зависят от программы и сезона; актуальную цену пришлём в WhatsApp. Для новых учеников первое занятие бесплатное.",
     "q8": "Можно взять ракетку и мячи напрокат?",
     "a8": "Да, напрокат можно взять и ракетки, и мячи. Добавьте их при онлайн-бронировании корта или просто спросите на ресепшене.",
 
@@ -528,7 +532,7 @@ window.NASHIRA_I18N = {
     en: {
       locale: "en-GB",
       page: {
-        court: { title: "Book a court", lead: "{price} an hour, confirmed on WhatsApp." },
+        court: { title: "Book a court", tab: "Tennis Court Booking in Antalya | Nashira", lead: "{price} an hour, confirmed on WhatsApp." },
         lesson: { title: "Private lesson", lead: "One-to-one, court included. Pick a time and we'll send the price on WhatsApp." },
         trial: { title: "Free trial lesson", lead: "Tell us when you are free and we'll suggest an exact time on WhatsApp." }
       },
@@ -567,7 +571,7 @@ window.NASHIRA_I18N = {
     tr: {
       locale: "tr-TR",
       page: {
-        court: { title: "Kort rezervasyonu", lead: "Saati {price}. WhatsApp'tan onaylıyoruz." },
+        court: { title: "Kort rezervasyonu", tab: "Antalya Tenis Kortu Rezervasyonu | Nashira Tenis", lead: "Saati {price}. WhatsApp'tan onaylıyoruz." },
         lesson: { title: "Özel ders", lead: "Birebir ders, kort dahil. Saatinizi seçin, fiyatı WhatsApp'tan yazalım." },
         trial: { title: "Ücretsiz deneme dersi", lead: "Size uygun zamanları işaretleyin, kesin saati WhatsApp'tan önerelim." }
       },
@@ -616,7 +620,7 @@ window.NASHIRA_I18N = {
     ru: {
       locale: "ru-RU",
       page: {
-        court: { title: "Бронирование корта", lead: "{price} в час, подтверждаем в WhatsApp." },
+        court: { title: "Бронирование корта", tab: "Бронирование теннисного корта в Анталье | Nashira", lead: "{price} в час, подтверждаем в WhatsApp." },
         lesson: { title: "Индивидуальный урок", lead: "Один на один, корт включён. Выберите время — цену пришлём в WhatsApp." },
         trial: { title: "Бесплатный пробный урок", lead: "Отметьте, когда вам удобно, — точное время предложим в WhatsApp." }
       },

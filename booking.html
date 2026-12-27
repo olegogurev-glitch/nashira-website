@@ -9,6 +9,7 @@
     (function (d) {
       var q = /[?&]lang=(en|tr|ru)\b/.exec(location.search), l = q && q[1];
       try { l = l || localStorage.getItem("nashira-lang"); } catch (e) {}
+      if (!l && (q = /[?&]start=(en|ru)\b/.exec(location.search))) l = q[1];   // first start from the home screen shortcut
       if (l !== "en" && l !== "ru") return;
       d.classList.add("lang-wait");
       setTimeout(function () { d.classList.remove("lang-wait"); }, 3000);
@@ -38,10 +39,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=5">
-  <link rel="stylesheet" href="assets/css/sport.css?v=55">
+  <link rel="stylesheet" href="assets/css/sport.css?v=56">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
+  <!-- the shortcut on the phone's home screen opens this page; app.js switches the file with the language -->
+  <link rel="manifest" id="shortcutFile" href="assets/shortcut-tr.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Nashira">
 </head>
 <body class="booking-page">
 <a href="#main" class="skip" data-i18n="skip">İçeriğe geç</a>
@@ -195,6 +199,13 @@
           </form>
         </aside>
 
+          <!-- phones only: puts this page on the home screen -->
+          <div class="add-row" hidden>
+            <img src="assets/img/icon-96.png" width="44" height="44" alt="">
+            <p><b data-i18n="add.t">Rezervasyon kısayolu</b><span data-i18n="add.p">Ana ekranınızdan tek dokunuşla yer ayırtın.</span></p>
+            <button type="button" class="btn btn-line" data-i18n="add.btn" data-i18n-aria-label="a.add" aria-label="Kısayolu ana ekrana ekle">Ekle</button>
+          </div>
+
           <div class="info-cards">
             <div><h4 data-i18n="i1.t">Ücretsiz iptal</h4><p data-i18n="i1.p">Saatinizden 24 saat öncesine kadar ücretsiz iptal edebilirsiniz — WhatsApp'tan yazmanız yeterli.</p></div>
             <div><h4 data-i18n="i2.t">Toprak kort ayakkabısı</h4><p data-i18n="i2.p">Lütfen toprak kort ya da all-court tabanlı tenis ayakkabısı giyin.</p></div>
@@ -227,6 +238,35 @@
       <button type="button" class="btn btn-navy" id="mClose" data-i18n="m.done">Tamam</button>
       <a class="btn btn-line" id="mRetry" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-i18n="enq.retry">WhatsApp'ı tekrar aç</a>
     </div>
+    <div class="add-row" hidden>
+      <img src="assets/img/icon-96.png" width="44" height="44" alt="">
+      <p><b data-i18n="add.t">Rezervasyon kısayolu</b><span data-i18n="add.p">Ana ekranınızdan tek dokunuşla yer ayırtın.</span></p>
+      <button type="button" class="btn btn-line" data-i18n="add.btn" data-i18n-aria-label="a.add" aria-label="Kısayolu ana ekrana ekle">Ekle</button>
+    </div>
+  </div>
+</div>
+
+<!-- how to add the shortcut by hand: iPhones have no button for it, some Android browsers neither -->
+<div class="modal" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="modal-card add-card">
+    <button type="button" class="modal-x" id="addClose" data-i18n-aria-label="a.close" aria-label="Kapat">&times;</button>
+    <img class="app-icon" src="assets/img/icon-180.png" width="72" height="72" alt="">
+    <h3 id="addTitle" data-i18n="add.title">Ana ekrana ekleyin</h3>
+    <ol data-phone="inapp">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><p><span data-i18n="add.app1">Bu sayfayı Safari ya da Chrome'da açın.</span><small data-i18n="add.app1s">Şu anda bir uygulamanın içindesiniz. Menüsünden “Tarayıcıda aç”ı seçin.</small></p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg><p><span data-i18n="add.app2">Orada yeniden “Ekle”ye dokunun.</span></p></li>
+    </ol>
+    <ol data-phone="ios">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M8 7l4-3.8L16 7M8.5 10.5H6v10h12v-10h-2.5"/></svg><p><span data-i18n="add.ios1">Paylaş simgesine dokunun.</span><small data-i18n="add.ios1s">Görmüyorsanız önce menüyü (⋯) açın.</small></p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><p><span data-i18n="add.ios2">“Ana Ekrana Ekle”yi seçin.</span><small data-i18n="add.ios2s">Listeyi biraz aşağı kaydırın.</small></p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><span data-i18n="add.ios3">Sağ üstte “Ekle”ye dokunun.</span></p></li>
+    </ol>
+    <ol data-phone="android">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3"/></svg><p><span data-i18n="add.and1">Tarayıcının menüsünü açın.</span></p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg><p><span data-i18n="add.and2">“Ana ekrana ekle”yi seçin.</span><small data-i18n="add.and2s">Bazı telefonlarda “Uygulamayı yükle” yazar.</small></p></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><p><span data-i18n="add.and3">Onaylayın.</span></p></li>
+    </ol>
+    <div class="modal-actions"><button type="button" class="btn btn-navy" id="addDone" data-i18n="m.done">Tamam</button></div>
   </div>
 </div>
 
@@ -242,7 +282,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=31"></script>
-<script src="assets/js/app.js?v=21"></script>
+<script src="assets/js/i18n.js?v=32"></script>
+<script src="assets/js/app.js?v=22"></script>
 </body>
 </html>

@@ -36,11 +36,13 @@
 
   /* the site opens in Turkish; a visitor who chose another language, or came by a ?lang= link, keeps it on every page */
   function pickLang() {
-    var q = new URLSearchParams(location.search).get("lang");
+    var params = new URLSearchParams(location.search), q = params.get("lang"), first = params.get("start");
     try {
+      // the home screen shortcut carries ?start=: iPhones give it a memory of its own, so it can't see the choice made in Safari
+      if (LANGS.indexOf(q) < 0 && !localStorage.getItem(LANG_KEY)) q = first;
       if (LANGS.indexOf(q) > -1) localStorage.setItem(LANG_KEY, q);
       else q = localStorage.getItem(LANG_KEY);
-    } catch (e) { /* storage blocked */ }
+    } catch (e) { q = q || first; /* storage blocked */ }
     return LANGS.indexOf(q) > -1 ? q : "tr";
   }
   var lang = pickLang();
@@ -551,6 +553,47 @@
       enqForm.reset(); syncAge();
       $("#enqDoneClose").focus();
     });
+  }
+
+  /* ---------- Shortcut to the booking page on the phone's home screen ----------
+     Android browsers hand over their own "add" question; on an iPhone the visitor has to do it, so a window shows the steps. */
+  var addModal = $("#addModal");
+  if (addModal) {
+    var ua = navigator.userAgent, addRows = $$(".add-row"), addOffer = null, addFocus = null;
+    var isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/.test(ua);
+    var inApp = /Instagram|FBAN|FBAV|FB_IAB|; wv\)/.test(ua);   // pages opened inside Instagram or Facebook can't add anything
+    var fromShortcut = navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+    var showAdd = function (on) { addRows.forEach(function (r) { r.hidden = !on; }); };
+    showAdd((isIos || isAndroid) && !fromShortcut);
+
+    if (isAndroid) window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); addOffer = e; });
+    window.addEventListener("appinstalled", function () { addOffer = null; showAdd(false); });
+
+    var closeAdd = function () {
+      if (!addModal.classList.contains("open")) return;
+      addModal.classList.remove("open");
+      holdPage(addModal, false);
+      if (addFocus) addFocus.focus({ preventScroll: true });
+    };
+    addRows.forEach(function (row) {
+      $("button", row).addEventListener("click", function () {
+        if (addOffer) { addOffer.prompt(); addOffer = null; return; }   // the browser allows one question per offer
+        var behind = row.closest(".modal");
+        if (behind) $("#mClose").click();   // the thank-you window makes room for this one
+        addFocus = behind ? $("#bkTitle") : this;
+        var phone = inApp ? "inapp" : isIos ? "ios" : "android";
+        $$("[data-phone]", addModal).forEach(function (list) { list.hidden = list.getAttribute("data-phone") !== phone; });
+        addModal.classList.add("open");
+        holdPage(addModal, true);
+        $("#addDone").focus({ preventScroll: true });
+      });
+    });
+    $("#addClose").addEventListener("click", closeAdd);
+    $("#addDone").addEventListener("click", closeAdd);
+    addModal.addEventListener("click", function (e) { if (e.target === addModal) closeAdd(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAdd(); });
+    rerenders.push(function () { $("#shortcutFile").href = "assets/shortcut-" + lang + ".webmanifest"; });
   }
 
   /* ---------- Booking calendar ---------- */

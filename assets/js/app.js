@@ -429,6 +429,27 @@
     document.body.style.overflow = on ? "hidden" : "";
   }
 
+  /* ---------- Arrows that move the row of coaches (phones swipe it) ---------- */
+  var teamRow = $("#teamRow"), teamNav = $("#teamNav");
+  if (teamRow && teamNav) {
+    var arrows = $$("button", teamNav);
+    var syncRow = function () {
+      var end = teamRow.scrollWidth - teamRow.clientWidth;
+      teamNav.hidden = end < 8;   // every coach fits on a very wide screen
+      arrows[0].disabled = teamRow.scrollLeft < 8;
+      arrows[1].disabled = teamRow.scrollLeft > end - 8;
+    };
+    arrows.forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        var step = teamRow.children[1].offsetLeft - teamRow.children[0].offsetLeft;
+        teamRow.scrollBy({ left: (i ? 2 : -2) * step, behavior: calm ? "auto" : "smooth" });
+      });
+    });
+    teamRow.addEventListener("scroll", syncRow, { passive: true });
+    window.addEventListener("resize", syncRow);
+    syncRow();
+  }
+
   /* ---------- Coach details open when a portrait is tapped ---------- */
   var coachModal = $("#coachModal");
   if (coachModal) {

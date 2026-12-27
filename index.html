@@ -85,7 +85,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=5">
-  <link rel="stylesheet" href="assets/css/sport.css?v=53">
+  <link rel="stylesheet" href="assets/css/sport.css?v=54">
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/icon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
@@ -150,16 +150,18 @@
     </div>
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <div class="eyebrow" data-i18n="hero.eyebrow">Tenis Akademisi · Antalya</div>
-        <h1 data-i18n="hero.title">En iyi tenisinizi <em>kırmızı toprakta</em> oynayın.</h1>
-        <p class="lead" data-i18n="hero.lead">Toros Dağları ile deniz arasında altı kırmızı toprak kort. Her seviyeye ders ve kort kiralama — ilk ralliden turnuva maçlarına.</p>
-        <div class="hero-actions">
-          <a href="booking.html?type=trial" class="btn btn-gold"><span data-i18n="hero.trial">Ücretsiz deneme dersi</span> <svg><use href="#arrow"/></svg></a>
-          <a href="booking.html" class="btn btn-ghost" data-i18n="cta.book">Rezervasyon yap</a>
+        <h1 data-i18n="hero.title">Kırmızı toprakta tenis.</h1>
+        <div class="hero-row">
+          <div>
+            <p class="lead" data-i18n="hero.lead">Antalya'da altı toprak kort. Her seviyeye ders, çocuk akademisi ve kort kiralama.</p>
+            <a class="hero-rating" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><b>4.9</b><span data-i18n="rating.google">Google'da · 24 yorum</span></a>
+          </div>
+          <div class="hero-actions">
+            <a href="booking.html?type=trial" class="btn btn-gold"><span data-i18n="hero.trial">Ücretsiz deneme dersi</span> <svg><use href="#arrow"/></svg></a>
+            <a href="booking.html" class="btn btn-ghost" data-i18n="cta.book">Rezervasyon yap</a>
+          </div>
         </div>
-        <a class="hero-rating" href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span><b>4.9</b><span data-i18n="rating.google">Google'da · 24 yorum</span></a>
       </div>
-
     </div>
 
     <div class="hero-foot">
@@ -181,14 +183,14 @@
       <div class="about-grid">
         <div>
           <div class="eyebrow reveal" data-i18n="about.eyebrow">Akademi</div>
-          <p class="about-quote reveal d1" data-i18n="about.quote">Özel bir kulüp atmosferi, bir akademinin <em>disiplini</em>.</p>
+          <h2 class="reveal d1" data-i18n="about.quote">Özel bir kulüp atmosferi, bir akademinin disiplini.</h2>
         </div>
         <div class="about-body reveal d2">
           <p data-i18n="about.p1">Nashira, Konyaaltı plajına ve şehir merkezine yakın bir tenis akademisi ve kulübüdür. Altı kırmızı toprak kortumuz oyunun en yavaş ve eklemlere en dost zeminidir — sabrın, ayak hareketlerinin ve vuruş tekniğinin doğru öğrenildiği yer.</p>
           <p data-i18n="about.p2">Bugün farklı yaş ve seviyelerden 100'den fazla öğrencimiz bizimle çalışıyor. İster tenise yeni başlıyor, ister oyununu geliştirmek isteyen deneyimli bir oyuncu olun — size uygun bir programımız var.</p>
         </div>
         <figure class="about-photo reveal d1">
-          <img src="assets/img/photos/gallery-team-900.jpg" srcset="assets/img/photos/gallery-team-900.jpg 900w, assets/img/photos/gallery-team.jpg 1800w" sizes="(max-width: 960px) 92vw, 620px" data-i18n-alt="alt.team" alt="Nashira antrenörleri toprak kortta, filenin önünde" loading="lazy" decoding="async">
+          <img src="assets/img/photos/gallery-team-900.jpg" srcset="assets/img/photos/gallery-team-900.jpg 900w, assets/img/photos/gallery-team.jpg 1800w" sizes="(max-width: 960px) 100vw, 55vw" data-i18n-alt="alt.team" alt="Nashira antrenörleri toprak kortta, filenin önünde" loading="lazy" decoding="async">
         </figure>
       </div>
 
@@ -206,79 +208,96 @@
   <section class="section programs" id="programs">
     <div class="wrap">
       <div class="section-head">
-        <div class="eyebrow reveal" data-i18n="programs.eyebrow">Programlar ve fiyatlar</div>
         <h2 class="reveal d1" data-i18n="programs.title">Oyunun her <em class='serif-i'>aşaması</em> için eğitim.</h2>
-        <p class="lead reveal d2" data-i18n="programs.lead">Çocuklar ve yetişkinler için, yaşa ve seviyeye göre gruplar. İlgilendiğiniz programı yazın, fiyatı WhatsApp'tan gönderelim.</p>
+        <p class="lead reveal d2" data-i18n="programs.lead">Çocuklar ve yetişkinler için, yaşa ve seviyeye göre. Fiyatlar için WhatsApp'tan yazın.</p>
       </div>
 
-      <div class="offer-grid">
-        <ul class="prog-list">
-          <li class="prog reveal">
-            <div class="prog-text">
-              <h3 data-i18n="p1.title">Özel Dersler</h3>
-              <p data-i18n="p1.text">Profesyonel bir antrenörle birebir çalışma, kort dahil. 10 derslik paket seçeneği vardır.</p>
+      <ul class="prog-cards">
+        <li class="prog-card reveal">
+          <div class="prog-photo">
+            <img src="assets/img/photos/prog-private-700.jpg" srcset="assets/img/photos/prog-private-700.jpg 700w, assets/img/photos/prog-private.jpg 1200w" sizes="(max-width: 960px) 84vw, 370px" data-i18n-alt="alt.prog1" alt="Baş antrenör kortta bir oyuncuya vuruşu anlatıyor" loading="lazy" decoding="async">
+            <h3 data-i18n="pg1.title">Özel ders</h3>
+          </div>
+          <div class="prog">
+            <h4 data-i18n="p1.title">Özel Dersler</h4>
+            <p data-i18n="p1.text">Profesyonel bir antrenörle birebir çalışma, kort dahil. 10 derslik paket seçeneği vardır.</p>
+            <div class="prog-foot">
+              <span class="prog-meta"><span data-i18n="p1.m1">60 / 90 dk</span> · <span data-i18n="p1.m2">Tüm seviyeler</span></span>
+              <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p1.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
             </div>
-            <div class="prog-meta"><span data-i18n="p1.m1">60 / 90 dk</span><span data-i18n="p1.m2">Tüm seviyeler</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p1.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
-          </li>
-          <li class="prog reveal">
-            <div class="prog-text">
-              <h3 data-i18n="p2.title">Yarı Özel Ders</h3>
-              <p data-i18n="p2.text">Benzer seviyede bir partnerle çalışın, maliyeti paylaşın.</p>
+          </div>
+          <div class="prog">
+            <h4 data-i18n="p2.title">Yarı Özel Ders</h4>
+            <p data-i18n="p2.text">Benzer seviyede bir partnerle çalışın, maliyeti paylaşın.</p>
+            <div class="prog-foot">
+              <span class="prog-meta"><span data-i18n="p2.m1">2 oyuncu</span> · <span data-i18n="p2.m2">60 dk</span></span>
+              <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p2.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
             </div>
-            <div class="prog-meta"><span data-i18n="p2.m1">2 oyuncu</span><span data-i18n="p2.m2">60 dk</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p2.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
-          </li>
-          <li class="prog reveal">
-            <div class="prog-text">
-              <h3 data-i18n="p3.title">Yetişkin Tenis Kursları</h3>
-              <p data-i18n="p3.text">Seviyeye göre oluşturulan haftalık küçük gruplar, başlangıçtan ileri seviyeye.</p>
+          </div>
+        </li>
+        <li class="prog-card reveal d1">
+          <div class="prog-photo">
+            <img src="assets/img/photos/prog-group-700.jpg" srcset="assets/img/photos/prog-group-700.jpg 700w, assets/img/photos/prog-group.jpg 1200w" sizes="(max-width: 960px) 84vw, 370px" data-i18n-alt="alt.prog2" alt="Kortta yan yana çalışan iki oyuncu" loading="lazy" decoding="async">
+            <h3 data-i18n="pg2.title">Grup dersleri</h3>
+          </div>
+          <div class="prog">
+            <h4 data-i18n="p3.title">Yetişkin Tenis Kursları</h4>
+            <p data-i18n="p3.text">Seviyeye göre oluşturulan haftalık küçük gruplar, başlangıçtan ileri seviyeye.</p>
+            <div class="prog-foot">
+              <span class="prog-meta"><span data-i18n="p3.m1">4–6 oyuncu</span> · <span data-i18n="p3.m2">Haftalık</span></span>
+              <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p3.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
             </div>
-            <div class="prog-meta"><span data-i18n="p3.m1">4–6 oyuncu</span><span data-i18n="p3.m2">Haftalık</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p3.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
-          </li>
-          <li class="prog reveal">
-            <div class="prog-text">
-              <h3 data-i18n="p7.title">Hobi Grupları</h3>
-              <p data-i18n="p7.text">Eğlence, form ve keyifli bir ortam için tenis; kendi seviyenizdeki oyuncularla.</p>
+          </div>
+          <div class="prog">
+            <h4 data-i18n="p7.title">Hobi Grupları</h4>
+            <p data-i18n="p7.text">Eğlence, form ve keyifli bir ortam için tenis; kendi seviyenizdeki oyuncularla.</p>
+            <div class="prog-foot">
+              <span class="prog-meta"><span data-i18n="p7.m1">Farklı yaşlar</span> · <span data-i18n="p7.m2">Tüm seviyeler</span></span>
+              <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p7.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
             </div>
-            <div class="prog-meta"><span data-i18n="p7.m1">Farklı yaşlar</span><span data-i18n="p7.m2">Tüm seviyeler</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p7.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
-          </li>
-          <li class="prog reveal">
-            <div class="prog-text">
-              <h3 data-i18n="p4.title">Çocuk Akademisi</h3>
-              <p data-i18n="p4.text">Kırmızı, turuncu ve yeşil top aşamalarıyla ilk vuruştan ilk turnuvaya.</p>
+          </div>
+        </li>
+        <li class="prog-card reveal d2">
+          <div class="prog-photo">
+            <img src="assets/img/photos/prog-junior-700.jpg" srcset="assets/img/photos/prog-junior-700.jpg 700w, assets/img/photos/prog-junior.jpg 1200w" sizes="(max-width: 960px) 84vw, 370px" data-i18n-alt="alt.prog3" alt="Filenin önünde iki çocukla çalışan antrenör" loading="lazy" decoding="async">
+            <h3 data-i18n="pg3.title">Çocuklar ve takımlar</h3>
+          </div>
+          <div class="prog">
+            <h4 data-i18n="p4.title">Çocuk Akademisi</h4>
+            <p data-i18n="p4.text">Kırmızı, turuncu ve yeşil top aşamalarıyla ilk vuruştan ilk turnuvaya.</p>
+            <div class="prog-foot">
+              <span class="prog-meta"><span data-i18n="p4.m1">4–16 yaş</span> · <span data-i18n="p4.m2">Dönemlik</span></span>
+              <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p4.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
             </div>
-            <div class="prog-meta"><span data-i18n="p4.m1">4–16 yaş</span><span data-i18n="p4.m2">Dönemlik</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p4.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
-          </li>
-          <li class="prog reveal">
-            <div class="prog-text">
-              <h3 data-i18n="p5.title">Performans Takımları</h3>
-              <p data-i18n="p5.text">Yüksek tempolu antrenman, kortta kondisyon, maç analizi ve turnuva planlaması.</p>
+          </div>
+          <div class="prog">
+            <h4 data-i18n="p5.title">Performans Takımları</h4>
+            <p data-i18n="p5.text">Yüksek tempolu antrenman, kortta kondisyon, maç analizi ve turnuva planlaması.</p>
+            <div class="prog-foot">
+              <span class="prog-meta"><span data-i18n="p5.m1">Seçmeyle</span> · <span data-i18n="p5.m2">Her gün</span></span>
+              <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p5.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
             </div>
-            <div class="prog-meta"><span data-i18n="p5.m1">Seçmeyle</span><span data-i18n="p5.m2">Her gün</span></div>
-            <a class="ask" href="https://wa.me/905072412021" target="_blank" rel="noopener" data-ask="p5.title"><svg aria-hidden="true"><use href="#wa"/></svg><span data-i18n="ask.price">Fiyat sorun</span></a>
-          </li>
-        </ul>
+          </div>
+        </li>
+      </ul>
 
-        <div class="offer-side">
-          <div class="rate-card reveal" id="pricing">
+      <div class="offer-row">
+        <div class="rate-card reveal" id="pricing">
+          <div>
             <h3 data-i18n="pr1.title">Kort Kiralama</h3>
             <div class="rate"><span data-price>₺600</span> <small data-i18n="per.hour">/ saat</small></div>
-            <ul>
-              <li data-i18n="pr1.l1">Altı toprak kort, <span data-hours>07:00 – 00:00</span></li>
-              <li data-i18n="pr1.l2">Akşam ışıklı kortlarda da aynı fiyat</li>
-              <li data-i18n="pr1.l3">14 gün önceden online rezervasyon</li>
-              <li data-i18n="pr1.l4">24 saat öncesine kadar ücretsiz iptal</li>
-            </ul>
-            <a href="booking.html" class="btn btn-line btn-block" data-i18n="cta.book">Rezervasyon yap</a>
           </div>
-          <div class="trial-card reveal d1">
-            <h3 data-i18n="trial.title">Aramızda yeni misiniz? İlk dersiniz <em>ücretsiz</em>.</h3>
-            <a href="booking.html?type=trial" class="btn btn-gold btn-block"><span data-i18n="hero.trial">Ücretsiz deneme dersi</span> <svg><use href="#arrow"/></svg></a>
-          </div>
+          <ul>
+            <li data-i18n="pr1.l1">Altı toprak kort, <span data-hours>07:00 – 00:00</span></li>
+            <li data-i18n="pr1.l2">Akşam ışıklı kortlarda da aynı fiyat</li>
+            <li data-i18n="pr1.l3">14 gün önceden online rezervasyon</li>
+            <li data-i18n="pr1.l4">24 saat öncesine kadar ücretsiz iptal</li>
+          </ul>
+          <a href="booking.html" class="btn btn-line" data-i18n="cta.book">Rezervasyon yap</a>
+        </div>
+        <div class="trial-card reveal d1">
+          <h3 data-i18n="trial.title">Aramızda yeni misiniz? İlk dersiniz ücretsiz.</h3>
+          <a href="booking.html?type=trial" class="btn btn-gold"><span data-i18n="hero.trial">Ücretsiz deneme dersi</span> <svg><use href="#arrow"/></svg></a>
         </div>
       </div>
     </div>
@@ -289,7 +308,6 @@
     <img class="book-photo" src="assets/img/photos/courts-palms-1000.jpg" srcset="assets/img/photos/courts-palms-1000.jpg 1000w, assets/img/photos/courts-palms.jpg 1800w" sizes="(max-width: 960px) 170vw, 100vw" alt="" loading="lazy" decoding="async">
     <div class="wrap book-band-grid">
       <div>
-        <div class="eyebrow reveal" data-i18n="book.eyebrow">Kort Rezervasyonu</div>
         <h2 class="reveal d1" data-i18n="book.title">Kortunuzu bir dakikadan kısa sürede ayırtın.</h2>
         <p class="lead reveal d2" data-i18n="book.lead">Gün ve saat seçin, talebinizi birkaç dokunuşla gönderin. Her rezervasyonu WhatsApp'tan onaylıyoruz — telefon etmenize gerek yok.</p>
         <a href="booking.html" class="btn btn-navy reveal d3"><span data-i18n="cta.book">Rezervasyon yap</span> <svg><use href="#arrow"/></svg></a>
@@ -307,11 +325,11 @@
 
   <!-- ================= REVIEWS ================= -->
   <section class="section reviews" id="reviews">
-    <div class="wrap reviews-layout">
-      <img class="reviews-photo reveal" src="assets/img/photos/about-racket-net-700.jpg" srcset="assets/img/photos/about-racket-net-700.jpg 700w, assets/img/photos/about-racket-net.jpg 1100w" sizes="(max-width: 620px) 92vw, 300px" data-i18n-alt="alt.rackets" alt="Akşam güneşinde fileye yaslanmış iki raket ve toplar" loading="lazy" decoding="async">
+    <div class="reviews-layout">
+      <img class="reviews-photo" src="assets/img/photos/about-racket-net-700.jpg" srcset="assets/img/photos/about-racket-net-700.jpg 700w, assets/img/photos/about-racket-net.jpg 1100w" sizes="(max-width: 620px) 100vw, 34vw" data-i18n-alt="alt.rackets" alt="Akşam güneşinde fileye yaslanmış iki raket ve toplar" loading="lazy" decoding="async">
+      <div class="reviews-text">
       <div class="section-head reviews-head">
         <div>
-          <div class="eyebrow reveal" data-i18n="rev.eyebrow">Yorumlar</div>
           <h2 class="reveal d1" data-i18n="rev.title">Oyuncular ve <em class='serif-i'>veliler</em> ne diyor?</h2>
         </div>
         <div class="review-score reveal d2">
@@ -321,6 +339,7 @@
         </div>
       </div>
       <div class="review-grid" id="reviewGrid"></div>
+      </div>
     </div>
   </section>
 
@@ -345,33 +364,37 @@
   </section>
 
   <!-- ================= TEAM ================= -->
-  <section class="section" id="team">
+  <section class="section team" id="team">
     <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow reveal" data-i18n="team.eyebrow">Ekibimiz</div>
-        <h2 class="reveal d1" data-i18n="team.title">Oyunu <em class='serif-i'>yaşamış</em> antrenörler.</h2>
-        <p class="lead reveal d2" data-i18n="team.lead">Ekibimizin başında U12 ve U14 Milli Takımlarında görev almış antrenörümüz var — veliler ve oyuncular bizi sabır, disiplin ve gerçek gelişim için tercih ediyor.</p>
-      </div>
-
-      <article class="coach coach-lead reveal">
-        <div class="coach-photo"><img src="assets/img/team/orhan.jpg?v=2" srcset="assets/img/team/orhan-480.jpg?v=2 480w, assets/img/team/orhan.jpg?v=2 800w" sizes="(max-width: 620px) 92vw, (max-width: 1080px) 45vw, 460px" data-i18n-alt="alt.orhan" alt="Baş antrenör Orhan Özdemir, Nashira'nın toprak kortunda" loading="lazy" decoding="async"></div>
-        <div class="coach-body">
-          <div class="role" data-i18n="c1.role">Baş Antrenör</div>
-          <h3>Orhan Özdemir</h3>
-          <p data-i18n="c1.bio">Yetiştirdiği birçok sporcu milli takıma seçildi. Nashira Baş Antrenörü olarak tüm sporcularımızın teknik, taktik ve sportif gelişimine liderlik ediyor; tenis bilgi ve tecrübesini doğrudan sporculara aktarıyor.</p>
-          <dl class="coach-facts">
-            <div><dt data-i18n="cf.cert">Antrenörlük belgesi</dt><dd data-i18n="c1.f1">Türkiye Tenis Federasyonu 3. Kademe Kıdemli Tenis Antrenörü</dd></div>
-            <div><dt data-i18n="cf.exp">Deneyim</dt><dd data-i18n="c1.f2">U12 ve U14 Milli Takımları antrenörlüğü</dd></div>
-            <div><dt data-i18n="cf.edu">Eğitim</dt><dd data-i18n="c1.f3">Muğla Üniversitesi BESYO, Antrenörlük Eğitimi (2009)</dd></div>
-          </dl>
-          <div class="langs"><span>TR</span><span>EN</span><span>RU</span></div>
-          <a class="link-arrow" href="booking.html?type=lesson&amp;coach=Orhan%20%C3%96zdemir" data-i18n="coach.book">Ders ayırt</a>
+      <div class="section-head row-head">
+        <div>
+          <h2 class="reveal" data-i18n="team.title">Oyunu yaşamış antrenörler.</h2>
+          <p class="lead reveal d1" data-i18n="team.lead">Ekibimizin başında U12 ve U14 Milli Takımlarında görev almış antrenörümüz var — veliler ve oyuncular bizi sabır, disiplin ve gerçek gelişim için tercih ediyor.</p>
         </div>
-      </article>
+        <div class="row-nav" id="teamNav" hidden>
+          <button type="button" data-i18n-aria-label="a.prev" aria-label="Önceki antrenörler"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" data-i18n-aria-label="a.next" aria-label="Sonraki antrenörler"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
 
-      <div class="team-grid">
-        <article class="coach-tile reveal" data-book="booking.html?type=lesson&amp;coach=Batuhan%20%C3%87etinkaya">
-          <div class="coach-photo"><img src="assets/img/team/batuhan-480.jpg?v=2" srcset="assets/img/team/batuhan-480.jpg?v=2 480w, assets/img/team/batuhan.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="Batuhan Çetinkaya" loading="lazy" decoding="async"></div>
+      <div class="team-row reveal" id="teamRow">
+        <article class="coach-tile" data-book="booking.html?type=lesson&amp;coach=Orhan%20%C3%96zdemir">
+          <div class="coach-photo"><img src="assets/img/team/orhan-480.jpg?v=2" srcset="assets/img/team/orhan-480.jpg?v=2 480w, assets/img/team/orhan.jpg?v=2 800w" sizes="(max-width: 620px) 66vw, 320px" data-i18n-alt="alt.orhan" alt="Baş antrenör Orhan Özdemir, Nashira'nın toprak kortunda" loading="lazy" decoding="async"></div>
+          <h3><button type="button" class="coach-open" aria-haspopup="dialog">Orhan Özdemir</button></h3>
+          <div class="role" data-i18n="c1.role">Baş Antrenör</div>
+          <div class="coach-more">
+            <p data-i18n="c1.bio">Yetiştirdiği birçok sporcu milli takıma seçildi. Nashira Baş Antrenörü olarak tüm sporcularımızın teknik, taktik ve sportif gelişimine liderlik ediyor; tenis bilgi ve tecrübesini doğrudan sporculara aktarıyor.</p>
+            <dl class="coach-facts">
+              <div><dt data-i18n="cf.cert">Antrenörlük belgesi</dt><dd data-i18n="c1.f1">Türkiye Tenis Federasyonu 3. Kademe Kıdemli Tenis Antrenörü</dd></div>
+              <div><dt data-i18n="cf.exp">Deneyim</dt><dd data-i18n="c1.f2">U12 ve U14 Milli Takımları antrenörlüğü</dd></div>
+              <div><dt data-i18n="cf.edu">Eğitim</dt><dd data-i18n="c1.f3">Muğla Üniversitesi BESYO, Antrenörlük Eğitimi (2009)</dd></div>
+            </dl>
+            <div class="langs"><span>TR</span><span>EN</span><span>RU</span></div>
+          </div>
+        </article>
+        <article class="coach-tile" data-book="booking.html?type=lesson&amp;coach=Batuhan%20%C3%87etinkaya">
+          <div class="coach-photo"><img src="assets/img/team/batuhan-480.jpg?v=2" srcset="assets/img/team/batuhan-480.jpg?v=2 480w, assets/img/team/batuhan.jpg?v=2 800w" sizes="(max-width: 620px) 66vw, 320px" alt="Batuhan Çetinkaya" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">Batuhan Çetinkaya</button></h3>
           <div class="role" data-i18n="c2.role">Antrenör</div>
           <div class="coach-more">
@@ -383,8 +406,8 @@
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
         </article>
-        <article class="coach-tile reveal" data-book="booking.html?type=lesson&amp;coach=Kubilay%20Orhan">
-          <div class="coach-photo"><img src="assets/img/team/kubilay-480.jpg?v=2" srcset="assets/img/team/kubilay-480.jpg?v=2 480w, assets/img/team/kubilay.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="Kubilay Orhan" loading="lazy" decoding="async"></div>
+        <article class="coach-tile" data-book="booking.html?type=lesson&amp;coach=Kubilay%20Orhan">
+          <div class="coach-photo"><img src="assets/img/team/kubilay-480.jpg?v=2" srcset="assets/img/team/kubilay-480.jpg?v=2 480w, assets/img/team/kubilay.jpg?v=2 800w" sizes="(max-width: 620px) 66vw, 320px" alt="Kubilay Orhan" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">Kubilay Orhan</button></h3>
           <div class="role" data-i18n="c3.role">Antrenör</div>
           <div class="coach-more">
@@ -396,8 +419,8 @@
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
         </article>
-        <article class="coach-tile reveal" data-book="booking.html?type=lesson&amp;coach=Musa%20Y%C3%BCce">
-          <div class="coach-photo"><img src="assets/img/team/musa-480.jpg?v=2" srcset="assets/img/team/musa-480.jpg?v=2 480w, assets/img/team/musa.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="Musa Yüce" loading="lazy" decoding="async"></div>
+        <article class="coach-tile" data-book="booking.html?type=lesson&amp;coach=Musa%20Y%C3%BCce">
+          <div class="coach-photo"><img src="assets/img/team/musa-480.jpg?v=2" srcset="assets/img/team/musa-480.jpg?v=2 480w, assets/img/team/musa.jpg?v=2 800w" sizes="(max-width: 620px) 66vw, 320px" alt="Musa Yüce" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">Musa Yüce</button></h3>
           <div class="role" data-i18n="c4.role">Antrenör</div>
           <div class="coach-more">
@@ -409,8 +432,8 @@
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
         </article>
-        <article class="coach-tile reveal" data-book="booking.html?type=lesson&amp;coach=Bedirhan%20Bilen">
-          <div class="coach-photo"><img src="assets/img/team/bedirhan-480.jpg?v=2" srcset="assets/img/team/bedirhan-480.jpg?v=2 480w, assets/img/team/bedirhan.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="Bedirhan Bilen" loading="lazy" decoding="async"></div>
+        <article class="coach-tile" data-book="booking.html?type=lesson&amp;coach=Bedirhan%20Bilen">
+          <div class="coach-photo"><img src="assets/img/team/bedirhan-480.jpg?v=2" srcset="assets/img/team/bedirhan-480.jpg?v=2 480w, assets/img/team/bedirhan.jpg?v=2 800w" sizes="(max-width: 620px) 66vw, 320px" alt="Bedirhan Bilen" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">Bedirhan Bilen</button></h3>
           <div class="role" data-i18n="c5.role">Antrenör</div>
           <div class="coach-more">
@@ -422,8 +445,8 @@
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
         </article>
-        <article class="coach-tile reveal" data-book="booking.html?type=lesson&amp;coach=%C4%B0.%20Tuna%20Y%C4%B1ld%C4%B1z">
-          <div class="coach-photo"><img src="assets/img/team/tuna-480.jpg?v=2" srcset="assets/img/team/tuna-480.jpg?v=2 480w, assets/img/team/tuna.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="İ. Tuna Yıldız" loading="lazy" decoding="async"></div>
+        <article class="coach-tile" data-book="booking.html?type=lesson&amp;coach=%C4%B0.%20Tuna%20Y%C4%B1ld%C4%B1z">
+          <div class="coach-photo"><img src="assets/img/team/tuna-480.jpg?v=2" srcset="assets/img/team/tuna-480.jpg?v=2 480w, assets/img/team/tuna.jpg?v=2 800w" sizes="(max-width: 620px) 66vw, 320px" alt="İ. Tuna Yıldız" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">İ. Tuna Yıldız</button></h3>
           <div class="role" data-i18n="c6.role">Antrenör</div>
           <div class="coach-more">
@@ -435,8 +458,8 @@
             <div class="langs"><span>TR</span><span>EN</span></div>
           </div>
         </article>
-        <article class="coach-tile reveal">
-          <div class="coach-photo"><img src="assets/img/team/tufan-480.jpg?v=2" srcset="assets/img/team/tufan-480.jpg?v=2 480w, assets/img/team/tufan.jpg?v=2 800w" sizes="(max-width: 960px) 32vw, 190px" alt="Tufan Can Bayrakdar" loading="lazy" decoding="async"></div>
+        <article class="coach-tile">
+          <div class="coach-photo"><img src="assets/img/team/tufan-480.jpg?v=2" srcset="assets/img/team/tufan-480.jpg?v=2 480w, assets/img/team/tufan.jpg?v=2 800w" sizes="(max-width: 620px) 66vw, 320px" alt="Tufan Can Bayrakdar" loading="lazy" decoding="async"></div>
           <h3><button type="button" class="coach-open" aria-haspopup="dialog">Tufan Can Bayrakdar</button></h3>
           <div class="role" data-i18n="c7.role">Kondisyon Antrenörü</div>
           <div class="coach-more">
@@ -449,14 +472,12 @@
           </div>
         </article>
       </div>
-    </div>
   </section>
 
   <!-- ================= FAQ ================= -->
   <section class="section faq" id="faq">
     <div class="wrap faq-grid">
       <div>
-        <div class="eyebrow reveal" data-i18n="faq.eyebrow">Bilmeniz gerekenler</div>
         <h2 class="reveal d1" data-i18n="faq.title">Sıkça sorulan sorular.</h2>
         <img class="faq-photo reveal d2" src="assets/img/photos/gallery-racket-clay-900.jpg" alt="" loading="lazy" decoding="async">
       </div>
@@ -493,7 +514,6 @@
   <section class="section contact" id="contact">
     <div class="wrap contact-grid">
       <div>
-        <div class="eyebrow reveal" data-i18n="contact.eyebrow">Ziyaret ve İletişim</div>
         <h2 class="reveal d1" data-i18n="contact.title">Kortta görüşmek üzere.</h2>
         <ul class="contact-list reveal d2">
           <li><span data-i18n="contact.address">Adres</span><div>Meltem, 100. Yıl Blv. No: 12<br>07030 Muratpaşa / Antalya<br><a class="link-arrow" style="margin-top:10px" href="https://maps.app.goo.gl/fGAP67XN2ySis7fN7" target="_blank" rel="noopener" data-i18n="contact.directions">Yol tarifi al</a></div></li>
@@ -585,7 +605,6 @@
     <button type="button" class="modal-x" id="enqClose" data-i18n-aria-label="a.close" aria-label="Kapat">&times;</button>
 
     <form id="enqForm" novalidate>
-      <div class="eyebrow" data-i18n="enq.eyebrow">Başvuru</div>
       <h3 id="enqTitle" data-i18n="enq.title">Bize <em>oyununuzdan</em> bahsedin.</h3>
       <p class="enq-lead" data-i18n="enq.lead">Ayrıntılar ve size uygun saat için WhatsApp'tan dönüş yapacağız.</p>
 
@@ -668,7 +687,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/js/i18n.js?v=29"></script>
-<script src="assets/js/app.js?v=20"></script>
+<script src="assets/js/i18n.js?v=30"></script>
+<script src="assets/js/app.js?v=21"></script>
 </body>
 </html>

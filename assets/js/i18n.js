@@ -15,11 +15,16 @@ window.NASHIRA_I18N = {
     "a.close": "Close",
     "a.type": "Booking type",
     "a.days": "Day",
+    "a.prev": "Previous coaches",
+    "a.next": "More coaches",
     "a.map": "Map: Nashira Spor Kulübü Tenis Akademisi",
     "alt.team": "The Nashira coaching team standing at the net on a clay court",
     "alt.rackets": "Two rackets and balls resting against the net in the evening sun",
     "alt.aerial": "Two players rallying on a red clay court, seen from above between the pines",
     "alt.orhan": "Orhan Özdemir, head coach, on a Nashira clay court",
+    "alt.prog1": "The head coach explaining a stroke to a player on court",
+    "alt.prog2": "Two players training side by side on a clay court",
+    "alt.prog3": "A coach working with two children at the net",
     "alt.forehand": "A Nashira coach playing a forehand on a clay court",
 
     "meta.home": "Nashira Spor Kulübü — Tennis Academy in Antalya",
@@ -45,9 +50,8 @@ window.NASHIRA_I18N = {
     "nav.contact": "Contact",
     "cta.book": "Book now",
 
-    "hero.eyebrow": "Tennis Academy · Antalya",
-    "hero.title": "Play your best tennis on <em>red clay</em>.",
-    "hero.lead": "Six red clay courts between the Taurus mountains and the sea. Coaching and court hire for every level — from a first rally to tournament play.",
+    "hero.title": "Tennis on red clay.",
+    "hero.lead": "Six clay courts in Antalya. Lessons for every level, a junior academy and court hire.",
     "hero.trial": "Free trial lesson",
     "short.trial": "Free trial",
     "ask.price": "Request the price",
@@ -65,9 +69,11 @@ window.NASHIRA_I18N = {
     "stat.coaches": "Coaches",
     "stat.age": "Starting age for juniors",
 
-    "programs.eyebrow": "Programmes &amp; prices",
     "programs.title": "Coaching for every <em class=\"serif-i\">stage</em> of the game.",
-    "programs.lead": "For children and adults, grouped by age and level. Tell us which programme you like and we'll send the price on WhatsApp.",
+    "programs.lead": "For children and adults, by age and level. Message us on WhatsApp for prices.",
+    "pg1.title": "Private lessons",
+    "pg2.title": "Group tennis",
+    "pg3.title": "Juniors and teams",
     "p1.title": "Private Lessons",
     "p1.text": "One-on-one with a professional coach, court included. Packages of 10 lessons are available.",
     "p1.m1": "60 / 90 min",
@@ -107,11 +113,9 @@ window.NASHIRA_I18N = {
     "f6.t": "Parking on site",
     "f6.p": "Arrive, park and walk straight onto court.",
 
-    "book.eyebrow": "Court Booking",
     "book.title": "Reserve your court in under a minute.",
     "book.lead": "Pick a day and a time, and send your request in a few taps. We confirm every booking on WhatsApp — no phone calls needed.",
 
-    "team.eyebrow": "Our Team",
     "team.title": "Coaches who have lived the <em class=\"serif-i\">game</em>.",
     "team.lead": "Led by a head coach who has worked with Turkey's U12 and U14 national teams — and known by parents and players for patience, discipline and real progress.",
     "cf.cert": "Certification",
@@ -149,7 +153,6 @@ window.NASHIRA_I18N = {
     "c7.f1": "Level 1 Bodybuilding Coach",
     "c7.f2": "Recreation, Akdeniz University",
 
-    "rev.eyebrow": "Reviews",
     "rev.title": "What players and <em class=\"serif-i\">parents</em> say.",
     "rev.based": "Based on 24 Google reviews",
 
@@ -160,7 +163,6 @@ window.NASHIRA_I18N = {
     "pr1.l3": "Book online up to 14 days ahead",
     "pr1.l4": "Free cancellation up to 24h before",
 
-    "faq.eyebrow": "Good to know",
     "faq.title": "Questions, answered.",
     "q1": "Who can book a court?",
     "a1": "Anyone, including visitors staying in Antalya for a few days. Pick a time on the booking page, or book a lesson with one of our coaches. We teach in Turkish, English and Russian.",
@@ -175,7 +177,6 @@ window.NASHIRA_I18N = {
     "q8": "Can I rent a racket and balls?",
     "a8": "Yes, you can rent both rackets and balls. Add them when you book a court online, or just ask at reception.",
 
-    "contact.eyebrow": "Visit &amp; Contact",
     "contact.title": "See you on court.",
     "contact.address": "Address",
     "contact.hours": "Hours",
@@ -224,7 +225,6 @@ window.NASHIRA_I18N = {
     "m.done": "Done",
 
     "enq.open": "Send an enquiry",
-    "enq.eyebrow": "Enquiry",
     "enq.title": "Tell us about your <em>game</em>.",
     "enq.lead": "We'll get back to you on WhatsApp with the details and a time that suits you.",
     "enq.interest": "I'm interested in",
@@ -255,11 +255,16 @@ window.NASHIRA_I18N = {
     "a.close": "Закрыть",
     "a.type": "Тип бронирования",
     "a.days": "День",
+    "a.prev": "Предыдущие тренеры",
+    "a.next": "Следующие тренеры",
     "a.map": "Карта: Nashira Spor Kulübü Tenis Akademisi",
     "alt.team": "Тренеры Nashira у сетки на грунтовом корте",
     "alt.rackets": "Две ракетки и мячи у сетки на вечернем солнце",
     "alt.aerial": "Два игрока на красном грунтовом корте среди сосен, вид сверху",
     "alt.orhan": "Главный тренер Орхан Оздемир на грунтовом корте Nashira",
+    "alt.prog1": "Главный тренер объясняет игроку удар на корте",
+    "alt.prog2": "Два игрока тренируются рядом на грунтовом корте",
+    "alt.prog3": "Тренер занимается с двумя детьми у сетки",
     "alt.forehand": "Тренер Nashira выполняет удар справа на грунтовом корте",
 
     "meta.home": "Nashira Spor Kulübü — теннисная академия в Анталье",
@@ -285,9 +290,8 @@ window.NASHIRA_I18N = {
     "nav.contact": "Контакты",
     "cta.book": "Забронировать",
 
-    "hero.eyebrow": "Теннисная академия · Анталья",
-    "hero.title": "Ваш лучший теннис&nbsp;— на&nbsp;<em>красном грунте</em>.",
-    "hero.lead": "Шесть кортов с красным грунтом между горами Тавр и морем. Тренировки и аренда кортов для любого уровня — от первого розыгрыша до турниров.",
+    "hero.title": "Теннис на красном грунте.",
+    "hero.lead": "Шесть грунтовых кортов в Анталье. Уроки для любого уровня, детская академия и аренда кортов.",
     "hero.trial": "Бесплатный пробный урок",
     "short.trial": "Пробный урок",
     "ask.price": "Узнать цену",
@@ -305,9 +309,11 @@ window.NASHIRA_I18N = {
     "stat.coaches": "Тренеров",
     "stat.age": "Возраст, с которого берём детей",
 
-    "programs.eyebrow": "Программы и цены",
     "programs.title": "Тренировки для каждого <em class='serif-i'>этапа</em> игры.",
-    "programs.lead": "Для детей и взрослых, по возрасту и уровню. Выберите программу — цену пришлём в WhatsApp.",
+    "programs.lead": "Для детей и взрослых, по возрасту и уровню. Цены пришлём в WhatsApp.",
+    "pg1.title": "Личные уроки",
+    "pg2.title": "Группы",
+    "pg3.title": "Дети и команды",
     "p1.title": "Индивидуальные занятия",
     "p1.text": "Один на один с профессиональным тренером, корт включён. Есть пакет из 10 занятий.",
     "p1.m1": "60 / 90 мин",
@@ -347,11 +353,9 @@ window.NASHIRA_I18N = {
     "f6.t": "Парковка",
     "f6.p": "Приезжайте, паркуйтесь и сразу выходите на корт.",
 
-    "book.eyebrow": "Бронирование",
     "book.title": "Забронируйте корт меньше чем за минуту.",
     "book.lead": "Выберите день и время и отправьте заявку в пару касаний. Каждое бронирование мы подтверждаем в WhatsApp — звонить не нужно.",
 
-    "team.eyebrow": "Наша команда",
     "team.title": "Тренеры, которые <em class='serif-i'>живут</em> теннисом.",
     "team.lead": "Команду возглавляет тренер, работавший с юношескими сборными Турции U12 и U14, — родители и игроки ценят нас за терпение, дисциплину и реальный прогресс.",
     "cf.cert": "Квалификация",
@@ -389,7 +393,6 @@ window.NASHIRA_I18N = {
     "c7.f1": "Тренер по бодибилдингу 1-й категории",
     "c7.f2": "Университет Акдениз, рекреация",
 
-    "rev.eyebrow": "Отзывы",
     "rev.title": "Что говорят игроки и <em class='serif-i'>родители</em>.",
     "rev.based": "На основе 24 отзывов в Google",
 
@@ -400,7 +403,6 @@ window.NASHIRA_I18N = {
     "pr1.l3": "Онлайн-бронь до 14 дней вперёд",
     "pr1.l4": "Бесплатная отмена за 24 часа",
 
-    "faq.eyebrow": "Полезно знать",
     "faq.title": "Ответы на вопросы.",
     "q1": "Кто может забронировать корт?",
     "a1": "Любой желающий, в том числе гости Антальи, которые приехали на несколько дней. Выберите время на странице бронирования или возьмите урок у одного из наших тренеров. Мы проводим занятия на турецком, английском и русском.",
@@ -415,7 +417,6 @@ window.NASHIRA_I18N = {
     "q8": "Можно взять ракетку и мячи напрокат?",
     "a8": "Да, напрокат можно взять и ракетки, и мячи. Добавьте их при онлайн-бронировании корта или просто спросите на ресепшене.",
 
-    "contact.eyebrow": "Как нас найти",
     "contact.title": "До встречи на корте.",
     "contact.address": "Адрес",
     "contact.hours": "Часы работы",
@@ -464,7 +465,6 @@ window.NASHIRA_I18N = {
     "m.done": "Готово",
 
     "enq.open": "Оставить заявку",
-    "enq.eyebrow": "Заявка",
     "enq.title": "Расскажите о своей <em>игре</em>.",
     "enq.lead": "Мы ответим в WhatsApp: расскажем подробности и подберём удобное время.",
     "enq.interest": "Меня интересует",
